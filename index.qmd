@@ -2,32 +2,6 @@
 title: "Landing page"
 ---
 
-**Audio instructions:**
-
-If you want, you can listen to the instructions:
-
-<audio controls><source src="audio/landing-page-instructions.mp3" type="audio/mpeg"></audio>
-
-<sup> **Source**: Text-to-speech conversion done with Amazon Polly on AWS </sup>
-
-`Note`: These audio instructions should not be included in your final submission or repository, once you are done wiht them, please delete the files and remove them from the website. 
-
-## Getting Started
-
-To begin the project, first read the instruction document ([click here](instructions/overview.qmd)). This document is also accessible from the navigation bar.
-
-Once you’ve completed that, you can proceed with the instructions found throughout the website.
-
-## What to Include on This Page
-
-This is the landing page for your project. Content from this page can be reused in sections of your final report.
-
-### Create an "About You" Page  
-
-- Develop your "About You" page. You can reuse content from previous assignments.
-- You can include the content here or on a separate page.
-   - It’s recommended to create one "About You" page for all DSAN projects, with links to your various class projects.
-
 ### Create a Landing Page for Your Project  
 
 - Summarize your topic, its significance, related work, and the questions you plan to explore.
@@ -81,3 +55,11 @@ By following these steps, you can 10X the efficiency of your literature review p
 - **Use Cases/Examples**: A brief teaser of compelling stories or case studies you’ve worked on.
 - **Call to Action**: Invite visitors to explore the content, follow along, or contact you for more information.
 - **Visual/Infographic**: Add a simple graphic or visual element to make the page more dynamic.
+
+# About Me
+
+Hello! My name is Andrew. I am a first year graduate student at Georgetown University studying Data Science and Analytics with a concentration in Artificial Intelligence.
+
+I received my undergraduate education at Swarthmore College, where I received a B.S. in Engineering and a B.A. in Computer Science, and was inducted into the Phi Beta Kappa and Tau Beta Pi honor societies. 
+
+In my free time, I love to play the guitar and piano, and I also enjoy playing baseball. In my future career, I hope to apply my data science education to the field of clean energy to make our electric grid more sustainable and efficient.
