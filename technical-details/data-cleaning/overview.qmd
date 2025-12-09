@@ -1,0 +1,47 @@
+# Data Cleaning
+
+Introduction to Data Cleaning:
+
+Provide a brief explanation of the data cleaning phase, its importance in preparing the data for further analysis (EDA, modeling), and its iterative nature.
+Mention that data cleaning may need to be revisited as the project evolves and analysis goals change.
+
+## Processing Steps
+
+### Step One: Cleaning Raw Solar Data
+Cleaning the raw solar data involved removing missing/duplicate rows and removing unnecessary columns, such as fuel type columns, as we know all of our data is solar. The date column is converted to a Pandas datetime object, and rows without a convertable date are removed. The new datetime object is separated into hour and day columns. Lastly, columns names are renamed to meaningful names. 
+
+### Step Two: Cleaning Raw Weather Data
+The raw weather data undergoes an almost identical cleaning process, with duplicate and missing rows being removed, unnecessary columns dropped, and the date column converted to a datetime object. Hour and day columns are also created for consistency with the solar data.
+
+Hourly and daily weather data are cleaned separately.
+
+### Step Three: Merging Datasets
+The solar and hourly weather datasets are merged on respondent, date, and hour columns using an inner join. This excludes rows that are not included in both datasets, ensuring that the data is fully aligned. All other columns are kept, and the new merged dataset is saved as a .csv file.
+
+### Step Four: Processing Merged Data
+
+Following the first three steps, each date/respondent combination has 24 rows -- one for each hour of the day. This step involves pivoting/widening these 24 rows into a single row, with each feature having 24 columns. This results in 19 features times 24 columns = 456 columns, plus the date and respondent columns, for a total of 458 columns. The hour column is no longer necessary, as each hour is now represented by its own column. 
+
+456 + 2 = 458 columns
+
+Additionally, each respondent's data is separated into its own .csv file for easier access during modeling.
+
+## Data Cleaning Techniques
+
+### Handling Missing Data
+Missing data was identified using built in Pandas functions, and simply removed from the dataset -- the data volume was large enough that removing rows with missing values was not impactful. Date/respondent pairs without hours 1 through 24 were also removed. Rows that could not be converted to Pandas datetime objects were removed. Whenever missing data is encountered, the number of deleted rows is printed to the terminal.
+
+### Outlier Detection and Treatment:
+Identify Outliers: Describe the methods you used to detect outliers in the dataset.
+Addressing Outliers: Explain how outliers were treated (e.g., removal, transformation, or retaining them for analysis).
+Visualize Outliers: Use visualizations (e.g., box plots) to show how outliers were managed.
+
+### Data Type Correction and Formatting:
+Pandas datetime objects were used for date columns to easily extract day and hours, as well as standaridize the format across datasets. All features are numeric, except for the respondent column.
+
+### Transformation / Normalization
+Impact of Changes: Briefly explain why these changes were necessary for accurate analysis.
+Normalization 
+
+## Code
+The code below executes a function for each step of the data cleaning process described above. Please refer to the "Data Cleaning" section of the DSAN module documentation for details.
