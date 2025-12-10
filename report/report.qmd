@@ -1,1 +1,71 @@
 # Final Report
+
+## Abstract 
+Solar power generation and weather data across the United States are analyzed to find hidden patterns and trends in their structure. Using clustering techniques, INSERT. Supervised machine learning models were then trained to predict REGRESSION, BINARY, and the aforementioned clusters using weather data as features. The results show INSERT. These findings provide a deeper understanding of the interaction of solar power generation, weather data, geographic location, and daily patters, which can potentially be used to help predict solar power output, thereby improving grid management and renewable energy integration.
+
+## Background
+
+While irrersible climate change continues to threaten vulnerable communities around the world, global energy consumption grows at a rate of two to three percent every year[^1]. Integration of renewable energy sources into the power grid is essential to stop the devastating effects of climate change; however, replacing cheap, abundant fossil fuels is a logistical and economical burden.  
+
+Over the past decade, the price of solar photovoltaic cells has dropped by over 90%[^2], making solar power one of the most cost-effective sources of renewable energy. Additionally, its modular nature expands access from large institutional solar farms to individual home/business owners. This creates widespread production of energy, reducing transmissions costs, reducing carbon emissions, and adding energy surplus back into the grid -- on top of paying for itself over time (approximately 9 years)[^3].
+
+The United States has seen a large increase in solar power generation over the past decade, growing at nearly 28% annually[^4]. Solar power does have drawbacks though -- its dependence on weather conditions and time of day introduces a lot of variability into the power grid, reducing stability.  Reliable electricity is a necessity in the modern world, so as solar takes up a larger percentage of power generation, it is crucial to continue to improve our understanding of it.
+
+The most important issue involves the forecasting of solar power production, which must be accurate for proper resource and grid management. Fossil fuel power plants can easily be ramped up or down to meet demand, but solar power is dependent on factors outside of human control, such as cloud cover and temperature. By properly predicting solar power output, grid operators can balance supply and demand more effectively through better scheduling of backup power plants and energy storage systems.
+
+Solar power production is notoriously difficult to predict due to its reliance on multiple external factors, such as constantly changing weather conditions. Additionally, models must be very specific, specifying location, time, and even system structure, as some solar panels have different efficiencies and tilt angles. It is very difficult, if not impossible, to generalize a predictive machine learning model for solar power production. 
+
+Researchers use 'solar irradiance' models to estimate sun strength, and use weather data, satellites, geography, and atmospheric conditions to produce irradiance values such as GHI (Global Horizontal Irradiance), DNI (Direct Normal Irradiance), and DHI (Diffuse Horizontal Irradiance). This of course, is highly important for solar power generation prediction models -- by using a metric that represents weather solar panel system architecture, the process of predicting solar power generation becomes more simplified and feasible (irradiance + specific system infrastructure = predictive model).
+
+
+## Introduction
+
+Solar irradiance models are well established tools for use in solar power prediction. These predictive models are often the "end goal" of solar power generation analysis. However, solar power predictive models are complex, and building anything beyond a simple weather to output model would be outside of the scope of this project.
+
+Instead, this project focuses on analyzing the distinct shapes of daily solar power generation to gain a better basic understanding of how solar power generation varies across different regions across the United States. For example, different archetypes of days would be found to show the overarching shape of a day's SGP, which would aid grid operators in the management of resoursecs. Additionally, while an analysis such as this may not be directly useful on its own, it produces information that would be used in a SGP predictive model as inputs. SGP predictive models use a variety of time resolutions (granularities), from minute-level data to weeks at a time. This project would provide a new daily resolution input to be used in conjunction with other time resolutions.
+
+This project strikes the middle ground between generalizability and specificity; while solar irradiance models are generalizable across the globe, and solar power generation is very specific to a given system, this project focuses on the behavior of solar power generation across different regions in the United States specifically, which provides a more manageable scope while still being useful.
+
+Given solar power data, clustering and unsupervised learning is used to detect patterns in daily solar power generation shapes. These clusters and shapes are then used as targets for supervised machine learning models, which use weather data as features to avoid cyclical logic. This work flow would establish unknown patterns in SPG behavior and confirm those patterns are valid by establishing their relationships with weather.
+
+## Objective
+Date:
+day_of_year
+month
+season
+
+Location:
+latitude
+longitude
+elevation
+
+Weather:
+cloud_cover
+precipitation_probability
+temperature (high/low)
+humidity
+
+## Methods
+Methodology Overview: Briefly explain relevant methods. Example: “We analyzed air quality data from 50 cities and surveyed 10,000 residents.”
+
+## Results
+Key Findings: Present insights without technical terms, focusing on the impact. Example: “Air pollution increases the risk of respiratory diseases by 20%.”
+
+Visualizations: Use simple graphs and infographics to convey findings. Example: A map showing pollution levels and a bar chart of health risks.
+
+
+## Discussion
+Societal Implications: Highlight the broader impact. Example: “This study highlights the need for better air quality policies.”
+Call to Action: Offer recommendations based on findings. Example: “We recommend city planners invest in green spaces.”
+
+## Conclusion
+Conclusion: Recap the main findings and societal impact. Example: “Understanding pollution’s health impacts will help create healthier cities.”
+
+### Future Work
+Future Work could involve expanding this analysis to include more time resolutions, such as minute level data. These different analyses could be combined with system level information to create a mock SGP predictive model that this project is based on. Additionally, more advanced clustering techniques could be used to find more complex patterns in the data.
+
+## References
+[^1]: https://yearbook.enerdata.net/total-energy/world-consumption-statistics.html
+[^2]: https://www.greenmatch.co.uk/blog/decrease-in-solar-costs
+[^3]: https://yearbook.enerdata.net/total-energy/world-consumption-statistics.html
+[^4]: https://seia.org/research-resources/solar-industry-research-data/
