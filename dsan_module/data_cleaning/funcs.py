@@ -1,4 +1,5 @@
 import pandas as pd
+import os
 import time
 
 def remove_missing_and_duplicate_rows(df):
@@ -82,3 +83,47 @@ def divide_by_year(input_file, output_folder):
                 index=False
             )
     print("Data divided by year complete.")
+
+def get_respondent_names(data_folder="../../data/"):
+    """
+    Returns a list of respondent names given the original data folder path
+    """
+    respondents = []
+    folder = f"{data_folder}processed-data/respondents/"
+    for year in range(2019, 2026):
+       for file in os.listdir(folder + f"{year}/"):
+           if file.endswith(".csv"):
+                respondents.append(file.replace(".csv", ""))
+        
+    return respondents
+
+def get_respondent_data(respondent_name, col_names=[], data_folder="../../data/"):
+    """
+    Returns a concatenated dataframe of a specific respondent from all years
+    """
+    data_folder = f"{data_folder}processed-data/respondents/"
+
+    for year in range(2019, 2026):
+        df = pd.read_csv(f"{data_folder}{year}/{respondent_name}.csv", usecols=col_names)
+        if year == 2019:
+            final_df = df
+        else:
+            final_df = pd.concat([final_df, df], ignore_index=True)
+    
+    return final_df
+
+def get_specific_columns(col_names=[], data_folder="../../data/"):
+    """
+    Returns a concatenated dataframe of a specific column from all years
+    """
+    data_folder = f"{data_folder}processed-data/final/"
+
+    for year in range(2019, 2026):
+        df = pd.read_csv(f"{data_folder}{year}_final.csv", usecols=col_names)
+        if year == 2019:
+            final_df = df
+        else:
+            final_df = pd.concat([final_df, df], ignore_index=True)
+    
+    return final_df
+    

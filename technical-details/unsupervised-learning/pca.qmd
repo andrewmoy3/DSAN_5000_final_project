@@ -1,0 +1,51 @@
+## Principal Component Analysis (PCA)
+
+Principal Component Analysis is a dimensionality reduction technique that reduce a dataset from n dimensions to a smaller number, while retaining as much information as possible. This is done by creating new features that are linear combinations of the original features, called principal components. These principal copmonents are designed to capture the most variance as possible, which allows them to represent more of the dataset.
+
+Determining the number of optimal principal components involves a balance between variance and dimensionality reduction. The more dimensions we eliminate, the more variance and information we lose. However, if no dimensions are eliminated, there is no dimensionality reduction at all. Therefore, the number of optimal principal components for this project is based on the scree plot, which shows the amount of variance explained by each additional component. The 'elbow' is often used to determine where additional components offer diminishing returns, indicating an optimal number of components to retain.
+
+### Scree Plots
+
+For example, consider the following scree plot of PCA performed on all 523 features of the dataset (solar, hourly weather, daily weather). 
+
+![PCA Scree Plot](../../assets/PCA_all.png)
+
+There are clear diminishing returns as the number of principal components increases. After around 50 or so components, there appears to be almost zero benefit to adding more. Let's zoom in on the first 50 components to see the elbow more clearly.
+
+![PCA Scree Plot Max 50](../../assets/PCA_50.png)
+
+It appears that around 10 to 20 components is sufficient to capture most of the variance/information in the dataset, although even 6 to 7 would likely suffice. 
+
+This plot is just an example, as we do not want to perform PCA on all 523 features -- these components will be used for clustering, which will be used as targets for supervised learning, trained on these 523 features themselves (which would be circular reasoning). We want to capture the shape of the daily solar generation curve, and therefore only the 24 hourly solar generation features will be used for PCA. The scree plot is shown below.
+
+![PCA Scree Plot Solar Only](../../assets/PCA_solar.png)
+
+There is a clear elbow around 4 to 6 components; this number will be used for further analysis.
+
+### PCA Loadings
+
+The physical meaning of the principal components can be found through PCA loadings, which show the contribution of each feature to each principal component. The plot below shows the effect of each of the 24 hours on PCA 1.
+
+![PCA Loadings PC1](../../assets/PCA_loading_1.png)
+
+The first principal component appears to represent the hours when the sun is strongest, between the hours between 9am and 2pm. This makes sense, as this component likely captures the most overall solar generation on a given day, which is probably the most significant variable. 
+
+Below are the loadings for PCA 2 through 6, which distringuish clearly between different times of day.
+
+![PCA Loadings PC2](../../assets/PCA_loading_2.png)
+![PCA Loadings PC3](../../assets/PCA_loading_3.png)
+![PCA Loadings PC4](../../assets/PCA_loading_4.png)
+![PCA Loadings PC5](../../assets/PCA_loading_5.png)
+![PCA Loadings PC6](../../assets/PCA_loading_6.png)
+ 
+### PCs vs. Time
+'Exploratory Data Analysis' is extended to the principal components by plotting PC values over time. Below is an example of 6 principal components over time for a random respondent in 2019.
+
+![PC1 vs time](../../assets/PC1_vs_time.png)
+![PC2 vs time](../../assets/PC2_vs_time.png)
+![PC3 vs time](../../assets/PC3_vs_time.png)
+![PC4 vs time](../../assets/PC4_vs_time.png)
+![PC5 vs time](../../assets/PC5_vs_time.png)
+![PC6 vs time](../../assets/PC6_vs_time.png)
+
+It is difficult to interpret these plots, but some seasonality over the course of the year can be observed. Clustering may reveal some of the hidden structure in these components.
