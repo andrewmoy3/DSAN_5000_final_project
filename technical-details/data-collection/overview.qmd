@@ -55,6 +55,11 @@ date, sunrise, sunset, temperature_2m_max,
 
 ## Challenges
 
+### Large CSV Files
+The datasets were quite large, often hundreds of megabytes in size. Python would often crash the kernel when trying to load the entire dataset into memory. To counteract this, the data was read and processed in chunks, a built in pandas feature.
+
+However, this rendered the removal of duplicate rows function useless, as duplicates could only be compared within the chunk, not across chunks. To solve this, a new function was created to track seen rows using hashing, and writing nonduplicates to the output file.
+
 ### Free API Rate Limits
 
 Both APIs used are free of charge but have strict limitations on how often they can collect data. The EIA data restricted queries to 5000 entries, which could only be requested approximately every 5 seconds. The module had to detect the number of total rows (approximately 3.5 million) and send a new request offset by 5000 rows each time until the entire dataset was collected. 
@@ -70,4 +75,4 @@ The unsupervised learning of this project is sensitive to the 24 hour day, and r
 
 ## Code
 
-The code is executed below using two functions from the DSAN module, but is commented out so that it does not repeatedly call the APIs. The descriptions of the two functions can be found in the "Data Collection" section of the DSAN module documentation.
+The code is executed below using two functions from the DSAN module, but is commented out so that it does not repeatedly call the APIs. Please refer to the "Data Collection" section of the DSAN module documentation for details.
