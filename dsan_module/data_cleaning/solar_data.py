@@ -25,6 +25,16 @@ def clean_solar_generation_data(input_file, output_file, num_rows = None):
     df = remove_missing_and_duplicate_rows(df)
     
     start = time.time()
+    # Convert 'period' to datetime
+    df['period'] = pd.to_datetime(df['period'], format="%Y-%m-%dT%H-%M", errors='coerce')
+    print(f"{df['period'].isna().sum()} rows with invalid dates dropped")
+    df = df.dropna(subset=['period'])  # Drop rows where 'period' is not a datetime
+    
+    # Separate period into date, hour, and drop period column
+    df['date'] = df['period'].dt.date
+    df['hour'] = df['period'].dt.hour
+    df = df.drop(columns=['period'])
+
     # select where fuel-type is 'SUN', then drop fuel-type column. also drop type-name column
     df = df[df['fueltype'] == 'SUN']
     df = df.drop(columns=['fueltype', 'type-name'])
@@ -33,15 +43,7 @@ def clean_solar_generation_data(input_file, output_file, num_rows = None):
     df = df[df['value-units'] == 'megawatthours']
     df = df.drop(columns=['value-units'])
 
-    # Convert 'period' to datetime
-    df['period'] = pd.to_datetime(df['period'], format="%Y-%m-%dT%H-%M", errors='coerce')
-    # print(df['period'].head(50))
-    df = df.dropna(subset=['period'])  # Drop rows where 'period' is not a datetime
-    
-    # Separate period into date, hour, and drop period column
-    df['date'] = df['period'].dt.date
-    df['hour'] = df['period'].dt.hour
-    df = df.drop(columns=['period'])
+
 
     # Convert 'value' to numeric
     df["value"] = pd.to_numeric(df["value"], errors="coerce")

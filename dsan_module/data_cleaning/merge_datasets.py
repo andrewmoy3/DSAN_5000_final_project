@@ -3,7 +3,7 @@ import time
 import os
 
 
-def merge(solar_file, weather_file, output_file):
+def merge(file_one, file_two, output_file, on_cols):
     """
     Joins cleaned solar generation data with cleaned weather data.
     Joins on 'date' and 'respondent-name'
@@ -14,11 +14,12 @@ def merge(solar_file, weather_file, output_file):
     - weather_file: path to the cleaned weather CSV file
     - output_file: path to save the joined CSV file
     """
-    solar_df = pd.read_csv(solar_file)
-    weather_df = pd.read_csv(weather_file)
+    
+    solar_df = pd.read_csv(file_one)
+    weather_df = pd.read_csv(file_two)
 
     # Inner join on hour, date and respondent-name
-    merged_df = pd.merge(solar_df, weather_df, left_on=['date', 'hour', 'respondent'], right_on=['date', 'hour', 'respondent'], how='inner')
+    merged_df = pd.merge(solar_df, weather_df, left_on=on_cols, right_on=on_cols, how='inner')
 
     # Save joined data
     merged_df.to_csv(output_file, index=False)

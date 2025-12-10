@@ -57,3 +57,28 @@ def remove_duplicates_chunks(input_file, output_file, key_cols, chunksize=100_00
             first = False
 
     print("Deduplication complete.")
+
+def divide_by_year(input_file, output_folder):
+    """
+    Divides a large CSV file into multiple CSV files based on the year in the 'date' column.
+
+    Parameters:
+    input_file (str): Path to the input CSV file.
+    output_folder (str): Path to the folder where the yearly CSV files will be saved.
+
+    Returns:
+    None
+    """
+    
+    chunksize = 100_000
+    for chunk in pd.read_csv(input_file, chunksize=chunksize, parse_dates=['date'], low_memory=False):
+        chunk['year'] = chunk['date'].dt.year
+        for year, group in chunk.groupby('year'):
+            output_file = f"{output_folder}/{year}.csv"
+            group.to_csv(
+                output_file,
+                mode='a',
+                header=not pd.io.common.file_exists(output_file),
+                index=False
+            )
+    print("Data divided by year complete.")
