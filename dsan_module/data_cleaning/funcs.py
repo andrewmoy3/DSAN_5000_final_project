@@ -21,5 +21,39 @@ def remove_missing_and_duplicate_rows(df):
     return df
 
 
-# Vectorize columns 0 through 23 into a single column
-    
+def remove_duplicates_chunks(input_file, output_file, key_cols, chunksize=100_000):
+    """
+    removes duplicate rows from a large CSV file in chunks by comparing chunks to each other and appending the data to an output file
+
+    hashes key columns to identify duplicates
+    """
+    seen = set()
+    first = True
+    for chunk in pd.read_csv(input_file, chunksize=chunksize, low_memory=False):
+
+            # Drop rows missing key fields
+            chunk = chunk.dropna(subset=key_cols)
+
+            # Generate tuple keys
+            chunk["key"] = chunk[key_cols].apply(lambda r: tuple(r), axis=1)
+
+            # Filter rows not yet seen
+            mask = ~chunk["key"].isin(seen)
+            new_rows = chunk[mask]
+
+            # Update seen set
+            seen.update(new_rows["key"])
+
+            # Drop helper col
+            new_rows = new_rows.drop(columns=["key"])
+
+            # Append cleaned rows to output
+            new_rows.to_csv(
+                output_file,
+                mode="w" if first else "a",
+                header=first,
+                index=False
+            )
+            first = False
+
+    print("Deduplication complete.")
