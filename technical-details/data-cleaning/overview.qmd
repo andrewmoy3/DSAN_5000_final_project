@@ -1,11 +1,10 @@
-# Data Cleaning
+The Data Cleaning process is an extremely important part of any data analysis project, as it ensures the consistency, quality, accuracy, and structure that allows future analysis. It involves removing (or imputing) missing values, merging datasets, and ensuring consistent type formatting and column naming. 
 
-Introduction to Data Cleaning:
-
-Provide a brief explanation of the data cleaning phase, its importance in preparing the data for further analysis (EDA, modeling), and its iterative nature.
-Mention that data cleaning may need to be revisited as the project evolves and analysis goals change.
+Furthermore, and perhaps most importantly, it involves properly structuring the data as a whole in preparation for whatever analysis is to be performed. This is inherently an iterative process -- as a project evolves, new structures and columns may become necessary, and the project must return to the data cleaning step to implement the changes.
 
 ## Processing Steps
+
+For each processing step, data is divided and handled one year at a time to reduce memory use. 
 
 ### Step One: Cleaning Raw Solar Data
 Cleaning the raw solar data involved removing missing/duplicate rows and removing unnecessary columns, such as fuel type columns, as we know all of our data is solar. The date column is converted to a Pandas datetime object, and rows without a convertable date are removed. The new datetime object is separated into hour and day columns. Lastly, columns names are renamed to meaningful names. 
@@ -20,11 +19,9 @@ The solar and hourly weather datasets are merged on respondent, date, and hour c
 
 ### Step Four: Processing Merged Data
 
-Following the first three steps, each date/respondent combination has 24 rows -- one for each hour of the day. This step involves pivoting/widening these 24 rows into a single row, with each feature having 24 columns. This results in 19 features times 24 columns = 456 columns, plus the date and respondent columns, for a total of 458 columns. The hour column is no longer necessary, as each hour is now represented by its own column. 
+Following the first three steps, each date/respondent combination has 24 rows -- one for each hour of the day. This step involves pivoting/widening these 24 rows into a single row, with each feature having 24 columns. This results in 19 features times 24 columns = 456 columns, plus the date and respondent columns, for a total of 458 columns. The hour column is no longer necessary, as each hour is now represented by its own column. Furthermore, now that each row represents a full day of data, the daily weather data can be merged as well, creating a final dataset with 475 columns.
 
-456 + 2 = 458 columns
-
-Additionally, each respondent's data is separated into its own .csv file for easier access during modeling.
+In addition to the full dataset, each respondent's data is separated into its own .csv file for easier access during modeling.
 
 ## Data Cleaning Techniques
 
@@ -42,6 +39,16 @@ Pandas datetime objects were used for date columns to easily extract day and hou
 ### Transformation / Normalization
 Impact of Changes: Briefly explain why these changes were necessary for accurate analysis.
 Normalization 
+
+## Challenges
+
+### Large CSV Files
+The datasets were quite large, hundreds of megabytes in size. Python would often crash the kernel when trying to load the entire dataset into memory. To counteract this, the data was read and processed in chunks, a built in pandas feature.
+
+However, this rendered the removal of duplicate rows function useless, as duplicates could only be compared within the chunk, not across chunks. To solve this, a new function was created to track seen rows using hashing, and writing nonduplicates to the output file.
+
+Additionally, merging large datasets (which would have to load two large files into memory) was impossible. The use of the dask library, which is designed to handle large datasets out of core, was attempted, but was also unable to handle the size of the datasets. To solve this, all datasets were divided by year into smaller files, which were then merged individually.
+
 
 ## Code
 The code below executes a function for each step of the data cleaning process described above. Please refer to the "Data Cleaning" section of the DSAN module documentation for details.
