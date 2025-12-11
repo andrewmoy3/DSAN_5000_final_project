@@ -1,0 +1,44 @@
+
+## K-Means Clustering
+
+K Means clustering is a technique designed to identify groups in unlabeled data. It initializes random clusters, then iteratively makes the clusters better by minimizing the distance between points and their cluster centroids (by reassigning points and recalculating centroids).
+
+In a similar process to PCA, the optimal number of clusters can be identified by plotting inertia (a metric representing how tight the clusters are) and finding an 'elbow' in the plot where adding more clusters does not significantly improve inertia.
+
+K Means clustering is a linear method, so it works best on data that is linearly related. In this project, we attempt to use K Means clustering to identify daily solar generation patterns.
+
+### Elbow Plot
+
+![K-Means Elbow Plot](../../assets/kmeans_4.png)
+
+This plot shows the inertia for different cluster numbers. From this plot, we can see that the elbow is around 4 to 5 clusters, which we will use moving forward. 
+
+### Silhouette Scores
+Additionally, the silhouette scores for 2 through 11 clusters are as follows: 0.560, 0.456, 0.483, 0.458, 0.394, 0.393, 0.363, 0.344, 0.338, 0.346, and 0.348. A good silhouette score is above 0.5, so these scores are mediocre at best, but better than the t-SNE plots indicated.
+
+We can see an example of a silhouette plot for 4 clusters below:
+
+![K-Means Silhouette Plot](../../assets/silhouette.png)
+
+### Solar Generation Patterns of Clusters
+
+Let's work backwards from the principal components, and map the label clusters back to their original solar generation patterns. Below, we see the patterns for 2 K-Means clusters on a single respondent's data and it's t-SNE plot (using 4 PCA components).
+![2 Cluster 4 PCA t-SNE](../../assets/2_clusters_tsne.png)
+![2 Cluster 4 PCA K-Means Single Respondent](../../assets/2_cluster_single_respondent.png)
+
+That looks really good! There is clear separation between the two clusters, and we can see that one of the curves is much lower in magnitude than the other, indicating a cloudy day vs a sunny day. 
+
+Let's try with all the data now, using 2 clusters again.
+
+![2 Cluster K-Means All Data](../../assets/2_clusters_all_data.png)
+
+That is not as clear -- there is slight separation, but there is more horizontal distance than vertical distance. This means that the main difference between the clusters is peak time, rather than magnitude -- perhaps the two clusters represent the north and south regions of the US, where solar generation peaks at different times of the day. 
+
+Let's try a few more clusters on the single respondent data, which definitely works better.
+
+![4 Cluster 4 PCA K-Means Single Respondent t-SNE](../../assets/4_clusters_4_pca_tsne.png)
+![4 Cluster 4 PCA K-Means Single Respondent](../../assets/4_clusters_4_pca.png)
+
+Here, we can see *very* distinct separation between our sunny day and our cloudy day clusters. Perhaps this is because the partly cloudy days are being grouped into their own clusters, Cluster 0 and Cluster 1. Looking more at Clusters 0 and 1, we can see that they both lie between sunny and cloudy days, but have different peak times -- this may represent partly cloudy days in the different seasons, where the sun peaks at different times.
+
+Sidenote -- different numbers of PCA components were tried, but they did not offer any apparent differences.

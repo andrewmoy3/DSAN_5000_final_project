@@ -1,0 +1,16 @@
+## Hierarchical Clustering
+
+Hierarchical clustering is another clustering technique that builds a tree of clusters from the ground up (agglomerative) or from the top down (divisive). Agglomerative clustering is far more common, and functions by starting with every data point as it's own cluster, then merging until everything is in one cluster. It tracks each step along the way, so that you can choose how many clusters you want at the end -- however, this is not strictly necessary as you can view the dendrogram to see the tree as a whole. 
+
+This is very useful because it captures tiers of relationships that other clustering methods cannot. For example, an article involving two subjects would have to be clustered with one subject or the other in K-Means, but hierarchical clustering could capture, at one level of the tree, that it contains both.
+
+For this project, hierarchical clustering is implemented using Agglomerative Clustering from sklearn. This function requires a set number of clusters to form and does not provide access to the dendrogram, so it only varies in the way that clusters are formed, not in the output (too much).
+
+Here are some examples of the output of hierarchical clustering on our solar generation data.
+
+![Hierarchical Clustering 4 Clusters](../../assets/hierarchy.png)
+![Hierarchical Clustering 4 Clusters Silhouette Plot](../../assets/hierarchy_silhouette.png)
+![Hierarchical Clustering 6 Clusters](../../assets/hierarchy_6.png)
+![Hierarchical Clustering 6 Clusters Silhouette Plot](../../assets/hierarchy_6_silhouette.png)
+
+It works fairly well, and the outputs look similar to our previous strategies. The average silhouette score varies from 0.25 to 0.50, so it is extremely similar to K-Means in performance.

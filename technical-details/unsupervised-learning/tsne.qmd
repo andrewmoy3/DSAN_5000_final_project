@@ -1,0 +1,34 @@
+## t-Distributed Stochastic Neighbor Embedding (t-SNE)
+
+t-SNE is another dimensionality reduction technique. Unlike PCA, it is non-linear and slow, making it less useful for larger datasets. 
+
+The biggest use case of t-SNE is for visualization of high-dimensional data. It shows whether clustering is effective, and if there are clear groups in the data.
+
+Additionally, t-SNE is every effective for visualization because it works by clustering similar points together and preserving local structure. In this project, t-SNE is used to visualize the daily solar generation patterns in 2D space.
+
+### Visualizations
+Given that we have 4 to 6 principal components, we can use t-SNE to visualize 4 to 6 clusters, and see which number seems to best separate the data. The size of our dataset is irrelavant because we only use 24 features. 
+
+![t-SNE 2 Cluster](../../assets/tsne_2_cluster.png)
+![t-SNE 6 Cluster](../../assets/tsne_6_cluster.png)
+
+It seems that there is extremely little separation between clusters, which is unexpected. The dataset used is for all respondents across all days in 2019 -- perhaps there is no underlying structure when looking at all respondents together. It may be that days appear normally distributed no matter the weather conditions, and the differences in slope and magnitude are too small to be captured.
+
+Let's try this on a single respondent instead.
+
+
+![t-SNE 2 Cluster Single Respondent](../../assets/tsne_good.png)
+
+That looks far better. We conclude that perhaps generalizing across the entire USA might not be effective for finding hidden patterns. 
+
+Now, let's try varying perplexity, which impacts how much local and global structure is preserved. Let's try a different respondent as well.
+
+![t-SNE Perplexity 1](../../assets/perplexity_1.png)
+![t-SNE Perplexity 10](../../assets/perplexity_10.png)
+![t-SNE Perplexity 30](../../assets/perplexity_30.png)
+![t-SNE Perplexity 50](../../assets/perplexity_50.png)
+![t-SNE Perplexity 100](../../assets/perplexity_100.png)
+![t-SNE Perplexity 1000](../../assets/perplexity_1000.png)
+
+Perplexity of 1 is just random noise, because perplexity represents how many neighbors each point considers -- with 1 neighbor, there are no relationships. The other plots however, still don't show the clear clustering that we are looking for. Let's see how clustering performs.
+

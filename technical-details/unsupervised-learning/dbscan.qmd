@@ -1,0 +1,23 @@
+## Density-Based Spatial Clustering of Applications with Noise (DBSCAN)
+
+We've established that K-Means works fairly well, but perhaps there are more complex patterns hiding in the data that a linear method like K-Means cannot capture.
+
+DBSCAN is a density based clustering method that can find non linear clusters by identifying high density regions of points. It uses two main parameters -- epsilon, the maximum distance between two points, and min_points, the minimum number of points to form a dense region. 
+
+
+The results with DBSCAN are very sensitive to the epsilon parameter, changing the number of classes significantly. You can see this in the plot below.
+![Number of Clusters vs Epsilon](../../assets/num_clusters_vs_eps.png)
+
+This algorithm is able to smooth out noise and outliers, generally a very useful behavior. Additionally, it can detect arbitrarily shaped clusters, which K-Means cannot do. Let's see how it performs.
+
+![DBSCAN eps=0.4, min_samples=5](../../assets/dbscan2.png)
+![DBSCAN t-SNE](../../assets/dbscan2_tsne.png)
+
+It looks decent, with clear horizontal separations between cluster 1 and cluster 2. However, there is a huge issue hidden in this plot, which can be seen in its silhouette plot.
+
+![DBSCAN Silhouette Plot](../../assets/bad_dbscan.png)
+
+Almost all of the points belong to the same cluster! This makes a lot of sense, because with the shapes of our solar generation data, the curves are going to overlap too much to form distinct separations, so they all blend into a single cluster. This is a major issue and makes DBSCAN unusable for this dataset.
+
+
+
