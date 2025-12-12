@@ -2,59 +2,42 @@
 title: "Landing page"
 ---
 
-### Create a Landing Page for Your Project  
+# Research Questions
 
-- Summarize your topic, its significance, related work, and the questions you plan to explore.
-- Draft an introduction with at least **5 research questions**. These may evolve as your project progresses, since data science is an iterative process.
-- Include your data science questions on this page.
+1. Do the shapes of daily solar generation patterns form distinct groups?
 
-### Literature review
+2. Can we predict the cluster label of a given day based on weather?
 
-Once you decide on a topic, you should `ALWAYS START WITH A LITERATURE REVIEW`, this is particularly important for academic projects.
+3. Can we generalize analysis across the entire United States?
 
-The literature review is the most important part of most projects. 
+4. Can we predict ramping speeds?
 
-It allows you to; 
+5. Can we accurately predict total daily solar generation based on weather data?
 
-* 1. Determine what is already known and what has already been tried, so that you `don't re-invent the wheel`.
-* 2. It makes you more of a subject matter expert, allowing you to `ask the right questions`, `target impactful projects`, and `communicate with other professionals`.
+# Literature Review
+The electric grid and its relationship to weather patterns is one of the oldest and most well studied research areas in the energy field. Electricity use is essential to modern life in the United States, and it is crucial for the electric grid to be stable and predictable. Electricity use is highly correlated with weather patterns such as temperature, humidity, and cloud cover, and studies as early as 1997[^1] and 2001[^2] have researched the quantitative relationship between the different factors.
 
-> Doing a project that you think will change the world, only to find at the end that a very similar version of your project was already done in the 1980's, isn't a great use of time.
+In recent years, with the massive increase in data availability, computation power, and the prevalance of machine learning models, the field of electricity use has evolved. Research focus has shifted from primarily weather related study to true, predictive modeling, such as load forecasting and price forecasting[^3]. 
 
-In this section, please do a literature review and cite at least **3 academic publications** per group member, and include **internal academic citations**.
+The integration of renewable energy sources into the grid has also changed the direction of electric grid study. Wind power and solar power introduce significant variability to the system, as their power generation is not as consistent or controllable as traditional fossil fuel-based generation. For this reason, energy sources such as these are referred to as variable renewable energy (VRE). The surge in VRE power generation has led to study on the impact of variability on the electric grid, specifically focusing on "net load" (load minus VRE). It has also led to VRE specific study, such as solar/wind forecasting[^4].
 
-**Optional**: Consider using LLM tools to 10X your literature review, e.g. instead of focusing on 3 papers, aim for 30 or more
+VRE has also introduced a bevy of new studies involving the shape of electric supply and load/demand curves. CAISO introduced the famous "duck curve" which involves a plot showing a sharp drop in electric demand during mid-day hours while solar energy generation peaks[^5]. Study of "ramp" detection, involving sharp increases or decreases in supply or demand, has also been amplfied by the variability of VRE[^6].
 
-By following these steps, you can 10X the efficiency of your literature review process, gaining more insights while minimizing the time spent on manual reading.
+Studies also exist that cluster and classify solar irradiance patterns. This is a very pure signal that can be used as input to forecasting models, as solar power output is a function of the sun's irradiance and the solar panel system's characteristics. These models do not care about the plant specific features, and seek to isolate only the structure of the sun's irradiance.
 
-1. **Expand Your Literature Search**  
-   Aim to gather a larger pool of papers. Use academic databases (Google Scholar, arXiv, etc.) to find relevant studies and ensure a broad scope.
+[^1]: Sailor, D. J., & Muñoz, J. R. (1997). *Sensitivity of electricity and natural gas consumption to climate in the USA — methodology and results for eight states*. https://www.sciencedirect.com/science/article/abs/pii/S0360544297000340
 
-2. **Skim the Abstracts**  
-   Read the abstracts of each paper to quickly understand their focus and identify those most relevant to your topic. Prioritize these papers for deeper analysis.
+[^2]: Valor, E., Meneu, V., & Caselles, V. (2001). *Daily air temperature and electricity load in Spain*. https://www.researchgate.net/publication/249606992_Daily_Air_Temperature_and_Electricity_Load_in_Spain
 
-3. **Use LLM Tools for Summarization**  
-   Upload the selected papers to an LLM tool capable of text summarization. Have it condense the main points of each paper into a concise, manageable summary (e.g., condense hundreds of pages into a 10-page summary). Carefully review this summary to absorb the key insights.
+[^3]: Dietrich, B., Walther, J., Weigold, M., & Abele, E. (2020). *Machine learning based very short term load forecasting of machine tools*. https://www.sciencedirect.com/science/article/abs/pii/S0306261920309521 
 
-4. **Leverage Interactive LLM Tools**  
-   Use tools like NotebookLM or other AI-based text digesters to ask specific, targeted questions about the papers:
-   - Example questions:
-     - "In the papers uploaded, did any of them explore XYZ?"
-     - "Which paper is most closely related to the following project idea: [explain idea]?"
-   These tools will help you quickly extract relevant information without re-reading entire papers.
+[^4]: Nikodinoska, D., & others (2022). *Solar and wind power generation forecasts using elastic methods with rolling window estimation*. https://www.sciencedirect.com/science/article/abs/pii/S0306261921012861 
 
+[^5]: Denholm, P., O’Connell, M., Brinkman, G., & Jorgenson, J. (2015). *Overgeneration from solar energy in California: A field guide to the duck chart*. National Renewable Energy Laboratory. https://docs.nrel.gov/docs/fy16osti/65023.pdf
 
-## Additional Ideas for things to include 
+[^6]: Cui, M., Zhang, J., Feng, C., Florita, A. R., Sun, Y., & Hodge, B.-M. (2017). *Characterizing and analyzing ramping events in wind power, solar power, load, and net load*. https://www.sciencedirect.com/science/article/abs/pii/S0960148117302975
 
-- **Audience**: Who is this for? Data professionals, businesses, researchers, or curious readers.
-- **Headline**: A captivating title introducing the data science theme (e.g., "Unlocking Insights Through Data Stories").
-- **Introduction**: A brief, engaging overview of what the website offers (e.g., data-driven stories, insights, or case studies).
-- **Questions You Are Addressing**: What do you hope to learn?
-- **Motivation**: Explain why this topic matters, highlighting the importance of data in solving real-world problems.
-- **Key Topics**: List the main focus areas (e.g., machine learning, data visualization, predictive modeling).
-- **Use Cases/Examples**: A brief teaser of compelling stories or case studies you’ve worked on.
-- **Call to Action**: Invite visitors to explore the content, follow along, or contact you for more information.
-- **Visual/Infographic**: Add a simple graphic or visual element to make the page more dynamic.
+[^7]: Li, Y., et al. (2023). *Graphical decomposition model to estimate hourly global solar radiation patterns*. https://www.sciencedirect.com/science/article/abs/pii/S0196890423000651?via%3Dihub
 
 # About Me
 
@@ -62,4 +45,4 @@ Hello! My name is Andrew. I am a first year graduate student at Georgetown Unive
 
 I received my undergraduate education at Swarthmore College, where I received a B.S. in Engineering and a B.A. in Computer Science, and was inducted into the Phi Beta Kappa and Tau Beta Pi honor societies. 
 
-In my free time, I love to play the guitar and piano, and I also enjoy playing baseball. In my future career, I hope to apply my data science education to the field of clean energy to make our electric grid more sustainable and efficient.
+In my free time, I love to play the guitar and piano, and I also enjoy playing baseball. In my future career, I hope to apply my data science education to the field of clean energy to make our electric grid more sustainable and efficient. 
