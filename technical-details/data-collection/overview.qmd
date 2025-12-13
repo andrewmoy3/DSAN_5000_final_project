@@ -101,7 +101,7 @@ United States Lower 48
 
 ### Weather Data
 
-The collection of weather data includes both daily and hourly measurements; the hourly measurements are intended to align with solar generation data, while the daily measurements are intended to be used in supervised learning, as the unsupervised learning model will use the hourly data to model full days. Data dating back to 1940 is available, but only dates matching the solar generation data was downloaded.
+The collection of weather data includes both daily and hourly measurements; the hourly measurements are intended to align with solar generation data, while the daily measurements are intended to be used in supervised learning, as the unsupervised learning model will use the hourly data to model full days. Data dating back to 1940 is available, but only dates matching the solar generation data were downloaded.
 
 Additionally, we had to select the location of the weather data. Each balancing authority has a region of coverage, which does not lend itself to a specific latitude and longitude. The names of the unique balancing authorities were gathered from the raw solar generation data, and artificial intellgience was used to provide the approximate latitude and longitude of the midpoint of each authority's region. These coordinates were then fed into the Open-Meteo API.
 
@@ -136,3 +136,4 @@ The unsupervised learning of this project is sensitive to the 24 hour day, and r
 ## Code
 
 The code is executed below using two functions from the DSAN module, but is commented out so that it does not repeatedly call the APIs. Please refer to the "Data Collection" section of the DSAN module documentation for details.
+

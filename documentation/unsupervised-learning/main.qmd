@@ -4,7 +4,7 @@ Contains one file primarily for dimensionality reduction and another for cluster
 
 ## dim_reduction.py
 
-### pca:
+### pca
 #### Description:
 Scales numerical columns of the input dataframe and performs PCA using the specified number of components.
 
@@ -18,7 +18,7 @@ Scales numerical columns of the input dataframe and performs PCA using the speci
 - pca: PCA object
     - Fitted PCA object containing principal components and explained variance
 
-### scree_plot:
+### scree_plot
 #### Description:
 Generates a scree plot to visualize the explained variance ratio of each principal component.
 
@@ -31,7 +31,7 @@ Generates a scree plot to visualize the explained variance ratio of each princip
 #### Returns:
 - None
 
-### plot_loadings:
+### plot_loadings
 #### Description:
 Generates a bar plot of the loadings for a specified principal component.
 
@@ -48,7 +48,7 @@ Generates a bar plot of the loadings for a specified principal component.
 #### Returns:
 - None
 
-### plot_pc_vs_time:
+### plot_pc_vs_time
 
 #### Description:
 Generates a time series plot of a specified principal component over time. Requires a date column in the dataframe.
@@ -66,7 +66,7 @@ Generates a time series plot of a specified principal component over time. Requi
 #### Returns:
 - None
 
-### tsne:
+### tsne
 #### Description:
 Scales input data and applies t-SNE for dimensionality reduction. Displays a scatter plot of the t-SNE results colored by KMeans cluster labels.
 
@@ -85,7 +85,7 @@ Scales input data and applies t-SNE for dimensionality reduction. Displays a sca
 
 ## clustering.py
 
-### kmeans:
+### kmeans
 
 #### Description:
 
@@ -103,7 +103,7 @@ Scales input data and applies KMeans clustering algorithm. Displays a t-SNE plot
 - labels: ndarray
     - Cluster labels assigned to each data point
 
-### plot_solar_shapes:
+### plot_solar_shapes
 
 #### Description:
 Maps ordered labels back to the original solar data and plots the average solar shape with colors corresponding to cluster labels.
@@ -120,7 +120,7 @@ Maps ordered labels back to the original solar data and plots the average solar 
 #### Returns:
 - None
 
-### plot_elbow:
+### plot_elbow
 
 #### Description:
 Generates an elbow plot to help determine the optimal number of clusters for KMeans clustering.
@@ -136,7 +136,7 @@ Generates an elbow plot to help determine the optimal number of clusters for KMe
 #### Returns:
 - None
 
-### dbscan:
+### dbscan
 #### Description:
 Scales input data and applies DBSCAN clustering algorithm. Displays a t-SNE plot of the original data.
 
@@ -155,7 +155,7 @@ Scales input data and applies DBSCAN clustering algorithm. Displays a t-SNE plot
 - n_clusters: int
     - Number of clusters found 
 
-### hierarchical_clustering:
+### hierarchical_clustering
 
 #### Description:
 Scales input data and applies Hierarchical Agglomerative Clustering algorithm. Displays a t-SNE plot of the original data.
@@ -172,7 +172,7 @@ Scales input data and applies Hierarchical Agglomerative Clustering algorithm. D
 - labels: ndarray
     - Cluster labels assigned to each data point
 
-### silhouette_vis:
+### silhouette_vis
 #### Description:
 Generates a silhouette plot to visualize the quality of clustering. Primarily copied from DSAN 5000 course materials.
 

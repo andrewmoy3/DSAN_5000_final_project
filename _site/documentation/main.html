@@ -126,10 +126,6 @@ ul.task-list li input[type="checkbox"] {
  <span class="dropdown-text">Supervised Learning</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../technical-details/progress-log.html">
- <span class="dropdown-text">Progress Log</span></a>
-  </li>  
-        <li>
     <a class="dropdown-item" href="../technical-details/llm-usage-log.html">
  <span class="dropdown-text">LLM usage Log</span></a>
   </li>  
@@ -186,11 +182,11 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#solar_eia.py" id="toc-solar_eia.py" class="nav-link" data-scroll-target="#solar_eia.py">solar_eia.py</a>
   <ul class="collapse">
-  <li><a href="#fetch_solar_generation_data" id="toc-fetch_solar_generation_data" class="nav-link" data-scroll-target="#fetch_solar_generation_data">1. fetch_solar_generation_data</a></li>
+  <li><a href="#fetch_solar_generation_data" id="toc-fetch_solar_generation_data" class="nav-link" data-scroll-target="#fetch_solar_generation_data">fetch_solar_generation_data</a></li>
   </ul></li>
   <li><a href="#weather_open_meteo.py" id="toc-weather_open_meteo.py" class="nav-link" data-scroll-target="#weather_open_meteo.py">weather_open_meteo.py</a>
   <ul class="collapse">
-  <li><a href="#fetch" id="toc-fetch" class="nav-link" data-scroll-target="#fetch">fetch:</a></li>
+  <li><a href="#fetch" id="toc-fetch" class="nav-link" data-scroll-target="#fetch">fetch</a></li>
   <li><a href="#fetch_weather_data" id="toc-fetch_weather_data" class="nav-link" data-scroll-target="#fetch_weather_data">fetch_weather_data</a></li>
   </ul></li>
   </ul></li>
@@ -211,37 +207,75 @@ ul.task-list li input[type="checkbox"] {
   </ul></li>
   <li><a href="#clean_merged_data.py" id="toc-clean_merged_data.py" class="nav-link" data-scroll-target="#clean_merged_data.py">clean_merged_data.py</a>
   <ul class="collapse">
-  <li><a href="#clean_merged_data" id="toc-clean_merged_data" class="nav-link" data-scroll-target="#clean_merged_data">clean_merged_data:</a></li>
+  <li><a href="#clean_merged_data" id="toc-clean_merged_data" class="nav-link" data-scroll-target="#clean_merged_data">clean_merged_data</a></li>
   </ul></li>
   <li><a href="#funcs.py" id="toc-funcs.py" class="nav-link" data-scroll-target="#funcs.py">funcs.py</a>
   <ul class="collapse">
-  <li><a href="#remove_missing_and_duplicate_rows" id="toc-remove_missing_and_duplicate_rows" class="nav-link" data-scroll-target="#remove_missing_and_duplicate_rows">remove_missing_and_duplicate_rows:</a></li>
-  <li><a href="#remove_duplicates_chunks" id="toc-remove_duplicates_chunks" class="nav-link" data-scroll-target="#remove_duplicates_chunks">remove_duplicates_chunks:</a></li>
-  <li><a href="#divide_by_year" id="toc-divide_by_year" class="nav-link" data-scroll-target="#divide_by_year">divide_by_year:</a></li>
-  <li><a href="#get_respondent_names" id="toc-get_respondent_names" class="nav-link" data-scroll-target="#get_respondent_names">get_respondent_names:</a></li>
-  <li><a href="#get_respondent_data" id="toc-get_respondent_data" class="nav-link" data-scroll-target="#get_respondent_data">get_respondent_data:</a></li>
-  <li><a href="#get_all_data" id="toc-get_all_data" class="nav-link" data-scroll-target="#get_all_data">get_all_data:</a></li>
-  <li><a href="#get_year_data" id="toc-get_year_data" class="nav-link" data-scroll-target="#get_year_data">get_year_data:</a></li>
-  <li><a href="#get_respondent_year_data" id="toc-get_respondent_year_data" class="nav-link" data-scroll-target="#get_respondent_year_data">get_respondent_year_data:</a></li>
-  <li><a href="#normalize_solar" id="toc-normalize_solar" class="nav-link" data-scroll-target="#normalize_solar">normalize_solar:</a></li>
+  <li><a href="#remove_missing_and_duplicate_rows" id="toc-remove_missing_and_duplicate_rows" class="nav-link" data-scroll-target="#remove_missing_and_duplicate_rows">remove_missing_and_duplicate_rows</a></li>
+  <li><a href="#remove_duplicates_chunks" id="toc-remove_duplicates_chunks" class="nav-link" data-scroll-target="#remove_duplicates_chunks">remove_duplicates_chunks</a></li>
+  <li><a href="#divide_by_year" id="toc-divide_by_year" class="nav-link" data-scroll-target="#divide_by_year">divide_by_year</a></li>
+  <li><a href="#get_respondent_names" id="toc-get_respondent_names" class="nav-link" data-scroll-target="#get_respondent_names">get_respondent_names</a></li>
+  <li><a href="#get_respondent_data" id="toc-get_respondent_data" class="nav-link" data-scroll-target="#get_respondent_data">get_respondent_data</a></li>
+  <li><a href="#get_all_data" id="toc-get_all_data" class="nav-link" data-scroll-target="#get_all_data">get_all_data</a></li>
+  <li><a href="#get_year_data" id="toc-get_year_data" class="nav-link" data-scroll-target="#get_year_data">get_year_data</a></li>
+  <li><a href="#get_respondent_year_data" id="toc-get_respondent_year_data" class="nav-link" data-scroll-target="#get_respondent_year_data">get_respondent_year_data</a></li>
+  <li><a href="#normalize_solar" id="toc-normalize_solar" class="nav-link" data-scroll-target="#normalize_solar">normalize_solar</a></li>
   </ul></li>
   </ul></li>
-  <li><a href="#exploratory-data-analysis" id="toc-exploratory-data-analysis" class="nav-link" data-scroll-target="#exploratory-data-analysis">Exploratory Data Analysis</a></li>
-  <li><a href="#unsupervised-learning" id="toc-unsupervised-learning" class="nav-link" data-scroll-target="#unsupervised-learning">Unsupervised Learning</a></li>
+  <li><a href="#exploratory-data-analysis" id="toc-exploratory-data-analysis" class="nav-link" data-scroll-target="#exploratory-data-analysis">Exploratory Data Analysis</a>
+  <ul class="collapse">
+  <li><a href="#boxplot.py" id="toc-boxplot.py" class="nav-link" data-scroll-target="#boxplot.py">boxplot.py</a>
+  <ul class="collapse">
+  <li><a href="#boxplot" id="toc-boxplot" class="nav-link" data-scroll-target="#boxplot">boxplot</a></li>
+  <li><a href="#multi_boxplot" id="toc-multi_boxplot" class="nav-link" data-scroll-target="#multi_boxplot">multi_boxplot</a></li>
+  </ul></li>
+  <li><a href="#histogram.py" id="toc-histogram.py" class="nav-link" data-scroll-target="#histogram.py">histogram.py</a>
+  <ul class="collapse">
+  <li><a href="#histogram" id="toc-histogram" class="nav-link" data-scroll-target="#histogram">histogram</a></li>
+  </ul></li>
+  <li><a href="#correlation.py" id="toc-correlation.py" class="nav-link" data-scroll-target="#correlation.py">correlation.py</a>
+  <ul class="collapse">
+  <li><a href="#correlation_matrix" id="toc-correlation_matrix" class="nav-link" data-scroll-target="#correlation_matrix">correlation_matrix</a></li>
+  </ul></li>
+  <li><a href="#scatter.py" id="toc-scatter.py" class="nav-link" data-scroll-target="#scatter.py">scatter.py</a>
+  <ul class="collapse">
+  <li><a href="#scatter" id="toc-scatter" class="nav-link" data-scroll-target="#scatter">scatter</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#unsupervised-learning" id="toc-unsupervised-learning" class="nav-link" data-scroll-target="#unsupervised-learning">Unsupervised Learning</a>
+  <ul class="collapse">
+  <li><a href="#dim_reduction.py" id="toc-dim_reduction.py" class="nav-link" data-scroll-target="#dim_reduction.py">dim_reduction.py</a>
+  <ul class="collapse">
+  <li><a href="#pca" id="toc-pca" class="nav-link" data-scroll-target="#pca">pca</a></li>
+  <li><a href="#scree_plot" id="toc-scree_plot" class="nav-link" data-scroll-target="#scree_plot">scree_plot</a></li>
+  <li><a href="#plot_loadings" id="toc-plot_loadings" class="nav-link" data-scroll-target="#plot_loadings">plot_loadings</a></li>
+  <li><a href="#plot_pc_vs_time" id="toc-plot_pc_vs_time" class="nav-link" data-scroll-target="#plot_pc_vs_time">plot_pc_vs_time</a></li>
+  <li><a href="#tsne" id="toc-tsne" class="nav-link" data-scroll-target="#tsne">tsne</a></li>
+  </ul></li>
+  <li><a href="#clustering.py" id="toc-clustering.py" class="nav-link" data-scroll-target="#clustering.py">clustering.py</a>
+  <ul class="collapse">
+  <li><a href="#kmeans" id="toc-kmeans" class="nav-link" data-scroll-target="#kmeans">kmeans</a></li>
+  <li><a href="#plot_solar_shapes" id="toc-plot_solar_shapes" class="nav-link" data-scroll-target="#plot_solar_shapes">plot_solar_shapes</a></li>
+  <li><a href="#plot_elbow" id="toc-plot_elbow" class="nav-link" data-scroll-target="#plot_elbow">plot_elbow</a></li>
+  <li><a href="#dbscan" id="toc-dbscan" class="nav-link" data-scroll-target="#dbscan">dbscan</a></li>
+  <li><a href="#hierarchical_clustering" id="toc-hierarchical_clustering" class="nav-link" data-scroll-target="#hierarchical_clustering">hierarchical_clustering</a></li>
+  <li><a href="#silhouette_vis" id="toc-silhouette_vis" class="nav-link" data-scroll-target="#silhouette_vis">silhouette_vis</a></li>
+  </ul></li>
+  </ul></li>
   <li><a href="#supervised-learning" id="toc-supervised-learning" class="nav-link" data-scroll-target="#supervised-learning">Supervised Learning</a>
   <ul class="collapse">
   <li><a href="#funcs.py-1" id="toc-funcs.py-1" class="nav-link" data-scroll-target="#funcs.py-1">funcs.py</a>
   <ul class="collapse">
-  <li><a href="#class-solarregressor" id="toc-class-solarregressor" class="nav-link" data-scroll-target="#class-solarregressor">Class SolarRegressor:</a></li>
-  <li><a href="#class-binaryclassifier" id="toc-class-binaryclassifier" class="nav-link" data-scroll-target="#class-binaryclassifier">Class BinaryClassifier:</a></li>
-  <li><a href="#class-multiclassifier" id="toc-class-multiclassifier" class="nav-link" data-scroll-target="#class-multiclassifier">Class MultiClassifier:</a></li>
-  <li><a href="#class-solardataset" id="toc-class-solardataset" class="nav-link" data-scroll-target="#class-solardataset">Class SolarDataset:</a></li>
-  <li><a href="#class-multidataset" id="toc-class-multidataset" class="nav-link" data-scroll-target="#class-multidataset">Class MultiDataset:</a></li>
-  <li><a href="#multi_class" id="toc-multi_class" class="nav-link" data-scroll-target="#multi_class">multi_class:</a></li>
-  <li><a href="#binary_class" id="toc-binary_class" class="nav-link" data-scroll-target="#binary_class">binary_class:</a></li>
-  <li><a href="#regression" id="toc-regression" class="nav-link" data-scroll-target="#regression">regression:</a></li>
-  <li><a href="#train" id="toc-train" class="nav-link" data-scroll-target="#train">train:</a></li>
-  <li><a href="#split" id="toc-split" class="nav-link" data-scroll-target="#split">split:</a></li>
+  <li><a href="#class-solarregressor" id="toc-class-solarregressor" class="nav-link" data-scroll-target="#class-solarregressor">Class SolarRegressor</a></li>
+  <li><a href="#class-binaryclassifier" id="toc-class-binaryclassifier" class="nav-link" data-scroll-target="#class-binaryclassifier">Class BinaryClassifier</a></li>
+  <li><a href="#class-multiclassifier" id="toc-class-multiclassifier" class="nav-link" data-scroll-target="#class-multiclassifier">Class MultiClassifier</a></li>
+  <li><a href="#class-solardataset" id="toc-class-solardataset" class="nav-link" data-scroll-target="#class-solardataset">Class SolarDataset</a></li>
+  <li><a href="#class-multidataset" id="toc-class-multidataset" class="nav-link" data-scroll-target="#class-multidataset">Class MultiDataset</a></li>
+  <li><a href="#multi_class" id="toc-multi_class" class="nav-link" data-scroll-target="#multi_class">multi_class</a></li>
+  <li><a href="#binary_class" id="toc-binary_class" class="nav-link" data-scroll-target="#binary_class">binary_class</a></li>
+  <li><a href="#regression" id="toc-regression" class="nav-link" data-scroll-target="#regression">regression</a></li>
+  <li><a href="#train" id="toc-train" class="nav-link" data-scroll-target="#train">train</a></li>
+  <li><a href="#split" id="toc-split" class="nav-link" data-scroll-target="#split">split</a></li>
   </ul></li>
   </ul></li>
   </ul>
@@ -271,12 +305,14 @@ ul.task-list li input[type="checkbox"] {
 
 <p>This code documentation provides descriptions and usage instructions for all of the functions created for this project. Each function describes use cases, parameters, and return values. It will also mention any miscellaneous notes or details.</p>
 <p>This codebase is built specifically for this project, and may include functions that are not modular or generalizable to other use cases. However, a great amount of effort has been made to make it as general use as possible.</p>
+<p>The code can be found in this project’s <a href="https://github.com/dsan-5000/fall-2025-project-andrewmoy3">GitHub repository</a>.</p>
 <section id="data-collection" class="level1">
 <h1>Data Collection</h1>
+<p>Contains two modules, one for gathering solar generation data, and one for gathering weather data.</p>
 <section id="solar_eia.py" class="level2">
 <h2 class="anchored" data-anchor-id="solar_eia.py">solar_eia.py</h2>
 <section id="fetch_solar_generation_data" class="level3">
-<h3 class="anchored" data-anchor-id="fetch_solar_generation_data">1. fetch_solar_generation_data</h3>
+<h3 class="anchored" data-anchor-id="fetch_solar_generation_data">fetch_solar_generation_data</h3>
 <section id="description" class="level4">
 <h4 class="anchored" data-anchor-id="description">Description:</h4>
 <p>Fetches solar generation and solar battery use data from the EIA API in chunks of 5000 records, and saves the data as CSV files in the data folder. Requires that an EIA API key is set as an environment variable <code>EIA_API_KEY</code>.</p>
@@ -302,7 +338,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="weather_open_meteo.py" class="level2">
 <h2 class="anchored" data-anchor-id="weather_open_meteo.py">weather_open_meteo.py</h2>
 <section id="fetch" class="level3">
-<h3 class="anchored" data-anchor-id="fetch">fetch:</h3>
+<h3 class="anchored" data-anchor-id="fetch">fetch</h3>
 <section id="description-1" class="level4">
 <h4 class="anchored" data-anchor-id="description-1">Description:</h4>
 <p>A function provided by Open-Meteo to fetch weather data.</p>
@@ -501,7 +537,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="clean_merged_data.py" class="level2">
 <h2 class="anchored" data-anchor-id="clean_merged_data.py">clean_merged_data.py</h2>
 <section id="clean_merged_data" class="level3">
-<h3 class="anchored" data-anchor-id="clean_merged_data">clean_merged_data:</h3>
+<h3 class="anchored" data-anchor-id="clean_merged_data">clean_merged_data</h3>
 <section id="description-7" class="level4">
 <h4 class="anchored" data-anchor-id="description-7">Description:</h4>
 <p>Extreme specificity to this project. Renames, reformats, processes, and adds columns necessary for the project. Merges daily weather data into the merged data file on hardcoded columns. Splits data into years. Saves the final cleaned dataframes to a CSV. Splits final dataframes by respondent and saves to separate CSVs.</p>
@@ -539,7 +575,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="funcs.py">funcs.py</h2>
 <p>This file includes many helper functions that are used sporadically by all other modules.</p>
 <section id="remove_missing_and_duplicate_rows" class="level3">
-<h3 class="anchored" data-anchor-id="remove_missing_and_duplicate_rows">remove_missing_and_duplicate_rows:</h3>
+<h3 class="anchored" data-anchor-id="remove_missing_and_duplicate_rows">remove_missing_and_duplicate_rows</h3>
 <section id="description-8" class="level4">
 <h4 class="anchored" data-anchor-id="description-8">Description:</h4>
 <p>Removes rows with missing values and duplicate rows from the provided dataframe.</p>
@@ -564,7 +600,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 </section>
 <section id="remove_duplicates_chunks" class="level3">
-<h3 class="anchored" data-anchor-id="remove_duplicates_chunks">remove_duplicates_chunks:</h3>
+<h3 class="anchored" data-anchor-id="remove_duplicates_chunks">remove_duplicates_chunks</h3>
 <section id="description-9" class="level4">
 <h4 class="anchored" data-anchor-id="description-9">Description:</h4>
 <p>Removes duplicate rows from a large CSV file in chunks to handle memory constraints. Functionally identical to remove_missing_and_duplicate_rows. Saves the cleaned data to the provided output file.</p>
@@ -598,7 +634,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 </section>
 <section id="divide_by_year" class="level3">
-<h3 class="anchored" data-anchor-id="divide_by_year">divide_by_year:</h3>
+<h3 class="anchored" data-anchor-id="divide_by_year">divide_by_year</h3>
 <section id="description-10" class="level4">
 <h4 class="anchored" data-anchor-id="description-10">Description:</h4>
 <p>Divides a large CSV file into separate CSV files based on the year extracted from a ‘date’ column, assumed to be in datetime parseable format. Automatically creates the output year folders if they do not exist.</p>
@@ -624,7 +660,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 </section>
 <section id="get_respondent_names" class="level3">
-<h3 class="anchored" data-anchor-id="get_respondent_names">get_respondent_names:</h3>
+<h3 class="anchored" data-anchor-id="get_respondent_names">get_respondent_names</h3>
 <section id="description-11" class="level4">
 <h4 class="anchored" data-anchor-id="description-11">Description:</h4>
 <p>Returns a list of respondent names given the original data folder path</p>
@@ -644,7 +680,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 </section>
 <section id="get_respondent_data" class="level3">
-<h3 class="anchored" data-anchor-id="get_respondent_data">get_respondent_data:</h3>
+<h3 class="anchored" data-anchor-id="get_respondent_data">get_respondent_data</h3>
 <section id="description-12" class="level4">
 <h4 class="anchored" data-anchor-id="description-12">Description:</h4>
 <p>Returns a concatenated dataframe of a specific respondent from all years</p>
@@ -677,7 +713,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 </section>
 <section id="get_all_data" class="level3">
-<h3 class="anchored" data-anchor-id="get_all_data">get_all_data:</h3>
+<h3 class="anchored" data-anchor-id="get_all_data">get_all_data</h3>
 <section id="description-13" class="level4">
 <h4 class="anchored" data-anchor-id="description-13">Description:</h4>
 <p>Returns a concatenated dataframe of a specific column from all years</p>
@@ -706,7 +742,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 </section>
 <section id="get_year_data" class="level3">
-<h3 class="anchored" data-anchor-id="get_year_data">get_year_data:</h3>
+<h3 class="anchored" data-anchor-id="get_year_data">get_year_data</h3>
 <section id="description-14" class="level4">
 <h4 class="anchored" data-anchor-id="description-14">Description:</h4>
 <p>Returns a dataframe of all data for a specific year</p>
@@ -739,7 +775,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 </section>
 <section id="get_respondent_year_data" class="level3">
-<h3 class="anchored" data-anchor-id="get_respondent_year_data">get_respondent_year_data:</h3>
+<h3 class="anchored" data-anchor-id="get_respondent_year_data">get_respondent_year_data</h3>
 <section id="description-15" class="level4">
 <h4 class="anchored" data-anchor-id="description-15">Description:</h4>
 <p>Returns a dataframe of a specific respondent for a specific year</p>
@@ -776,7 +812,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 </section>
 <section id="normalize_solar" class="level3">
-<h3 class="anchored" data-anchor-id="normalize_solar">normalize_solar:</h3>
+<h3 class="anchored" data-anchor-id="normalize_solar">normalize_solar</h3>
 <section id="description-16" class="level4">
 <h4 class="anchored" data-anchor-id="description-16">Description:</h4>
 <p>Normalizes solar generation data by day. 4 different methods were tested, and are commented out. Percent of max is currently in use.</p>
@@ -804,57 +840,589 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="exploratory-data-analysis" class="level1">
 <h1>Exploratory Data Analysis</h1>
+<p>Contains functions for exploratory data analysis. Used throughout modules to plot various figures.</p>
+<section id="boxplot.py" class="level2">
+<h2 class="anchored" data-anchor-id="boxplot.py">boxplot.py</h2>
+<section id="boxplot" class="level3">
+<h3 class="anchored" data-anchor-id="boxplot">boxplot</h3>
+<section id="description-17" class="level4">
+<h4 class="anchored" data-anchor-id="description-17">Description:</h4>
+<p>Creates a boxplot for a single feature in the dataframe.</p>
+</section>
+<section id="parameters-17" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-17">Parameters:</h4>
+<ul>
+<li>df: pandas DataFrame</li>
+<li>x_feature: str
+<ul>
+<li>name of the feature to plot</li>
+</ul></li>
+<li>x_axis: str
+<ul>
+<li>label for the x-axis (default is empty string)</li>
+</ul></li>
+<li>title: str
+<ul>
+<li>title of the plot (default is empty string)</li>
+</ul></li>
+</ul>
+</section>
+<section id="returns-16" class="level4">
+<h4 class="anchored" data-anchor-id="returns-16">Returns:</h4>
+<ul>
+<li>None</li>
+</ul>
+</section>
+</section>
+<section id="multi_boxplot" class="level3">
+<h3 class="anchored" data-anchor-id="multi_boxplot">multi_boxplot</h3>
+<section id="description-18" class="level4">
+<h4 class="anchored" data-anchor-id="description-18">Description:</h4>
+<p>Creates boxplots on the same figure for multiple features in the dataframe. Best use case is when it is the same feature for different units of observation.</p>
+</section>
+<section id="parameters-18" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-18">Parameters:</h4>
+<ul>
+<li>df: pandas DataFrame</li>
+<li>x_features: list of str
+<ul>
+<li>feature name to plot</li>
+</ul></li>
+<li>x_axis: str
+<ul>
+<li>label for the x-axis (default is empty string)</li>
+</ul></li>
+<li>title: str
+<ul>
+<li>title of the plot (default is empty string)</li>
+</ul></li>
+</ul>
+</section>
+<section id="returns-17" class="level4">
+<h4 class="anchored" data-anchor-id="returns-17">Returns:</h4>
+<ul>
+<li>None</li>
+</ul>
+</section>
+</section>
+</section>
+<section id="histogram.py" class="level2">
+<h2 class="anchored" data-anchor-id="histogram.py">histogram.py</h2>
+<section id="histogram" class="level3">
+<h3 class="anchored" data-anchor-id="histogram">histogram</h3>
+<section id="description-19" class="level4">
+<h4 class="anchored" data-anchor-id="description-19">Description:</h4>
+<p>Creates a histogram for a single feature in the dataframe.</p>
+</section>
+<section id="parameters-19" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-19">Parameters:</h4>
+<ul>
+<li>df: pandas DataFrame</li>
+<li>feature: str
+<ul>
+<li>name of the feature to plot</li>
+</ul></li>
+<li>bins: int
+<ul>
+<li>number of bins for the histogram (default is 30)</li>
+</ul></li>
+<li>x_axis: str
+<ul>
+<li>label for the x-axis (default is empty string)</li>
+</ul></li>
+<li>title: str
+<ul>
+<li>title of the plot (default is empty string)</li>
+</ul></li>
+</ul>
+</section>
+<section id="returns-18" class="level4">
+<h4 class="anchored" data-anchor-id="returns-18">Returns:</h4>
+<ul>
+<li>None</li>
+</ul>
+</section>
+</section>
+</section>
+<section id="correlation.py" class="level2">
+<h2 class="anchored" data-anchor-id="correlation.py">correlation.py</h2>
+<section id="correlation_matrix" class="level3">
+<h3 class="anchored" data-anchor-id="correlation_matrix">correlation_matrix</h3>
+<section id="description-20" class="level4">
+<h4 class="anchored" data-anchor-id="description-20">Description:</h4>
+<p>Creates and displays a correlation matrix heatmap for the dataframe. Can not specify columns, uses all columns.</p>
+</section>
+<section id="parameters-20" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-20">Parameters:</h4>
+<ul>
+<li>df: pandas DataFrame</li>
+<li>title: str
+<ul>
+<li>title of the plot (default is empty string)</li>
+</ul></li>
+<li>method: str
+<ul>
+<li>correlation method to use (default is ‘pearson’)</li>
+</ul></li>
+</ul>
+</section>
+<section id="returns-19" class="level4">
+<h4 class="anchored" data-anchor-id="returns-19">Returns:</h4>
+<ul>
+<li>None</li>
+</ul>
+</section>
+</section>
+</section>
+<section id="scatter.py" class="level2">
+<h2 class="anchored" data-anchor-id="scatter.py">scatter.py</h2>
+<section id="scatter" class="level3">
+<h3 class="anchored" data-anchor-id="scatter">scatter</h3>
+<section id="description-21" class="level4">
+<h4 class="anchored" data-anchor-id="description-21">Description:</h4>
+<p>Creates a scatter plot for two features in the dataframe.</p>
+</section>
+<section id="parameters-21" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-21">Parameters:</h4>
+<ul>
+<li>df: pandas DataFrame</li>
+<li>x_feature: str
+<ul>
+<li>name of the feature for the x-axis</li>
+</ul></li>
+<li>y_feature: str
+<ul>
+<li>name of the feature for the y-axis</li>
+</ul></li>
+<li>x_axis: str
+<ul>
+<li>label for the x-axis (default is “X”)</li>
+</ul></li>
+<li>y_axis: str
+<ul>
+<li>label for the y-axis (default is “Y”)</li>
+</ul></li>
+<li>title: str
+<ul>
+<li>title of the plot (default is empty string)</li>
+</ul></li>
+</ul>
+</section>
+<section id="returns-20" class="level4">
+<h4 class="anchored" data-anchor-id="returns-20">Returns:</h4>
+<ul>
+<li>None</li>
+</ul>
+</section>
+</section>
+</section>
 </section>
 <section id="unsupervised-learning" class="level1">
 <h1>Unsupervised Learning</h1>
+<p>Contains one file primarily for dimensionality reduction and another for clustering algorithms. Clustering algorithms often use dimensionality reduction functions.</p>
+<section id="dim_reduction.py" class="level2">
+<h2 class="anchored" data-anchor-id="dim_reduction.py">dim_reduction.py</h2>
+<section id="pca" class="level3">
+<h3 class="anchored" data-anchor-id="pca">pca</h3>
+<section id="description-22" class="level4">
+<h4 class="anchored" data-anchor-id="description-22">Description:</h4>
+<p>Scales numerical columns of the input dataframe and performs PCA using the specified number of components.</p>
+</section>
+<section id="parameters-22" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-22">Parameters:</h4>
+<ul>
+<li>df: DataFrame
+<ul>
+<li>DataFrame containing numerical features for PCA</li>
+</ul></li>
+<li>n_components: int, default=0
+<ul>
+<li>Number of principal components to compute. If 0, all components are computed.</li>
+</ul></li>
+</ul>
+</section>
+<section id="returns-21" class="level4">
+<h4 class="anchored" data-anchor-id="returns-21">Returns:</h4>
+<ul>
+<li>pca: PCA object
+<ul>
+<li>Fitted PCA object containing principal components and explained variance</li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section id="scree_plot" class="level3">
+<h3 class="anchored" data-anchor-id="scree_plot">scree_plot</h3>
+<section id="description-23" class="level4">
+<h4 class="anchored" data-anchor-id="description-23">Description:</h4>
+<p>Generates a scree plot to visualize the explained variance ratio of each principal component.</p>
+</section>
+<section id="parameters-23" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-23">Parameters:</h4>
+<ul>
+<li>pca: PCA object
+<ul>
+<li>Fitted PCA object</li>
+</ul></li>
+<li>title: str, default=’’
+<ul>
+<li>Title for the scree plot</li>
+</ul></li>
+</ul>
+</section>
+<section id="returns-22" class="level4">
+<h4 class="anchored" data-anchor-id="returns-22">Returns:</h4>
+<ul>
+<li>None</li>
+</ul>
+</section>
+</section>
+<section id="plot_loadings" class="level3">
+<h3 class="anchored" data-anchor-id="plot_loadings">plot_loadings</h3>
+<section id="description-24" class="level4">
+<h4 class="anchored" data-anchor-id="description-24">Description:</h4>
+<p>Generates a bar plot of the loadings for a specified principal component.</p>
+</section>
+<section id="parameters-24" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-24">Parameters:</h4>
+<ul>
+<li>pca: PCA object
+<ul>
+<li>Fitted PCA object</li>
+</ul></li>
+<li>feature_names: list
+<ul>
+<li>List of feature names corresponding to the original data</li>
+</ul></li>
+<li>pc_index: int, default=1
+<ul>
+<li>Index of the principal component to plot (1-based index)</li>
+</ul></li>
+<li>title: str, default=’’
+<ul>
+<li>Title for the loadings plot</li>
+</ul></li>
+</ul>
+</section>
+<section id="returns-23" class="level4">
+<h4 class="anchored" data-anchor-id="returns-23">Returns:</h4>
+<ul>
+<li>None</li>
+</ul>
+</section>
+</section>
+<section id="plot_pc_vs_time" class="level3">
+<h3 class="anchored" data-anchor-id="plot_pc_vs_time">plot_pc_vs_time</h3>
+<section id="description-25" class="level4">
+<h4 class="anchored" data-anchor-id="description-25">Description:</h4>
+<p>Generates a time series plot of a specified principal component over time. Requires a date column in the dataframe.</p>
+</section>
+<section id="parameters-25" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-25">Parameters:</h4>
+<ul>
+<li>df: DataFrame
+<ul>
+<li>DataFrame containing principal component scores and a date column</li>
+</ul></li>
+<li>pc_index: int, default=1
+<ul>
+<li>Index of the principal component to plot (1-based index)</li>
+</ul></li>
+<li>date_col: str, default=‘date’
+<ul>
+<li>Name of the column containing date information</li>
+</ul></li>
+<li>title: str, default=’’
+<ul>
+<li>Title for the time series plot</li>
+</ul></li>
+</ul>
+</section>
+<section id="returns-24" class="level4">
+<h4 class="anchored" data-anchor-id="returns-24">Returns:</h4>
+<ul>
+<li>None</li>
+</ul>
+</section>
+</section>
+<section id="tsne" class="level3">
+<h3 class="anchored" data-anchor-id="tsne">tsne</h3>
+<section id="description-26" class="level4">
+<h4 class="anchored" data-anchor-id="description-26">Description:</h4>
+<p>Scales input data and applies t-SNE for dimensionality reduction. Displays a scatter plot of the t-SNE results colored by KMeans cluster labels.</p>
+</section>
+<section id="parameters-26" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-26">Parameters:</h4>
+<ul>
+<li>df: DataFrame
+<ul>
+<li>DataFrame containing features for t-SNE</li>
+</ul></li>
+<li>perplexity: int, default=30
+<ul>
+<li>Perplexity parameter for t-SNE</li>
+</ul></li>
+<li>n_clusters: int, default=5
+<ul>
+<li>Number of clusters for KMeans clustering</li>
+</ul></li>
+<li>title: str, default=“”
+<ul>
+<li>Title for the t-SNE plot</li>
+</ul></li>
+</ul>
+</section>
+<section id="returns-25" class="level4">
+<h4 class="anchored" data-anchor-id="returns-25">Returns:</h4>
+<ul>
+<li>None</li>
+</ul>
+</section>
+</section>
+</section>
+<section id="clustering.py" class="level2">
+<h2 class="anchored" data-anchor-id="clustering.py">clustering.py</h2>
+<section id="kmeans" class="level3">
+<h3 class="anchored" data-anchor-id="kmeans">kmeans</h3>
+<section id="description-27" class="level4">
+<h4 class="anchored" data-anchor-id="description-27">Description:</h4>
+<p>Scales input data and applies KMeans clustering algorithm. Displays a t-SNE plot of the original data.</p>
+</section>
+<section id="parameters-27" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-27">Parameters:</h4>
+<ul>
+<li>df: DataFrame
+<ul>
+<li>DataFrame containing features for clustering</li>
+</ul></li>
+<li>n_clusters: int, default=4
+<ul>
+<li>Number of clusters to form</li>
+</ul></li>
+<li>title: str, default=“”
+<ul>
+<li>Title for the t-SNE plot</li>
+</ul></li>
+</ul>
+</section>
+<section id="returns-26" class="level4">
+<h4 class="anchored" data-anchor-id="returns-26">Returns:</h4>
+<ul>
+<li>labels: ndarray
+<ul>
+<li>Cluster labels assigned to each data point</li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section id="plot_solar_shapes" class="level3">
+<h3 class="anchored" data-anchor-id="plot_solar_shapes">plot_solar_shapes</h3>
+<section id="description-28" class="level4">
+<h4 class="anchored" data-anchor-id="description-28">Description:</h4>
+<p>Maps ordered labels back to the original solar data and plots the average solar shape with colors corresponding to cluster labels.</p>
+</section>
+<section id="parameters-28" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-28">Parameters:</h4>
+<ul>
+<li>df_original: DataFrame
+<ul>
+<li>Original DataFrame containing solar data</li>
+</ul></li>
+<li>labels: ndarray
+<ul>
+<li>Cluster labels assigned to each day</li>
+</ul></li>
+<li>title: str, default=“”
+<ul>
+<li>Title for the solar shapes plot</li>
+</ul></li>
+</ul>
+</section>
+<section id="returns-27" class="level4">
+<h4 class="anchored" data-anchor-id="returns-27">Returns:</h4>
+<ul>
+<li>None</li>
+</ul>
+</section>
+</section>
+<section id="plot_elbow" class="level3">
+<h3 class="anchored" data-anchor-id="plot_elbow">plot_elbow</h3>
+<section id="description-29" class="level4">
+<h4 class="anchored" data-anchor-id="description-29">Description:</h4>
+<p>Generates an elbow plot to help determine the optimal number of clusters for KMeans clustering.</p>
+</section>
+<section id="parameters-29" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-29">Parameters:</h4>
+<ul>
+<li>X: ndarray
+<ul>
+<li>Scaled feature data for clustering</li>
+</ul></li>
+<li>max_k: int, default=12
+<ul>
+<li>Maximum number of clusters to consider</li>
+</ul></li>
+<li>title: str, default=“Elbow Plot”
+<ul>
+<li>Title for the elbow plot</li>
+</ul></li>
+</ul>
+</section>
+<section id="returns-28" class="level4">
+<h4 class="anchored" data-anchor-id="returns-28">Returns:</h4>
+<ul>
+<li>None</li>
+</ul>
+</section>
+</section>
+<section id="dbscan" class="level3">
+<h3 class="anchored" data-anchor-id="dbscan">dbscan</h3>
+<section id="description-30" class="level4">
+<h4 class="anchored" data-anchor-id="description-30">Description:</h4>
+<p>Scales input data and applies DBSCAN clustering algorithm. Displays a t-SNE plot of the original data.</p>
+</section>
+<section id="parameters-30" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-30">Parameters:</h4>
+<ul>
+<li>df: DataFrame
+<ul>
+<li>DataFrame containing features for clustering</li>
+</ul></li>
+<li>eps: float, default=0.5
+<ul>
+<li>The maximum distance between two samples for one to be considered as in the neighborhood of the other</li>
+</ul></li>
+<li>min_samples: int, default=5
+<ul>
+<li>The number of samples in a neighborhood for a point to be considered as a core point</li>
+</ul></li>
+<li>title: str, default=“DBSCAN Clustering”
+<ul>
+<li>Title for the t-SNE plot #### Returns:</li>
+</ul></li>
+<li>labels: ndarray
+<ul>
+<li>Cluster labels assigned to each data point</li>
+</ul></li>
+<li>n_clusters: int
+<ul>
+<li>Number of clusters found</li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section id="hierarchical_clustering" class="level3">
+<h3 class="anchored" data-anchor-id="hierarchical_clustering">hierarchical_clustering</h3>
+<section id="description-31" class="level4">
+<h4 class="anchored" data-anchor-id="description-31">Description:</h4>
+<p>Scales input data and applies Hierarchical Agglomerative Clustering algorithm. Displays a t-SNE plot of the original data.</p>
+</section>
+<section id="parameters-31" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-31">Parameters:</h4>
+<ul>
+<li>df: DataFrame
+<ul>
+<li>DataFrame containing features for clustering</li>
+</ul></li>
+<li>n_clusters: int, default=4
+<ul>
+<li>Number of clusters to form</li>
+</ul></li>
+<li>title: str, default=“Hierarchical Clustering”
+<ul>
+<li>Title for the t-SNE plot</li>
+</ul></li>
+</ul>
+</section>
+<section id="returns-29" class="level4">
+<h4 class="anchored" data-anchor-id="returns-29">Returns:</h4>
+<ul>
+<li>labels: ndarray
+<ul>
+<li>Cluster labels assigned to each data point</li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section id="silhouette_vis" class="level3">
+<h3 class="anchored" data-anchor-id="silhouette_vis">silhouette_vis</h3>
+<section id="description-32" class="level4">
+<h4 class="anchored" data-anchor-id="description-32">Description:</h4>
+<p>Generates a silhouette plot to visualize the quality of clustering. Primarily copied from DSAN 5000 course materials.</p>
+</section>
+<section id="parameters-32" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-32">Parameters:</h4>
+<ul>
+<li>X: ndarray
+<ul>
+<li>Scaled feature data for clustering</li>
+</ul></li>
+<li>num_clusters: int
+<ul>
+<li>Number of clusters</li>
+</ul></li>
+<li>labels: ndarray
+<ul>
+<li>Cluster labels assigned to each data point</li>
+</ul></li>
+</ul>
+</section>
+<section id="returns-30" class="level4">
+<h4 class="anchored" data-anchor-id="returns-30">Returns:</h4>
+<ul>
+<li>None</li>
+</ul>
+</section>
+</section>
+</section>
 </section>
 <section id="supervised-learning" class="level1">
 <h1>Supervised Learning</h1>
 <section id="funcs.py-1" class="level2">
 <h2 class="anchored" data-anchor-id="funcs.py-1">funcs.py</h2>
 <section id="class-solarregressor" class="level3">
-<h3 class="anchored" data-anchor-id="class-solarregressor">Class SolarRegressor:</h3>
-<section id="description-17" class="level4">
-<h4 class="anchored" data-anchor-id="description-17">Description:</h4>
+<h3 class="anchored" data-anchor-id="class-solarregressor">Class SolarRegressor</h3>
+<section id="description-33" class="level4">
+<h4 class="anchored" data-anchor-id="description-33">Description:</h4>
 <p>Implements a PyTorch neural network model for regression tasks. 64 input nodes, two hidden layers with 128 and 64 nodes, and one output node.</p>
 </section>
 </section>
 <section id="class-binaryclassifier" class="level3">
-<h3 class="anchored" data-anchor-id="class-binaryclassifier">Class BinaryClassifier:</h3>
-<section id="description-18" class="level4">
-<h4 class="anchored" data-anchor-id="description-18">Description:</h4>
+<h3 class="anchored" data-anchor-id="class-binaryclassifier">Class BinaryClassifier</h3>
+<section id="description-34" class="level4">
+<h4 class="anchored" data-anchor-id="description-34">Description:</h4>
 <p>Implements a PyTorch neural network model for binary classification tasks. 64 input nodes, two hidden layers with 128 and 64 nodes, and one output node.</p>
 </section>
 </section>
 <section id="class-multiclassifier" class="level3">
-<h3 class="anchored" data-anchor-id="class-multiclassifier">Class MultiClassifier:</h3>
-<section id="description-19" class="level4">
-<h4 class="anchored" data-anchor-id="description-19">Description:</h4>
+<h3 class="anchored" data-anchor-id="class-multiclassifier">Class MultiClassifier</h3>
+<section id="description-35" class="level4">
+<h4 class="anchored" data-anchor-id="description-35">Description:</h4>
 <p>Implements a PyTorch neural network model for multi-class classification tasks. 64 input nodes, two hidden layers with 128 and 64 nodes, and output nodes equal to the number of classes.</p>
 </section>
 </section>
 <section id="class-solardataset" class="level3">
-<h3 class="anchored" data-anchor-id="class-solardataset">Class SolarDataset:</h3>
-<section id="description-20" class="level4">
-<h4 class="anchored" data-anchor-id="description-20">Description:</h4>
+<h3 class="anchored" data-anchor-id="class-solardataset">Class SolarDataset</h3>
+<section id="description-36" class="level4">
+<h4 class="anchored" data-anchor-id="description-36">Description:</h4>
 <p>Implements a PyTorch Dataset for loading solar energy data for regression tasks.</p>
 </section>
 </section>
 <section id="class-multidataset" class="level3">
-<h3 class="anchored" data-anchor-id="class-multidataset">Class MultiDataset:</h3>
-<section id="description-21" class="level4">
-<h4 class="anchored" data-anchor-id="description-21">Description:</h4>
+<h3 class="anchored" data-anchor-id="class-multidataset">Class MultiDataset</h3>
+<section id="description-37" class="level4">
+<h4 class="anchored" data-anchor-id="description-37">Description:</h4>
 <p>Implements a PyTorch Dataset for loading data for multi-class classification tasks, with a differently shaped output for Cross Entropy Loss.</p>
 </section>
 </section>
 <section id="multi_class" class="level3">
-<h3 class="anchored" data-anchor-id="multi_class">multi_class:</h3>
-<section id="description-22" class="level4">
-<h4 class="anchored" data-anchor-id="description-22">Description:</h4>
+<h3 class="anchored" data-anchor-id="multi_class">multi_class</h3>
+<section id="description-38" class="level4">
+<h4 class="anchored" data-anchor-id="description-38">Description:</h4>
 <p>Runs a multi-class classification model on the provided data. Uses Cross Entropy Loss and computes MCE metrics</p>
 </section>
-<section id="parameters-17" class="level4">
-<h4 class="anchored" data-anchor-id="parameters-17">Parameters:</h4>
+<section id="parameters-33" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-33">Parameters:</h4>
 <ul>
 <li>X: pandas.DataFrame
 <ul>
@@ -866,8 +1434,8 @@ ul.task-list li input[type="checkbox"] {
 </ul></li>
 </ul>
 </section>
-<section id="returns-16" class="level4">
-<h4 class="anchored" data-anchor-id="returns-16">Returns:</h4>
+<section id="returns-31" class="level4">
+<h4 class="anchored" data-anchor-id="returns-31">Returns:</h4>
 <ul>
 <li>acc: float
 <ul>
@@ -897,13 +1465,13 @@ ul.task-list li input[type="checkbox"] {
 </section>
 </section>
 <section id="binary_class" class="level3">
-<h3 class="anchored" data-anchor-id="binary_class">binary_class:</h3>
-<section id="description-23" class="level4">
-<h4 class="anchored" data-anchor-id="description-23">Description:</h4>
+<h3 class="anchored" data-anchor-id="binary_class">binary_class</h3>
+<section id="description-39" class="level4">
+<h4 class="anchored" data-anchor-id="description-39">Description:</h4>
 <p>Runs a binary classification model on the provided data. Uses Binary Cross Entropy Loss and computes AUC-ROC and Precision-Recall metrics. Uses F1 score maximization to determine optimal threshold.</p>
 </section>
-<section id="parameters-18" class="level4">
-<h4 class="anchored" data-anchor-id="parameters-18">Parameters:</h4>
+<section id="parameters-34" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-34">Parameters:</h4>
 <ul>
 <li>X: pandas.DataFrame
 <ul>
@@ -915,8 +1483,8 @@ ul.task-list li input[type="checkbox"] {
 </ul></li>
 </ul>
 </section>
-<section id="returns-17" class="level4">
-<h4 class="anchored" data-anchor-id="returns-17">Returns:</h4>
+<section id="returns-32" class="level4">
+<h4 class="anchored" data-anchor-id="returns-32">Returns:</h4>
 <ul>
 <li>accuracy: float
 <ul>
@@ -950,13 +1518,13 @@ ul.task-list li input[type="checkbox"] {
 </section>
 </section>
 <section id="regression" class="level3">
-<h3 class="anchored" data-anchor-id="regression">regression:</h3>
-<section id="description-24" class="level4">
-<h4 class="anchored" data-anchor-id="description-24">Description:</h4>
+<h3 class="anchored" data-anchor-id="regression">regression</h3>
+<section id="description-40" class="level4">
+<h4 class="anchored" data-anchor-id="description-40">Description:</h4>
 <p>Runs a regression model on the provided data. Uses Mean Squared Error Loss and computes RMSE and MAE metrics.</p>
 </section>
-<section id="parameters-19" class="level4">
-<h4 class="anchored" data-anchor-id="parameters-19">Parameters:</h4>
+<section id="parameters-35" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-35">Parameters:</h4>
 <ul>
 <li>X: pandas.DataFrame
 <ul>
@@ -968,8 +1536,8 @@ ul.task-list li input[type="checkbox"] {
 </ul></li>
 </ul>
 </section>
-<section id="returns-18" class="level4">
-<h4 class="anchored" data-anchor-id="returns-18">Returns:</h4>
+<section id="returns-33" class="level4">
+<h4 class="anchored" data-anchor-id="returns-33">Returns:</h4>
 <ul>
 <li>rmse: float
 <ul>
@@ -991,13 +1559,13 @@ ul.task-list li input[type="checkbox"] {
 </section>
 </section>
 <section id="train" class="level3">
-<h3 class="anchored" data-anchor-id="train">train:</h3>
-<section id="description-25" class="level4">
-<h4 class="anchored" data-anchor-id="description-25">Description:</h4>
+<h3 class="anchored" data-anchor-id="train">train</h3>
+<section id="description-41" class="level4">
+<h4 class="anchored" data-anchor-id="description-41">Description:</h4>
 <p>Trains a PyTorch model using the provided data loaders and loss function. Implements early stopping based on validation loss improvement. Uses GPU if available. Uses Adam optimizer. Uses 50 epochs by default.</p>
 </section>
-<section id="parameters-20" class="level4">
-<h4 class="anchored" data-anchor-id="parameters-20">Parameters:</h4>
+<section id="parameters-36" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-36">Parameters:</h4>
 <ul>
 <li>model: nn.Module
 <ul>
@@ -1025,8 +1593,8 @@ ul.task-list li input[type="checkbox"] {
 </ul></li>
 </ul>
 </section>
-<section id="returns-19" class="level4">
-<h4 class="anchored" data-anchor-id="returns-19">Returns:</h4>
+<section id="returns-34" class="level4">
+<h4 class="anchored" data-anchor-id="returns-34">Returns:</h4>
 <ul>
 <li>preds: numpy.ndarray
 <ul>
@@ -1040,13 +1608,13 @@ ul.task-list li input[type="checkbox"] {
 </section>
 </section>
 <section id="split" class="level3">
-<h3 class="anchored" data-anchor-id="split">split:</h3>
-<section id="description-26" class="level4">
-<h4 class="anchored" data-anchor-id="description-26">Description:</h4>
+<h3 class="anchored" data-anchor-id="split">split</h3>
+<section id="description-42" class="level4">
+<h4 class="anchored" data-anchor-id="description-42">Description:</h4>
 <p>Splits the provided data into training, validation, and test sets. Creates PyTorch Datasets and DataLoaders for each set. Uses the specified batch size.</p>
 </section>
-<section id="parameters-21" class="level4">
-<h4 class="anchored" data-anchor-id="parameters-21">Parameters:</h4>
+<section id="parameters-37" class="level4">
+<h4 class="anchored" data-anchor-id="parameters-37">Parameters:</h4>
 <ul>
 <li>X: pandas.DataFrame
 <ul>
@@ -1070,8 +1638,8 @@ ul.task-list li input[type="checkbox"] {
 </ul></li>
 </ul>
 </section>
-<section id="returns-20" class="level4">
-<h4 class="anchored" data-anchor-id="returns-20">Returns:</h4>
+<section id="returns-35" class="level4">
+<h4 class="anchored" data-anchor-id="returns-35">Returns:</h4>
 <ul>
 <li>train_loader: DataLoader
 <ul>

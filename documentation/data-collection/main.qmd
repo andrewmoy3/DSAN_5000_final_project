@@ -4,7 +4,7 @@ Contains two modules, one for gathering solar generation data, and one for gathe
 
 ## solar_eia.py
 
-### 1. fetch_solar_generation_data
+### fetch_solar_generation_data
 
 #### Description:
 
@@ -21,7 +21,7 @@ The data is from 2019-01-01 to 2025-12-04 and is hourly.
 
 ## weather_open_meteo.py
 
-### fetch:
+### fetch
 
 #### Description:
 

@@ -29,16 +29,13 @@ In addition to the full dataset, each respondent's data is separated into its ow
 Missing data was identified using built in Pandas functions, and simply removed from the dataset -- the data volume was large enough that removing rows with missing values was not impactful. Date/respondent pairs without hours 1 through 24 were also removed. Rows that could not be converted to Pandas datetime objects were removed. Whenever missing data is encountered, the number of deleted rows is printed to the terminal.
 
 ### Outlier Detection and Treatment:
-Identify Outliers: Describe the methods you used to detect outliers in the dataset.
-Addressing Outliers: Explain how outliers were treated (e.g., removal, transformation, or retaining them for analysis).
-Visualize Outliers: Use visualizations (e.g., box plots) to show how outliers were managed.
+No outlier treatment was performed on individual datapoints, due to the size and nature of the data. It is hard to determine whether outliers in solar generation data and weather data are truly wrong due to their highly variable nature. 
 
 ### Data Type Correction and Formatting:
 Pandas datetime objects were used for date columns to easily extract day and hours, as well as standaridize the format across datasets. All features are numeric, except for the respondent column.
 
-### Transformation / Normalization
-Impact of Changes: Briefly explain why these changes were necessary for accurate analysis.
-Normalization 
+### Normalization
+Normalization is done on the fly when required during modeling, so no normalization is performed during data cleaning. 
 
 ## Challenges
 

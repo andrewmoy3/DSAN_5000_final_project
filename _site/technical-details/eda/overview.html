@@ -126,10 +126,6 @@ ul.task-list li input[type="checkbox"] {
  <span class="dropdown-text">Supervised Learning</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../../technical-details/progress-log.html">
- <span class="dropdown-text">Progress Log</span></a>
-  </li>  
-        <li>
     <a class="dropdown-item" href="../../technical-details/llm-usage-log.html">
  <span class="dropdown-text">LLM usage Log</span></a>
   </li>  
@@ -182,18 +178,15 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#exloratory-data-analysis" id="toc-exloratory-data-analysis" class="nav-link active" data-scroll-target="#exloratory-data-analysis">Exloratory Data Analysis</a>
-  <ul class="collapse">
-  <li><a href="#univariate-analysis" id="toc-univariate-analysis" class="nav-link" data-scroll-target="#univariate-analysis">Univariate Analysis</a></li>
+  <li><a href="#univariate-analysis" id="toc-univariate-analysis" class="nav-link active" data-scroll-target="#univariate-analysis">Univariate Analysis</a></li>
   <li><a href="#bivariate-analysis" id="toc-bivariate-analysis" class="nav-link" data-scroll-target="#bivariate-analysis">Bivariate Analysis</a>
   <ul class="collapse">
   <li><a href="#features-over-time" id="toc-features-over-time" class="nav-link" data-scroll-target="#features-over-time">Features Over Time</a></li>
-  <li><a href="#scatter-plots-with-weather-features" id="toc-scatter-plots-with-weather-features" class="nav-link" data-scroll-target="#scatter-plots-with-weather-features">Scatter Plots with Weather Features</a></li>
+  <li><a href="#weather-features" id="toc-weather-features" class="nav-link" data-scroll-target="#weather-features">Weather Features</a></li>
   <li><a href="#radiation-features" id="toc-radiation-features" class="nav-link" data-scroll-target="#radiation-features">Radiation Features</a></li>
   </ul></li>
   <li><a href="#multivariate-analysis" id="toc-multivariate-analysis" class="nav-link" data-scroll-target="#multivariate-analysis">Multivariate Analysis</a></li>
   <li><a href="#statistical-analysis" id="toc-statistical-analysis" class="nav-link" data-scroll-target="#statistical-analysis">Statistical Analysis</a></li>
-  </ul></li>
   </ul>
 </nav>
     </div>
@@ -203,12 +196,10 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<section id="exloratory-data-analysis" class="level1">
-<h1>Exloratory Data Analysis</h1>
-<p>In this section we explore a variety of plots of the now cleaned data, with each section representing a different type of analysis. Unlike previous sections, code will be executed throughout the narrative of the document, with explanations provided for each plot. The implementation of each function is described in the ‘EDA’ section of the code documentation.</p>
+<p>In this section we explore a variety of plots of the now cleaned data, with each section representing a different type of analysis. The implementation of each function is described in the ‘EDA’ section of the code documentation.</p>
 <section id="univariate-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="univariate-analysis">Univariate Analysis</h2>
-<p>We are going to look at a few figures to understand the data a little better. First, we will look at the solar generation of each respondent to see who is generation the most electricity via solar power.</p>
+<p>We are going to look at a few figures to understand the data a little better. First, we will look at the solar generation of each respondent to see which respondent generates the most electricity via solar power.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../../assets/all_boxplots.png" class="img-fluid figure-img"></p>
@@ -238,12 +229,12 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <p>Again, we see the seven years quite clearly. We know that summer is hotter than winter, but are wind and cloud cover seasonal as well?</p>
 <p><img src="../../assets/wind.png" class="img-fluid" alt="US Wind Speed"> <img src="../../assets/cloud.png" class="img-fluid" alt="US Cloud Cover"></p>
-<p>There is definitely a little seasonality, but different regions likely have different patterns. This seems like it will be a common theme – let’s try with small regions.</p>
-<p><img src="../../assets/florida_wind.png" class="img-fluid" alt="US Wind Speed"> <img src="../../assets/florida_cloud.png" class="img-fluid" alt="US Cloud Cover"></p>
+<p>There is definitely a little seasonality, but different regions likely have different patterns. Let’s try with specific regions.</p>
+<p><img src="../../assets/florida_wind.png" class="img-fluid" alt="US Wind Speed"> <img src="../../assets/florida_clouds.png" class="img-fluid" alt="US Cloud Cover"></p>
 <p>There does not seem to be any seasonality for either wind speed or cloud cover (many respondents were checked). This specific plot seems to show mildly higher wind speeds during summer (or winter) months, but it is a small effect.</p>
 </section>
-<section id="scatter-plots-with-weather-features" class="level3">
-<h3 class="anchored" data-anchor-id="scatter-plots-with-weather-features">Scatter Plots with Weather Features</h3>
+<section id="weather-features" class="level3">
+<h3 class="anchored" data-anchor-id="weather-features">Weather Features</h3>
 <p>Now we will make some scatter plots of Solar Generation with a few weather features to see their relationships.</p>
 <p><img src="../../assets/scatter_temp.png" class="img-fluid" alt="Scatter Plot of Solar Generation vs Temperature"> <img src="../../assets/scatter_cloud_max.png" class="img-fluid" alt="Scatter Plot of Solar Generation vs Cloud Cover Max"> <img src="../../assets/scatter_cloud_mean.png" class="img-fluid" alt="Scatter Plot of Solar Generation vs Cloud Cover Mean"></p>
 <p>There is a clear positive correlation between temperature and solar generation, and a clear negative correlation between cloud cover mean and solar generation, which both make sense. It is interesting to see that max cloud cover does not have a relationship with solar generation, likely because it appears that a majority of days have either zero clouds or experience full cloud cover at some point in the day.</p>
@@ -284,7 +275,7 @@ ul.task-list li input[type="checkbox"] {
 <figcaption>Correlation Matrix</figcaption>
 </figure>
 </div>
-<p>The similar features (such as minimum, maximum, and mean relative humidity) have very high correlation with each other, which is to be expected. More interestingly, we see that solar generation positively correlates with temperature and negatively correlates with cloud cover and relative humidity. This also makes sense, as sunny, hot days would produce more solar power. Wind gusts have almost no relationship to solar power, which also makes sense.</p>
+<p>The similar features (such as minimum, maximum, and mean relative humidity) have very high correlation with each other, which is to be expected. More interestingly, we see that solar generation positively correlates with temperature and negatively correlates with cloud cover and relative humidity. This is likely due to sunny, hot days producing more solar power, while clouds cover the sun. Wind gusts have almost no relationship to solar power.</p>
 <p>These correlations are important because we now know which weather features to include in the supervised learning models later on.</p>
 </section>
 <section id="statistical-analysis" class="level2">
@@ -643,7 +634,6 @@ ul.task-list li input[type="checkbox"] {
 <p>It makes sense that these distributions have the highest buckets at zero because there is no generation at night. However, there are some interesting patterns, such as Duke Energy’s, whose multiple peaks indicate that there is either a lot or very little solar generation, and not many hours in between.</p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->

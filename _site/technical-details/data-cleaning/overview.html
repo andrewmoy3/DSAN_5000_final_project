@@ -126,10 +126,6 @@ ul.task-list li input[type="checkbox"] {
  <span class="dropdown-text">Supervised Learning</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../../technical-details/progress-log.html">
- <span class="dropdown-text">Progress Log</span></a>
-  </li>  
-        <li>
     <a class="dropdown-item" href="../../technical-details/llm-usage-log.html">
  <span class="dropdown-text">LLM usage Log</span></a>
   </li>  
@@ -141,7 +137,7 @@ ul.task-list li input[type="checkbox"] {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-code-documentation">    
         <li>
-    <a class="dropdown-item" href="../../documentation/README.qmd">
+    <a class="dropdown-item" href="../../documentation/main.html">
  <span class="dropdown-text">README</span></a>
   </li>  
         <li>
@@ -194,7 +190,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#handling-missing-data" id="toc-handling-missing-data" class="nav-link" data-scroll-target="#handling-missing-data">Handling Missing Data</a></li>
   <li><a href="#outlier-detection-and-treatment" id="toc-outlier-detection-and-treatment" class="nav-link" data-scroll-target="#outlier-detection-and-treatment">Outlier Detection and Treatment:</a></li>
   <li><a href="#data-type-correction-and-formatting" id="toc-data-type-correction-and-formatting" class="nav-link" data-scroll-target="#data-type-correction-and-formatting">Data Type Correction and Formatting:</a></li>
-  <li><a href="#transformation-normalization" id="toc-transformation-normalization" class="nav-link" data-scroll-target="#transformation-normalization">Transformation / Normalization</a></li>
+  <li><a href="#normalization" id="toc-normalization" class="nav-link" data-scroll-target="#normalization">Normalization</a></li>
   </ul></li>
   <li><a href="#challenges" id="toc-challenges" class="nav-link" data-scroll-target="#challenges">Challenges</a>
   <ul class="collapse">
@@ -243,15 +239,15 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="outlier-detection-and-treatment" class="level3">
 <h3 class="anchored" data-anchor-id="outlier-detection-and-treatment">Outlier Detection and Treatment:</h3>
-<p>Identify Outliers: Describe the methods you used to detect outliers in the dataset. Addressing Outliers: Explain how outliers were treated (e.g., removal, transformation, or retaining them for analysis). Visualize Outliers: Use visualizations (e.g., box plots) to show how outliers were managed.</p>
+<p>No outlier treatment was performed on individual datapoints, due to the size and nature of the data. It is hard to determine whether outliers in solar generation data and weather data are truly wrong due to their highly variable nature.</p>
 </section>
 <section id="data-type-correction-and-formatting" class="level3">
 <h3 class="anchored" data-anchor-id="data-type-correction-and-formatting">Data Type Correction and Formatting:</h3>
 <p>Pandas datetime objects were used for date columns to easily extract day and hours, as well as standaridize the format across datasets. All features are numeric, except for the respondent column.</p>
 </section>
-<section id="transformation-normalization" class="level3">
-<h3 class="anchored" data-anchor-id="transformation-normalization">Transformation / Normalization</h3>
-<p>Impact of Changes: Briefly explain why these changes were necessary for accurate analysis. Normalization</p>
+<section id="normalization" class="level3">
+<h3 class="anchored" data-anchor-id="normalization">Normalization</h3>
+<p>Normalization is done on the fly when required during modeling, so no normalization is performed during data cleaning.</p>
 </section>
 </section>
 <section id="challenges" class="level2">

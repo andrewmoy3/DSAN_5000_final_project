@@ -164,10 +164,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">Supervised Learning</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../../technical-details/progress-log.html">
- <span class="dropdown-text">Progress Log</span></a>
-  </li>  
-        <li>
     <a class="dropdown-item" href="../../technical-details/llm-usage-log.html">
  <span class="dropdown-text">LLM usage Log</span></a>
   </li>  
@@ -331,7 +327,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1>Binary Classification</h1>
 <section id="objective" class="level2">
 <h2 class="anchored" data-anchor-id="objective">Objective</h2>
-<p>Ramping is an extremely important aspect of grid stability, as variable renewable enregy sources can cause sudden increases or decreases in power generation. Being able to predict this ramping is very important for grid stability. This binary classifier attempts to predict whether a day is a high ramp day or not based on weather data. A high ramp day is somewhat arbitrarily defined as a day where the maximum change in solar generation from hour to hour is in the 80th percentile of the entire dataset.</p>
+<p>Ramping is an extremely important aspect of grid stability, as variable renewable energy sources can cause sudden increases or decreases in power generation. Being able to predict this ramping is very important for grid stability. This binary classifier attempts to predict whether a day is a high ramp day or not based on weather data. A high ramp day is somewhat arbitrarily defined as a day where the maximum change in solar generation from hour to hour is in the 80th percentile of the entire dataset.</p>
 </section>
 <section id="metrics-1" class="level2">
 <h2 class="anchored" data-anchor-id="metrics-1">Metrics</h2>
@@ -362,13 +358,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="results-1" class="level2">
 <h2 class="anchored" data-anchor-id="results-1">Results</h2>
+<p><img src="../../assets/accuracy.png" class="img-fluid" alt="Accuracy"> <img src="../../assets/precision.png" class="img-fluid" alt="Precision"> <img src="../../assets/recall.png" class="img-fluid" alt="Recall"> <img src="../../assets/f1.png" class="img-fluid" alt="F1 Score">t <img src="../../assets/roc.png" class="img-fluid" alt="ROC Curve"> <img src="../../assets/all.png" class="img-fluid" alt="All Metrics"></p>
+<p>The boxplots of all the metrics show very strong performance. Notably, recall is higher than precision, meaning that we guess too many positives, but this is often acceptable as most use cases prefer false positives over false negatives. The ROC curve is very close to perfect, indicating that the model is very good at ranking positive examples higher than negative examples.</p>
 </section>
 </section>
 <section id="multiclass-classification" class="level1">
 <h1>Multiclass Classification</h1>
 <section id="metrics-2" class="level2">
 <h2 class="anchored" data-anchor-id="metrics-2">Metrics</h2>
-<p>Multiclass classification metrics are very similar to binary classification metrics, as they are structurally the same problem. The only difference is that now we select one of more than two classes, so we must change the way we visualize the results</p>
+<p>Multiclass classification metrics are very similar to binary classification metrics, as they are structurally the same problem. The only difference is that now we select one of more than two classes, so we must change the way we visualize the results.</p>
 <section id="confusion-matrix" class="level3">
 <h3 class="anchored" data-anchor-id="confusion-matrix">Confusion Matrix</h3>
 <p>A confusion matrix is a table with n rows and n columns where n is the number of classes. On one axis is the predicted classes, and on the other is the true classes. It essentially shows recall for each class, as well as which classifies were misclassified as which other classes.</p>
@@ -384,7 +382,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="results-2" class="level2">
 <h2 class="anchored" data-anchor-id="results-2">Results</h2>
+<p>Below are two confusion matrices for two different respondents. They show that the model is able to predict the clusters with reasonable accuracy, as the boxes along the diagonal are the largest. This is actually very important and core to the original idea of the project, as it shows that the clusters defined by us can be predicted from data independent from the clustering algorithm.</p>
 <p><img src="../../assets/cm1.png" class="img-fluid" alt="Confusion Matrix"> <img src="../../assets/cm2.png" class="img-fluid" alt="Confusion Matrix 2"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../assets/multi.png" class="img-fluid figure-img"></p>
+<figcaption>All Metrics</figcaption>
+</figure>
+</div>
+<p>The boxplot of the three metrics is not as impressive as that of the binary classification task, but it is a much more involved and difficult task with intermediary steps. That being said, the scores are high enough to still be considered reasonably strong for most respondents, which is a positive.</p>
 </section>
 </section>
 <section id="code" class="level1">

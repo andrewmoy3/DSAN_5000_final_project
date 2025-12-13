@@ -12,21 +12,21 @@ title: "Progress log"
 * [X] Document data collection
 * [X] clean data 
 * [X]  merge datasets together
-* [ ]  document data cleaning and merging
+* [X]  document data cleaning and merging
 * [X]  Document data gathering code
-* [ ]  Document data cleaning code
-* [ ]  EDA
-* [ ]  document EDA
-* [ ]  document EDA code
-* [ ]  USL
-* [ ]  document USl
-* [ ]  document USL code
-* [ ]  SL regression
-* [ ]  document regression
-* [ ]  document regression code
-* [ ]  SL BC
-* [ ]  document BC
-* [ ]  document BC code
-* [ ]  SL MC
-* [ ]  document MC
-* [ ]  document MC code
+* [X]  Document data cleaning code
+* [X]  EDA
+* [X]  document EDA
+* [X]  document EDA code
+* [X]  USL
+* [X]  document USl
+* [X]  document USL code
+* [X]  SL regression
+* [X]  document regression
+* [X]  document regression code
+* [X]  SL BC
+* [X]  document BC
+* [X]  document BC code
+* [X]  SL MC
+* [X]  document MC
+* [X]  document MC code

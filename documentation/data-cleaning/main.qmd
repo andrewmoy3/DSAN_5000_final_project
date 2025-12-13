@@ -70,7 +70,7 @@ Merges two datasets on specified columns and saves the result to an output file.
 
 ## clean_merged_data.py
 
-### clean_merged_data:
+### clean_merged_data
 
 #### Description:
 Extreme specificity to this project. Renames, reformats, processes, and adds columns necessary for the project. Merges daily weather data into the merged data file on hardcoded columns. Splits data into years. Saves the final cleaned dataframes to a CSV. Splits final dataframes by respondent and saves to separate CSVs.
@@ -91,7 +91,7 @@ Extreme specificity to this project. Renames, reformats, processes, and adds col
 ## funcs.py
 This file includes many helper functions that are used sporadically by all other modules.
 
-### remove_missing_and_duplicate_rows:
+### remove_missing_and_duplicate_rows
 
 #### Description:
 
@@ -105,7 +105,7 @@ Removes rows with missing values and duplicate rows from the provided dataframe.
 - df: pandas.DataFrame
     - cleaned dataframe with missing and duplicate rows removed
 
-### remove_duplicates_chunks:
+### remove_duplicates_chunks
 
 #### Description:
 Removes duplicate rows from a large CSV file in chunks to handle memory constraints. Functionally identical to remove_missing_and_duplicate_rows. Saves the cleaned data to the provided output file.
@@ -123,7 +123,7 @@ Removes duplicate rows from a large CSV file in chunks to handle memory constrai
 #### Returns:
 - None
 
-### divide_by_year:
+### divide_by_year
 
 #### Description:
 Divides a large CSV file into separate CSV files based on the year extracted from a 'date' column, assumed to be in datetime parseable format. Automatically creates the output year folders if they do not exist.
@@ -137,7 +137,7 @@ Divides a large CSV file into separate CSV files based on the year extracted fro
 #### Returns:
 - None
 
-### get_respondent_names:
+### get_respondent_names
 
 #### Description:
 Returns a list of respondent names given the original data folder path
@@ -149,7 +149,7 @@ Returns a list of respondent names given the original data folder path
 - respondent_names: list of strings
     - list of respondent names
 
-### get_respondent_data:
+### get_respondent_data
 
 #### Description:
 Returns a concatenated dataframe of a specific respondent from all years
@@ -166,7 +166,7 @@ Returns a concatenated dataframe of a specific respondent from all years
 - df: pandas.DataFrame
     - concatenated dataframe of the respondent's data
 
-### get_all_data:
+### get_all_data
 
 #### Description:
 Returns a concatenated dataframe of a specific column from all years
@@ -181,7 +181,7 @@ Returns a concatenated dataframe of a specific column from all years
 - df: pandas.DataFrame
     - concatenated dataframe of all data
 
-### get_year_data:
+### get_year_data
 
 #### Description:
 Returns a dataframe of all data for a specific year
@@ -199,7 +199,7 @@ Returns a dataframe of all data for a specific year
 - df: pandas.DataFrame
     - dataframe of all data for the specified year
 
-### get_respondent_year_data:
+### get_respondent_year_data
 
 #### Description:
 Returns a dataframe of a specific respondent for a specific year
@@ -220,7 +220,7 @@ Returns a dataframe of a specific respondent for a specific year
 - df: pandas.DataFrame
     - dataframe of the respondent's data for the specified year
 
-### normalize_solar:
+### normalize_solar
 
 #### Description:
 

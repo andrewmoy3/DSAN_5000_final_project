@@ -2,7 +2,7 @@
 
 ## Metrics
 
-Multiclass classification metrics are very similar to binary classification metrics, as they are structurally the same problem. The only difference is that now we select one of more than two classes, so we must change the way we visualize the results
+Multiclass classification metrics are very similar to binary classification metrics, as they are structurally the same problem. The only difference is that now we select one of more than two classes, so we must change the way we visualize the results.
 
 ### Confusion Matrix
 A confusion matrix is a table with n rows and n columns where n is the number of classes. On one axis is the predicted classes, and on the other is the true classes. It essentially shows recall for each class, as well as which classifies were misclassified as which other classes.

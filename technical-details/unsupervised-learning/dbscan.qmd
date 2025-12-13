@@ -17,7 +17,7 @@ It looks decent, with clear horizontal separations between cluster 1 and cluster
 
 ![DBSCAN Silhouette Plot](../../assets/bad_dbscan.png)
 
-Almost all of the points belong to the same cluster! This makes a lot of sense, because with the shapes of our solar generation data, the curves are going to overlap too much to form distinct separations, so they all blend into a single cluster. This is a major issue and makes DBSCAN unusable for this dataset.
+Almost all of the points belong to the same cluster! With the shapes of our solar generation data, the curves are going to overlap too much to form distinct separations, so they all blend into a single cluster. This is a major issue and makes DBSCAN unusable for this dataset.
 
 
 

@@ -161,10 +161,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">Supervised Learning</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../../technical-details/progress-log.html">
- <span class="dropdown-text">Progress Log</span></a>
-  </li>  
-        <li>
     <a class="dropdown-item" href="../../technical-details/llm-usage-log.html">
  <span class="dropdown-text">LLM usage Log</span></a>
   </li>  
@@ -335,7 +331,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="weather-data-2" class="level3">
 <h3 class="anchored" data-anchor-id="weather-data-2">Weather Data</h3>
-<p>The collection of weather data includes both daily and hourly measurements; the hourly measurements are intended to align with solar generation data, while the daily measurements are intended to be used in supervised learning, as the unsupervised learning model will use the hourly data to model full days. Data dating back to 1940 is available, but only dates matching the solar generation data was downloaded.</p>
+<p>The collection of weather data includes both daily and hourly measurements; the hourly measurements are intended to align with solar generation data, while the daily measurements are intended to be used in supervised learning, as the unsupervised learning model will use the hourly data to model full days. Data dating back to 1940 is available, but only dates matching the solar generation data were downloaded.</p>
 <p>Additionally, we had to select the location of the weather data. Each balancing authority has a region of coverage, which does not lend itself to a specific latitude and longitude. The names of the unique balancing authorities were gathered from the raw solar generation data, and artificial intellgience was used to provide the approximate latitude and longitude of the midpoint of each authority’s region. These coordinates were then fed into the Open-Meteo API.</p>
 <section id="hourly-weather-features" class="level4">
 <h4 class="anchored" data-anchor-id="hourly-weather-features">Hourly Weather Features</h4>

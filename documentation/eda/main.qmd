@@ -4,7 +4,7 @@ Contains functions for exploratory data analysis. Used throughout modules to plo
 
 ## boxplot.py 
 
-### boxplot:
+### boxplot
 
 #### Description:
 Creates a boxplot for a single feature in the dataframe.
@@ -22,7 +22,7 @@ Creates a boxplot for a single feature in the dataframe.
 - None
 
 
-### multi_boxplot:
+### multi_boxplot
 
 #### Description:
 Creates boxplots on the same figure for multiple features in the dataframe. Best use case is when it is the same feature for different units of observation.
@@ -41,7 +41,7 @@ Creates boxplots on the same figure for multiple features in the dataframe. Best
 
 ## histogram.py
 
-### histogram:
+### histogram
 
 #### Description:
 Creates a histogram for a single feature in the dataframe.
@@ -62,7 +62,7 @@ Creates a histogram for a single feature in the dataframe.
 
 ## correlation.py
 
-### correlation_matrix:
+### correlation_matrix
 
 #### Description:
 Creates and displays a correlation matrix heatmap for the dataframe. Can not specify columns, uses all columns.
@@ -79,7 +79,7 @@ Creates and displays a correlation matrix heatmap for the dataframe. Can not spe
 
 ## scatter.py
 
-### scatter:
+### scatter
 
 #### Description:
 Creates a scatter plot for two features in the dataframe.

@@ -2,33 +2,33 @@
 
 ## funcs.py
 
-### Class SolarRegressor:
+### Class SolarRegressor
 
 #### Description:
 
 Implements a PyTorch neural network model for regression tasks. 64 input nodes, two hidden layers with 128 and 64 nodes, and one output node.
 
-### Class BinaryClassifier:
+### Class BinaryClassifier
 
 #### Description:
 Implements a PyTorch neural network model for binary classification tasks. 64 input nodes, two hidden layers with 128 and 64 nodes, and one output node.
 
-### Class MultiClassifier:
+### Class MultiClassifier
 
 #### Description:
 Implements a PyTorch neural network model for multi-class classification tasks. 64 input nodes, two hidden layers with 128 and 64 nodes, and output nodes equal to the number of classes.
 
-### Class SolarDataset:
+### Class SolarDataset
 
 #### Description:
 Implements a PyTorch Dataset for loading solar energy data for regression tasks.
 
-### Class MultiDataset:
+### Class MultiDataset
 
 #### Description:
 Implements a PyTorch Dataset for loading data for multi-class classification tasks, with a differently shaped output for Cross Entropy Loss.
 
-### multi_class:
+### multi_class
 
 #### Description:
 Runs a multi-class classification model on the provided data. Uses Cross Entropy Loss and computes MCE metrics
@@ -53,7 +53,7 @@ Runs a multi-class classification model on the provided data. Uses Cross Entropy
 - y: numpy.ndarray
     - true labels for the test set
 
-### binary_class:
+### binary_class
 
 #### Description:
 Runs a binary classification model on the provided data. Uses Binary Cross Entropy Loss and computes AUC-ROC and Precision-Recall metrics. Uses F1 score maximization to determine optimal threshold.
@@ -80,7 +80,8 @@ Runs a binary classification model on the provided data. Uses Binary Cross Entro
 - y: numpy.ndarray
     - true labels for the test set
 
-### regression:
+### regression
+
 #### Description:
 Runs a regression model on the provided data. Uses Mean Squared Error Loss and computes RMSE and MAE metrics. 
 
@@ -100,7 +101,8 @@ Runs a regression model on the provided data. Uses Mean Squared Error Loss and c
 - y: numpy.ndarray
     - true values for the test set
 
-### train:   
+### train
+
 #### Description:
 Trains a PyTorch model using the provided data loaders and loss function. Implements early stopping based on validation loss improvement. Uses GPU if available. Uses Adam optimizer. Uses 50 epochs by default.
 
@@ -124,7 +126,7 @@ Trains a PyTorch model using the provided data loaders and loss function. Implem
 - y: numpy.ndarray
     - true values for the test set
 
-### split:
+### split
 
 #### Description:
 Splits the provided data into training, validation, and test sets. Creates PyTorch Datasets and DataLoaders for each set. Uses the specified batch size.

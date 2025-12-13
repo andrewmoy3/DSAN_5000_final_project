@@ -1,9 +1,7 @@
-# Exloratory Data Analysis
- 
-In this section we explore a variety of plots of the now cleaned data, with each section representing a different type of analysis. Unlike previous sections, code will be executed throughout the narrative of the document, with explanations provided for each plot. The implementation of each function is described in the 'EDA' section of the code documentation.
+In this section we explore a variety of plots of the now cleaned data, with each section representing a different type of analysis. The implementation of each function is described in the 'EDA' section of the code documentation.
 
 ## Univariate Analysis
-We are going to look at a few figures to understand the data a little better. First, we will look at the solar generation of each respondent to see who is generation the most electricity via solar power. 
+We are going to look at a few figures to understand the data a little better. First, we will look at the solar generation of each respondent to see which respondent generates the most electricity via solar power. 
 
 ![All Boxplots](../../assets/all_boxplots.png)
 
@@ -29,15 +27,15 @@ Again, we see the seven years quite clearly. We know that summer is hotter than 
 ![US Wind Speed](../../assets/wind.png)
 ![US Cloud Cover](../../assets/cloud.png)
 
-There is definitely a little seasonality, but different regions likely have different patterns. This seems like it will be a common theme -- let's try with small regions.
+There is definitely a little seasonality, but different regions likely have different patterns. Let's try with specific regions.
 
 ![US Wind Speed](../../assets/florida_wind.png)
-![US Cloud Cover](../../assets/florida_cloud.png)
+![US Cloud Cover](../../assets/florida_clouds.png)
 
 There does not seem to be any seasonality for either wind speed or cloud cover (many respondents were checked). This specific plot seems to show mildly higher wind speeds during summer (or winter) months, but it is a small effect.
 
 
-### Scatter Plots with Weather Features
+### Weather Features
 Now we will make some scatter plots of Solar Generation with a few weather features to see their relationships.
 
 ![Scatter Plot of Solar Generation vs Temperature](../../assets/scatter_temp.png)
@@ -73,7 +71,7 @@ Let's look at a correlation matrix of the various weather features we have. We'l
 
 ![Correlation Matrix](../../assets/corr.png)
 
-The similar features (such as minimum, maximum, and mean relative humidity) have very high correlation with each other, which is to be expected. More interestingly, we see that solar generation positively correlates with temperature and negatively correlates with cloud cover and relative humidity. This also makes sense, as sunny, hot days would produce more solar power. Wind gusts have almost no relationship to solar power, which also makes sense.
+The similar features (such as minimum, maximum, and mean relative humidity) have very high correlation with each other, which is to be expected. More interestingly, we see that solar generation positively correlates with temperature and negatively correlates with cloud cover and relative humidity. This is likely due to sunny, hot days producing more solar power, while clouds cover the sun. Wind gusts have almost no relationship to solar power.
 
 These correlations are important because we now know which weather features to include in the supervised learning models later on.
 
