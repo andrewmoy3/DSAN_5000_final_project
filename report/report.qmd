@@ -1,71 +1,297 @@
 # Final Report
 
 ## Abstract 
-Solar power generation and weather data across the United States are analyzed to find hidden patterns and trends in their structure. Using clustering techniques, INSERT. Supervised machine learning models were then trained to predict REGRESSION, BINARY, and the aforementioned clusters using weather data as features. The results show INSERT. These findings provide a deeper understanding of the interaction of solar power generation, weather data, geographic location, and daily patters, which can potentially be used to help predict solar power output, thereby improving grid management and renewable energy integration.
+Solar power generation and weather data across the United States are analyzed to find hidden patterns and trends in their structure. Three clustering techniques were used to find these patterns -- K-Means and Hierarchical Clustering were effective at separating daily solar generation patterns, while DBSCAN was not. Clusters involved time of peak generation and magnitude of peak generation. Supervised machine learning models were then trained to predict total daily solar generation, a custom binary classification of high ramp days, and the aforementioned clusters using weather data as features. The results show very effective performance across all tasks for a single respondent. These findings help provide understanding of the interaction of solar power generation, weather data, geographic location, and daily patterns, which can potentially be used to help predict solar power output, thereby improving grid management and renewable energy integration.
 
 ## Background
 
 While irrersible climate change continues to threaten vulnerable communities around the world, global energy consumption grows at a rate of two to three percent every year[^1]. Integration of renewable energy sources into the power grid is essential to stop the devastating effects of climate change; however, replacing cheap, abundant fossil fuels is a logistical and economical burden.  
 
-Over the past decade, the price of solar photovoltaic cells has dropped by over 90%[^2], making solar power one of the most cost-effective sources of renewable energy. Additionally, its modular nature expands access from large institutional solar farms to individual home/business owners. This creates widespread production of energy, reducing transmissions costs, reducing carbon emissions, and adding energy surplus back into the grid -- on top of paying for itself over time (approximately 9 years)[^3].
+Fortunately, over the past decade, the price of solar photovoltaic cells has dropped by over 90%[^2], making solar power one of the most cost-effective sources of renewable energy. Additionally, its modular nature expands access from large institutional solar farms to individual home/business owners as well. This creates a widespread production of energy across buildings and geography, resulting in reduced transmissions costs, reduced carbon emissions, and periodic energy surplus that can be sold back into the grid. Another pro is that solar panels pay for themselves over time (approximately 9 years)[^3]. This price reduction has allowed the United States to greatly increase solar power generation over the past decade, growing at nearly 28% annually[^4]. 
 
-The United States has seen a large increase in solar power generation over the past decade, growing at nearly 28% annually[^4]. Solar power does have drawbacks though -- its dependence on weather conditions and time of day introduces a lot of variability into the power grid, reducing stability.  Reliable electricity is a necessity in the modern world, so as solar takes up a larger percentage of power generation, it is crucial to continue to improve our understanding of it.
+Reliable electricity is a necessity in the modern world, so as solar takes up a larger percentage of power generation, it is crucial to be able to predict its behavior. Properly predicting solar power output allows grid operators to balance supply and demand more effectively through better scheduling of backup power plants and energy storage systems. Unfortunately, this is a notoriously difficult task due to its dependence on factors such as weather conditions. Solar power introduces a lot of variability into the power grid, reducing its overall stability. It is much more efficient to predict how much solar power will be generated, and adjust fossil fuel generation accordingly, rather than keeping fossil fuel plants on standby.
 
-The most important issue involves the forecasting of solar power production, which must be accurate for proper resource and grid management. Fossil fuel power plants can easily be ramped up or down to meet demand, but solar power is dependent on factors outside of human control, such as cloud cover and temperature. By properly predicting solar power output, grid operators can balance supply and demand more effectively through better scheduling of backup power plants and energy storage systems.
-
-Solar power production is notoriously difficult to predict due to its reliance on multiple external factors, such as constantly changing weather conditions. Additionally, models must be very specific, specifying location, time, and even system structure, as some solar panels have different efficiencies and tilt angles. It is very difficult, if not impossible, to generalize a predictive machine learning model for solar power production. 
-
-Researchers use 'solar irradiance' models to estimate sun strength, and use weather data, satellites, geography, and atmospheric conditions to produce irradiance values such as GHI (Global Horizontal Irradiance), DNI (Direct Normal Irradiance), and DHI (Diffuse Horizontal Irradiance). This of course, is highly important for solar power generation prediction models -- by using a metric that represents weather solar panel system architecture, the process of predicting solar power generation becomes more simplified and feasible (irradiance + specific system infrastructure = predictive model).
-
+In addition to weather, models must also take into account factors such as location, elevation, time, and even system structure, as some solar panels have different efficiencies and tilt angles. It is very difficult, if not impossible, to generalize a predictive machine learning model for solar power production to work across large geographic regions due to these differences.
 
 ## Introduction
 
-Solar irradiance models are well established tools for use in solar power prediction. These predictive models are often the "end goal" of solar power generation analysis. However, solar power predictive models are complex, and building anything beyond a simple weather to output model would be outside of the scope of this project.
+Predictive models are often the "end goal" of solar power generation analysis. However, solar power predictive models are complex, and building anything beyond a simple weather to output model would be outside of the scope of this project.
 
-Instead, this project focuses on analyzing the distinct shapes of daily solar power generation to gain a better basic understanding of how solar power generation varies across different regions across the United States. For example, different archetypes of days would be found to show the overarching shape of a day's SGP, which would aid grid operators in the management of resoursecs. Additionally, while an analysis such as this may not be directly useful on its own, it produces information that would be used in a SGP predictive model as inputs. SGP predictive models use a variety of time resolutions (granularities), from minute-level data to weeks at a time. This project would provide a new daily resolution input to be used in conjunction with other time resolutions.
+Instead, this project focuses on analyzing the distinct shapes of daily solar power generation to gain a better basic understanding of how solar power generation varies across different regions across the United States. We search for different archetypes of days to show the overarching shape of a day's solar output, which provides insight into typical daily patterns. While an analysis such as this may not be directly useful on its own, it provides an intermediate step between raw data and predictive models. 
 
-This project strikes the middle ground between generalizability and specificity; while solar irradiance models are generalizable across the globe, and solar power generation is very specific to a given system, this project focuses on the behavior of solar power generation across different regions in the United States specifically, which provides a more manageable scope while still being useful.
+By zooming in on the problem of predictive modeling, this project provides a manageable scope while still being useful. While solar power predictive models use a variety of time resolutions, from minute-level data to weeks at a time, this analysis only looks at daily patterns, which could be used in conjunction with analyses of other lengths of time. This project also seeks to strike a middle ground between generalizability and specificity by analyzing the behavior of solar power generation across different regions in the United States specifically. This contrasts with typical solar irradiance models, which are generalizable across the globe and solar power predictive models, which are specific to a given system. 
 
-Given solar power data, clustering and unsupervised learning is used to detect patterns in daily solar power generation shapes. These clusters and shapes are then used as targets for supervised machine learning models, which use weather data as features to avoid cyclical logic. This work flow would establish unknown patterns in SPG behavior and confirm those patterns are valid by establishing their relationships with weather.
-
-## Objective
-Date:
-day_of_year
-month
-season
-
-Location:
-latitude
-longitude
-elevation
-
-Weather:
-cloud_cover
-precipitation_probability
-temperature (high/low)
-humidity
+Clustering and unsupervised learning is used on solar generation data to detect patterns in daily solar power generation shapes. These clusters and shapes are then used as targets for supervised machine learning models, which use weather data as features to avoid cyclical logic. This work flow would establish unknown patterns in SPG behavior and confirm those patterns are valid by establishing their relationships with weather. Additionally, regression and binary classification models are trained to predict total daily solar generation and high ramp days, respectively, to further connect weather data to solar power generation behavior.
 
 ## Methods
-Methodology Overview: Briefly explain relevant methods. Example: “We analyzed air quality data from 50 cities and surveyed 10,000 residents.”
+Data was gathered from the United States Energy Information Administration (EIA) and the Open-Meteo historical weather API. Hourly solar generation from every respondent in the EIA dataset, including various utility companies, regional balancing authorities, and independent system operators, among others, was gathered from January 2019 through November 2025. This data was combined with hourly and daily weather data from the latitude and longitude of the centroid of each respondent's service area.
+
+Exploratory Data Analysis was performed using the pandas, matplotlib, and seaborn Python libraries, as well as dimensionality reduction techniques such as PCA and t-SNE, which helped to visualize high dimensional space. 
+
+For each day and respondent in the dataset, the 24 datapoints reprenting hourly solar generation were reduced to 4 principal components using PCA, and fed into clustering algorithms to find hidden structure in the data. K-Means, Hierarchical Clustering, and DBSCAN were all used, and their results were compared using silhouette scores, t-SNE visualizations, and mapping their datapoints back to their original solar generation shapes.
+
+Finally, supervised machine learning models were trained to predict the clusters that were defined by the clustering methods, specifically using K-Means, based on daily weather data. Effective multiclass classification would confirm the validity of the clusters found, and therefore also validate the hidden structure they represent. Regression was performed to predict total daily solar generation using the same weather data. Lastly, a binary class was created to represent high ramp days, defined as days where the maximum hour to hour change in solar generation is in the 80th percentile of the data for that dataset. A binary classifer was trained to predict these high ramp days, which are very important for grid stability. All models were built using PyTorch, and trained on single respondents to improve performance.
 
 ## Results
-Key Findings: Present insights without technical terms, focusing on the impact. Example: “Air pollution increases the risk of respiratory diseases by 20%.”
 
-Visualizations: Use simple graphs and infographics to convey findings. Example: A map showing pollution levels and a bar chart of health risks.
+### Clustering
 
+![K-Means Clustering](../../assets/no_norm_kmeans.png)
+
+This plot shows the daily shapes of a 3 cluster K-Means clustering model. There is a clear difference, with the green curve likely representing sunny, clear days, the orange curve representing dark, cloudy days, and the blue curve somewhere in the middle.
+
+![K-Means Clustering t-SNE](../../assets/no_norm_tsne_3.png)
+
+This t-SNE plot shows that the separation of the three clusters is valid.
+
+### Regression
+
+<div style="max-height: 500px; overflow-y: auto; overflow-x: auto; font-size: 0.75rem;">
+
+| respondent | rmse | mae |
+|-----------|------|------|
+| Northwest | 0.836805 | 0.690596 |
+| El Paso Electric Company | 0.823695 | 0.683178 |
+| Avista Corporation | 0.834260 | 0.690491 |
+| Los Angeles Department of Water and Power | 0.813194 | 0.671019 |
+| New England | 0.820400 | 0.678865 |
+| California | 0.817761 | 0.684552 |
+| Public Service Company of New Mexico | 0.821897 | 0.681978 |
+| Central | 0.828085 | 0.673385 |
+| Carolinas | 0.824471 | 0.683057 |
+| Duke Energy Carolinas | 0.815378 | 0.665835 |
+| Tucson Electric Power | 0.829305 | 0.688523 |
+| Duke Energy Florida, Inc. | 0.832129 | 0.692775 |
+| Nevada Power Company | 0.832386 | 0.680986 |
+| LG&E and KU Services Company as agent for Louisville Gas and Electric Company and Kentucky Utilities Company | 0.827279 | 0.692356 |
+| ISO New England | 0.828282 | 0.696086 |
+| Western Area Power Administration - Desert Southwest Region | 0.833507 | 0.691355 |
+| City of Tallahassee | 0.815848 | 0.669899 |
+| Southern Company Services, Inc. - Trans | 0.819317 | 0.676059 |
+| Mid-Atlantic | 0.820869 | 0.677683 |
+| Balancing Authority of Northern California | 0.829125 | 0.694731 |
+| Public Service Company of Colorado | 0.830397 | 0.677169 |
+| Arizona Public Service Company | 0.821028 | 0.682836 |
+| Southwest | 0.828467 | 0.688650 |
+| Imperial Irrigation District | 0.832973 | 0.689007 |
+| NorthWestern Corporation | 0.826473 | 0.687546 |
+| Tennessee | 0.824598 | 0.680689 |
+| Tampa Electric Company | 0.833421 | 0.682117 |
+| Florida Power & Light Co. | 0.812213 | 0.666244 |
+| Florida | 0.828776 | 0.681235 |
+| Western Area Power Administration - Rocky Mountain Region | 0.821944 | 0.687841 |
+| Idaho Power Company | 0.822241 | 0.677444 |
+| Florida Municipal Power Pool | 0.831364 | 0.696615 |
+| Duke Energy Progress West | 0.831676 | 0.690472 |
+| California Independent System Operator | 0.828269 | 0.688445 |
+| JEA | 0.825956 | 0.686193 |
+| United States Lower 48 | 0.840471 | 0.692300 |
+| South Carolina Public Service Authority | 0.830296 | 0.690430 |
+| Bonneville Power Administration | 0.827524 | 0.679213 |
+| Southwest Power Pool | 0.820194 | 0.669989 |
+| Midcontinent Independent System Operator, Inc. | 0.815831 | 0.684038 |
+| Southeast | 0.821868 | 0.683547 |
+| Midwest | 0.822739 | 0.676620 |
+| PacifiCorp West | 0.832062 | 0.694983 |
+| Dominion Energy South Carolina, Inc. | 0.838341 | 0.698968 |
+| Salt River Project Agricultural Improvement and Power District | 0.828034 | 0.692105 |
+| Texas | 0.818793 | 0.683070 |
+| Gridforce Energy Management, LLC | 0.823253 | 0.674933 |
+| PacifiCorp East | 0.816316 | 0.668476 |
+| Seminole Electric Cooperative | 0.840945 | 0.697065 |
+| Electric Reliability Council of Texas, Inc. | 0.829177 | 0.691446 |
+| Duke Energy Progress East | 0.820919 | 0.670571 |
+| Tennessee Valley Authority | 0.829631 | 0.688943 |
+| PJM Interconnection, LLC | 0.824776 | 0.691801 |
+| Puget Sound Energy, Inc. | 0.824559 | 0.686776 |
+
+</div>
+
+This table shows the RMSE and MAE score for all the respondents in the dataset. These scores show that the regression model performed well, and was able to effectively predict total daily solar generation from the weather.
+
+![RMSE by Respondent](../../assets/rmse)
+This shows the distribution of RMSE scores across all respondents. Almost all respondents have an RMSE score between 4825 and 4975 megawatt-hours, showing consistent and effective performance.
+
+![MAE by Respondent](../../assets/mae)
+This plot, similar to the RMSE plot, shows that almost all respondents have an MAE score between 3825 and 3950 megawatt-hours, further confirming consistent and effective performance.
+
+![Parity Plot California](../../assets/parity_california)
+This parity plot shows predicted solar generation numbers against true solar generation numbers for California. The closer the points are to the red line, the better.
+
+![Parity Plot Avista](../../assets/parity_avista)
+This is another example of a parity plot for a different respondent.
+
+### Binary Classification
+
+<div style="max-height: 500px; overflow-y: scroll; font-size: 0.8rem;">
+| respondent                                                                 | accuracy | precision | recall   | f1_score | roc_auc |
+|---------------------------------------------------------------------------|----------|-----------|----------|----------|---------|
+| Northwest                                                                 | 0.525692 | 0.237762  | 0.755556 | 0.361702 | 0.634295 |
+| El Paso Electric Company                                                  | 0.814229 | 0.518519  | 0.571429 | 0.543689 | 0.799920 |
+| Avista Corporation                                                        | 0.702381 | 0.508772  | 0.753247 | 0.607330 | 0.767273 |
+| Los Angeles Department of Water and Power                                 | 0.794355 | 0.513889  | 0.698113 | 0.592000 | 0.831543 |
+| New England                                                               | 0.671937 | 0.352381  | 0.711538 | 0.471338 | 0.725890 |
+| California                                                                | 0.837945 | 0.562500  | 0.574468 | 0.568421 | 0.786408 |
+| Public Service Company of New Mexico                                      | 0.761905 | 0.432432  | 0.640000 | 0.516129 | 0.733465 |
+| Central                                                                   | 0.656126 | 0.243902  | 0.444444 | 0.314961 | 0.583974 |
+| Carolinas                                                                 | 0.845850 | 0.583333  | 0.714286 | 0.642202 | 0.879352 |
+| Duke Energy Carolinas                                                     | 0.768924 | 0.500000  | 0.620690 | 0.553846 | 0.806146 |
+| Tucson Electric Power                                                     | 0.713710 | 0.313953  | 0.692308 | 0.432000 | 0.754877 |
+| Duke Energy Florida, Inc.                                                 | 0.746032 | 0.428571  | 0.622642 | 0.507692 | 0.768655 |
+| Nevada Power Company                                                      | 0.531746 | 0.246479  | 0.760870 | 0.372340 | 0.653757 |
+| LG&E and KU Services Company                                              | 0.648000 | 0.307692  | 0.528302 | 0.388889 | 0.625706 |
+| ISO New England                                                           | 0.699605 | 0.372340  | 0.673077 | 0.479452 | 0.730674 |
+| Western Area Power Administration - Desert Southwest                      | 0.728972 | 0.375000  | 0.571429 | 0.452830 | 0.701827 |
+| City of Tallahassee                                                       | 0.666667 | 0.354167  | 0.618182 | 0.450331 | 0.689878 |
+| Southern Company Services, Inc. - Trans                                   | 0.785714 | 0.424658  | 0.720930 | 0.534483 | 0.818071 |
+| Mid-Atlantic                                                              | 0.591270 | 0.272727  | 0.687500 | 0.390533 | 0.663297 |
+| Balancing Authority of Northern California                                | 0.662698 | 0.356436  | 0.642857 | 0.458599 | 0.693604 |
+| Public Service Company of Colorado                                        | 0.741036 | 0.369863  | 0.586957 | 0.453782 | 0.719088 |
+| Arizona Public Service Company                                            | 0.595238 | 0.214953  | 0.560976 | 0.310811 | 0.605595 |
+| Southwest                                                                 | 0.660079 | 0.326923  | 0.680000 | 0.441558 | 0.674286 |
+| Imperial Irrigation District                                              | 0.713147 | 0.451613  | 0.666667 | 0.538462 | 0.720027 |
+| NorthWestern Corporation                                                  | 0.594378 | 0.303279  | 0.698113 | 0.422857 | 0.655949 |
+| Tennessee                                                                 | 0.742972 | 0.421687  | 0.686275 | 0.522388 | 0.782531 |
+| Tampa Electric Company                                                    | 0.769231 | 0.409091  | 0.642857 | 0.500000 | 0.817460 |
+| Florida Power & Light Co.                                                 | 0.677419 | 0.306818  | 0.586957 | 0.402985 | 0.669716 |
+| Florida                                                                   | 0.766798 | 0.434783  | 0.600000 | 0.504202 | 0.733695 |
+| Western Area Power Administration - Rocky Mountain                        | 0.595238 | 0.231405  | 0.756757 | 0.354430 | 0.673664 |
+| Idaho Power Company                                                       | 0.726190 | 0.402299  | 0.673077 | 0.503597 | 0.758269 |
+| Florida Municipal Power Pool                                              | 0.749004 | 0.359375  | 0.511111 | 0.422018 | 0.698706 |
+| Duke Energy Progress West                                                 | 0.702381 | 0.493333  | 0.500000 | 0.496644 | 0.657455 |
+| California Independent System Operator                                     | 0.736000 | 0.347222  | 0.568182 | 0.431034 | 0.634157 |
+| JEA                                                                       | 0.744000 | 0.584416  | 0.584416 | 0.584416 | 0.759402 |
+| United States Lower 48                                                    | 0.561265 | 0.248000  | 0.645833 | 0.358382 | 0.585264 |
+| South Carolina Public Service Authority                                   | 0.714859 | 0.309524  | 0.666667 | 0.422764 | 0.746276 |
+| Bonneville Power Administration                                           | 0.693227 | 0.407407  | 0.771930 | 0.533333 | 0.748237 |
+| Southwest Power Pool                                                      | 0.646825 | 0.244444  | 0.511628 | 0.330827 | 0.608434 |
+| Midcontinent Independent System Operator, Inc.                            | 0.597610 | 0.302752  | 0.568966 | 0.395210 | 0.600411 |
+| Southeast                                                                 | 0.786561 | 0.492308  | 0.603774 | 0.542373 | 0.783491 |
+| Midwest                                                                   | 0.513834 | 0.250000  | 0.705882 | 0.369231 | 0.580567 |
+| PacifiCorp West                                                           | 0.615079 | 0.338583  | 0.767857 | 0.469945 | 0.699708 |
+| Dominion Energy South Carolina, Inc.                                      | 0.872510 | 0.723404  | 0.641509 | 0.680000 | 0.894321 |
+| Salt River Project Agricultural Improvement and Power District            | 0.697211 | 0.341772  | 0.529412 | 0.415385 | 0.705000 |
+| Texas                                                                     | 0.671937 | 0.322581  | 0.600000 | 0.419580 | 0.669163 |
+| Gridforce Energy Management, LLC                                          | 0.711230 | 0.415385  | 0.627907 | 0.500000 | 0.712532 |
+| PacifiCorp East                                                           | 0.567460 | 0.278195  | 0.740000 | 0.404372 | 0.641584 |
+| Seminole Electric Cooperative                                             | 0.649402 | 0.925466  | 0.662222 | 0.772021 | 0.735385 |
+| Electric Reliability Council of Texas, Inc.                               | 0.761905 | 0.466667  | 0.500000 | 0.482759 | 0.730958 |
+| Duke Energy Progress East                                                 | 0.884462 | 0.666667  | 0.884615 | 0.760331 | 0.944337 |
+| Tennessee Valley Authority                                                | 0.774194 | 0.478873  | 0.641509 | 0.548387 | 0.790711 |
+</div>
+
+This table shows the effectiveness of the binary classification model in standard metrics. The higher the numbers, the better the performance.
+
+### Multiclass Classification
+<div style="max-height: 400px; overflow-y: auto; border: 1px solid #ccc;">
+
+| respondent | accuracy | macro_f1 | micro_f1 |
+|-----------|----------|----------|----------|
+| Tucson Electric Power | 0.560484 | 0.556324 | 0.560484 |
+| Arizona Public Service Company | 0.666667 | 0.363657 | 0.666667 |
+| JEA | 0.664000 | 0.665420 | 0.664000 |
+| Texas | 0.434783 | 0.324313 | 0.434783 |
+| Western Area Power Administration - Rocky Mountain | 0.623016 | 0.191932 | 0.623016 |
+| City of Tallahassee | 0.558233 | 0.542204 | 0.558233 |
+| Mid-Atlantic | 0.547619 | 0.288043 | 0.547619 |
+| Duke Energy Florida, Inc. | 0.492063 | 0.305424 | 0.492063 |
+| PacifiCorp West | 0.468254 | 0.392688 | 0.468254 |
+| California Independent System Operator | 0.556000 | 0.431760 | 0.556000 |
+| Bonneville Power Administration | 0.541833 | 0.449816 | 0.541833 |
+| Tennessee Valley Authority | 0.588710 | 0.411735 | 0.588710 |
+| Duke Energy Progress West | 0.591270 | 0.219905 | 0.591270 |
+| Nevada Power Company | 0.551587 | 0.426852 | 0.551587 |
+| Imperial Irrigation District | 0.521912 | 0.490716 | 0.521912 |
+| PacifiCorp East | 0.543651 | 0.426620 | 0.543651 |
+| Duke Energy Progress East | 0.717131 | 0.699309 | 0.717131 |
+| Florida | 0.513834 | 0.334609 | 0.513834 |
+| ISO New England | 0.395257 | 0.350092 | 0.395257 |
+| Southern Company Services, Inc. - Trans | 0.555556 | 0.565010 | 0.555556 |
+| Tampa Electric Company | 0.431624 | 0.412555 | 0.431624 |
+| Seminole Electric Cooperative | 1.000000 | 1.000000 | 1.000000 |
+| Dominion Energy South Carolina, Inc. | 0.629482 | 0.626443 | 0.629482 |
+| California | 0.604743 | 0.449297 | 0.604743 |
+| Electric Reliability Council of Texas, Inc. | 0.448413 | 0.338336 | 0.448413 |
+| Tennessee | 0.594378 | 0.557441 | 0.594378 |
+| Southwest Power Pool | 0.829365 | 0.226681 | 0.829365 |
+| Northwest | 0.415020 | 0.237367 | 0.415020 |
+| Public Service Company of Colorado | 0.525896 | 0.396759 | 0.525896 |
+| PJM Interconnection, LLC | 0.541833 | 0.294464 | 0.541833 |
+| New England | 0.411067 | 0.359661 | 0.411067 |
+| Idaho Power Company | 0.690476 | 0.384549 | 0.690476 |
+| El Paso Electric Company | 0.608696 | 0.386613 | 0.608696 |
+| NorthWestern Corporation | 0.666667 | 0.213647 | 0.666667 |
+| Carolinas | 0.727273 | 0.740297 | 0.727273 |
+| Duke Energy Carolinas | 0.629482 | 0.640901 | 0.629482 |
+| Public Service Company of New Mexico | 0.511905 | 0.255256 | 0.511905 |
+| South Carolina Public Service Authority | 0.718876 | 0.265789 | 0.718876 |
+| Balancing Authority of Northern California | 0.761905 | 0.751316 | 0.761905 |
+| Southwest | 0.549407 | 0.312075 | 0.549407 |
+| Puget Sound Energy, Inc. | 0.580420 | 0.359454 | 0.580420 |
+| Salt River Project Agricultural Improvement and Power District | 0.430279 | 0.404769 | 0.430279 |
+| Gridforce Energy Management, LLC | 0.684492 | 0.541403 | 0.684492 |
+| Western Area Power Administration - Desert Southwest Region | 0.588785 | 0.185294 | 0.588785 |
+| LG&E and KU Services Company as agent for Louisville Gas and Electric Company and Kentucky Utilities Company | 0.752000 | 0.384420 | 0.752000 |
+| Midwest | 0.766798 | 0.217002 | 0.766798 |
+| Central | 0.814229 | 0.224401 | 0.814229 |
+| Florida Municipal Power Pool | 0.629482 | 0.389360 | 0.629482 |
+| Florida Power & Light Co. | 0.608871 | 0.556700 | 0.608871 |
+| Avista Corporation | 0.702381 | 0.642818 | 0.702381 |
+| Los Angeles Department of Water and Power | 0.810484 | 0.747286 | 0.810484 |
+| Southeast | 0.545455 | 0.565177 | 0.545455 |
+| Midcontinent Independent System Operator, Inc. | 0.729084 | 0.210829 | 0.729084 |
+| United States Lower 48 | 0.474308 | 0.320670 | 0.474308 |
+
+</div>
+This table shows similar metrics to the binary classification model, but for multiclass classification. Again, higher numbers indicate better performance.
 
 ## Discussion
-Societal Implications: Highlight the broader impact. Example: “This study highlights the need for better air quality policies.”
-Call to Action: Offer recommendations based on findings. Example: “We recommend city planners invest in green spaces.”
+This study reveals the complexity of solar power generation patterns, and their sensitivity to location and weather conditions. The clustering techniques were unable to find distinct patterns, even with normalized data, when analyzing across the entire United States. This is consistent with the common challenge of researchers to generalize predictive models for solar output. Timing peaks and normal curve shapes varied across the United States, but with such a large dataset and variety of patterns, we conclude that they all average out to a single normal distribution, which is unuseful. 
+
+### Unsupervised Learning
+#### Clustering
+When analyzing individual regions at a time, some clusters and patterns were discernible. Almost all respondents had at least two distinct curves, with one curve showing a steeper curve and higher peak, and the other showing a flatter curve. 
+
+Originally, the data was normalized by dividing by total daily generation, which rendered the height of the peak to be misleading, as the shape only represents how energy is allocated throughout the day. Since the area under the curve had to equal 1, a higher peak did not indicate higher generation, but rather that the sun was up for a shorter amount of time that day (which could indicate seasons, but is very misleading visually).
+
+Dividing by the peak hourly generation value of the day standardized the peaks to be 1, and only emphasized the timing of the peaks, or seasonality. This was also not very useful, as we are aware of the seasons, and sun rise and set times.
+
+In the end, no normalization was used, as a single respondent would not have to worry about systemic differences in solar panel infrastructure, which would throw off magnitude comparisons, and was the main reason for normalization in the first place. This created greater separation between clusters, as more information was encoded.
+
+### Supervised Learning
+
+#### Regression
+The regression model to predict total daily solar generation performed very well, achieving an average RMSE of about 4900 megawatt-hours and an average MAE of about 3800 megawatt-hours, as can be seen in the plots in the Results section. This means that on average, the model's prediction was off by about 3800 megawatt-hours, and the square root of the average squared error was about 4900 megawatt-hours.
+
+Considering that the average daily solar generation could get up to over 100,000 megawatt-hours for large respondents, this is decent performance. The limiting factor could be the amount of days available for training, as there are only about 2,500 data points per respondent. The parity plots in the Results section are also very good, as there is clear relationship between predicted and true values. 
+
+Just like clustering, predicting across regions was difficult due to differences in infrastructure, but this model shows that total daily solar generation can be predicted using only daily weather data (mean direct normal irradiance, mean diffuse radiation, mean direct radiation, mean shortwave_radiation, mean temperature, min temperature, max temperature, mean humidity, max humidity, min humidity, mean cloud cover, max cloud cover, and min cloud cover) for a single respondent, which is a positive result. 
+
+#### Binary Classification
+The binary classification model successfuly predicted high ramp days, achieving good performance across all respondents. Most importantly, the effectiveness of this model proves that high ramping days can be predicted using only weather data. This is very important, as ramping rates are one of the biggest issues when it comes to managing a power grid, and being able to succeesfully forecast these days would allow managers to prepare in advance.
+
+#### Multiclass Classification
+The multiclass classification model successfully predicted clusters defined by K-Means clustering. The fact that this worked proves that the shapes defined by clustering are valid (as well as their silhouette scores). By mapping solar generation to principal components to clusters, and then predicting those clusters from weather data, we essentially predict solar generation from weather data, which is very common -- however, it implemented many intermediate steps to establish hidden structure first.
+
+### Implications
+These findings highlight the challenges in modeling solar power generation, and allowed these issues to be worked and discovered independently. Generalizing across large geographic regions introduces too much variability into the data, as the normal distributions of the generation curves are far too similar to create meaningful insights. However, hyperfocusing on individual regions does allow insights to be created, which is why predictive models often specify down to system level information. 
 
 ## Conclusion
-Conclusion: Recap the main findings and societal impact. Example: “Understanding pollution’s health impacts will help create healthier cities.”
+This project aimed to uncover hidden patterns in daily solar power generation, and was moderately successful in doing so. Shapes were found to represent seasons and weather conditions, but were not generalizable across large geographical regions.
+
+It was, however, extremely successful in implementing a data science workflow and numerous machine learning techniques to perform an analysis of real world data. The challenges that were faced may be a positive indication of their implementation, as they match the challenges that previous researchers have encountered and continue to face. 
 
 ### Future Work
 Future Work could involve expanding this analysis to include more time resolutions, such as minute level data. These different analyses could be combined with system level information to create a mock SGP predictive model that this project is based on. Additionally, more advanced clustering techniques could be used to find more complex patterns in the data.
+
+Another idea involves using clustering on the weather data itself to divide the US into different climates for different features. This would also involve map plots, and would help compare and contrast different respondents.
+
+Furthermore, there are many map related visualizations that could be created to show the findings and region specific patterns. Many times over the course of this project, a map of the United States with various plots, statistics, or visualizations were imagined to help convey findings. These visualizations would be an excellent choice for future work.
 
 ## References
 [^1]: https://yearbook.enerdata.net/total-energy/world-consumption-statistics.html
 [^2]: https://www.greenmatch.co.uk/blog/decrease-in-solar-costs
 [^3]: https://yearbook.enerdata.net/total-energy/world-consumption-statistics.html
 [^4]: https://seia.org/research-resources/solar-industry-research-data/
+
+Silhouette Code: https://jfh.georgetown.domains/centralized-lecture-content/content/machine-learning/unsupervised-learning/clustering/silhouette-score/notes.html#example

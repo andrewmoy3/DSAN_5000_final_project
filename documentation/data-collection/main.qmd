@@ -1,0 +1,62 @@
+# Data Collection
+
+Contains two modules, one for gathering solar generation data, and one for gathering weather data.
+
+## solar_eia.py
+
+### 1. fetch_solar_generation_data
+
+#### Description:
+
+Fetches solar generation and solar battery use data from the EIA API in chunks of 5000 records, and saves the data as CSV files in the data folder. Requires that an EIA API key is set as an environment variable `EIA_API_KEY`.
+
+The data is from 2019-01-01 to 2025-12-04 and is hourly.
+
+#### Parameters:
+- Output File: string
+    - The path to the CSV file where the solar generation data will be saved.
+
+#### Returns: 
+- None
+
+## weather_open_meteo.py
+
+### fetch:
+
+#### Description:
+
+A function provided by Open-Meteo to fetch weather data.
+
+#### Parameters:
+- lat: float
+    - The latitude of the location for which to fetch weather data.
+- lon: float
+    - The longitude of the location for which to fetch weather data.
+- start_date: string
+    - The start date for the weather data in YYYY-MM-DD format.
+- end_date: string
+    - The end date for the weather data in YYYY-MM-DD format. 
+
+#### Returns:
+
+- daily_df: DataFrame
+    - A pandas DataFrame containing the daily weather data.
+- hourly_df: DataFrame
+    - A pandas DataFrame containing the hourly weather data.
+
+### fetch_weather_data
+
+#### Description:
+A function that calls fetch. Essentially a wrapper around fetch for our specific use case. Loops through dates, respondents, and saves data to CSV files.
+
+#### Parameters:
+- daily_output_file: string
+    - The path to the CSV file where the daily weather data will be saved.
+- hourly_output_file: string
+    - The path to the CSV file where the hourly weather data will be saved.
+- respondent_map: DataFrame
+    - A pandas DataFrame containing the mapping of respondents with their latitude and longitude.
+
+#### Returns:
+
+- None

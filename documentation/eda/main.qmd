@@ -1,0 +1,101 @@
+# Exploratory Data Analysis 
+
+Contains functions for exploratory data analysis. Used throughout modules to plot various figures.
+
+## boxplot.py 
+
+### boxplot:
+
+#### Description:
+Creates a boxplot for a single feature in the dataframe.
+
+#### Parameters:
+- df: pandas DataFrame 
+- x_feature: str
+    - name of the feature to plot
+- x_axis: str
+    - label for the x-axis (default is empty string)
+- title: str
+    - title of the plot (default is empty string)
+
+#### Returns:
+- None
+
+
+### multi_boxplot:
+
+#### Description:
+Creates boxplots on the same figure for multiple features in the dataframe. Best use case is when it is the same feature for different units of observation.
+
+#### Parameters:
+- df: pandas DataFrame
+- x_features: list of str
+    - feature name to plot
+- x_axis: str
+    - label for the x-axis (default is empty string)
+- title: str
+    - title of the plot (default is empty string)
+
+#### Returns:
+- None
+
+## histogram.py
+
+### histogram:
+
+#### Description:
+Creates a histogram for a single feature in the dataframe.
+
+#### Parameters:
+- df: pandas DataFrame
+- feature: str
+    - name of the feature to plot
+- bins: int
+    - number of bins for the histogram (default is 30)
+- x_axis: str
+    - label for the x-axis (default is empty string)
+- title: str
+    - title of the plot (default is empty string)
+
+#### Returns:
+- None
+
+## correlation.py
+
+### correlation_matrix:
+
+#### Description:
+Creates and displays a correlation matrix heatmap for the dataframe. Can not specify columns, uses all columns.
+
+#### Parameters:
+- df: pandas DataFrame
+- title: str
+    - title of the plot (default is empty string)
+- method: str
+    - correlation method to use (default is 'pearson')
+
+#### Returns:
+- None
+
+## scatter.py
+
+### scatter:
+
+#### Description:
+Creates a scatter plot for two features in the dataframe.
+
+#### Parameters:
+- df: pandas DataFrame
+- x_feature: str
+    - name of the feature for the x-axis
+- y_feature: str
+    - name of the feature for the y-axis
+- x_axis: str
+    - label for the x-axis (default is "X")
+- y_axis: str
+    - label for the y-axis (default is "Y")
+- title: str
+    - title of the plot (default is empty string)
+
+#### Returns:
+- None

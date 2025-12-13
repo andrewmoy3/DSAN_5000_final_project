@@ -1,0 +1,190 @@
+# Unsupervised Learning
+
+Contains one file primarily for dimensionality reduction and another for clustering algorithms. Clustering algorithms often use dimensionality reduction functions.
+
+## dim_reduction.py
+
+### pca:
+#### Description:
+Scales numerical columns of the input dataframe and performs PCA using the specified number of components.
+
+#### Parameters:
+- df: DataFrame
+    - DataFrame containing numerical features for PCA
+- n_components: int, default=0
+    - Number of principal components to compute. If 0, all components are computed.
+
+#### Returns:
+- pca: PCA object
+    - Fitted PCA object containing principal components and explained variance
+
+### scree_plot:
+#### Description:
+Generates a scree plot to visualize the explained variance ratio of each principal component.
+
+#### Parameters:
+- pca: PCA object
+    - Fitted PCA object
+- title: str, default=''
+    - Title for the scree plot
+
+#### Returns:
+- None
+
+### plot_loadings:
+#### Description:
+Generates a bar plot of the loadings for a specified principal component.
+
+#### Parameters:
+- pca: PCA object
+    - Fitted PCA object
+- feature_names: list
+    - List of feature names corresponding to the original data
+- pc_index: int, default=1
+    - Index of the principal component to plot (1-based index)
+- title: str, default=''
+    - Title for the loadings plot
+
+#### Returns:
+- None
+
+### plot_pc_vs_time:
+
+#### Description:
+Generates a time series plot of a specified principal component over time. Requires a date column in the dataframe.
+
+#### Parameters:
+- df: DataFrame
+    - DataFrame containing principal component scores and a date column
+- pc_index: int, default=1
+    - Index of the principal component to plot (1-based index)
+- date_col: str, default='date'
+    - Name of the column containing date information
+- title: str, default=''
+    - Title for the time series plot
+
+#### Returns:
+- None
+
+### tsne:
+#### Description:
+Scales input data and applies t-SNE for dimensionality reduction. Displays a scatter plot of the t-SNE results colored by KMeans cluster labels.
+
+#### Parameters:
+- df: DataFrame 
+    - DataFrame containing features for t-SNE
+- perplexity: int, default=30
+    - Perplexity parameter for t-SNE
+- n_clusters: int, default=5
+    - Number of clusters for KMeans clustering
+- title: str, default=""
+    - Title for the t-SNE plot
+
+#### Returns:
+- None
+
+## clustering.py
+
+### kmeans:
+
+#### Description:
+
+Scales input data and applies KMeans clustering algorithm. Displays a t-SNE plot of the original data.
+
+#### Parameters:
+- df: DataFrame 
+    - DataFrame containing features for clustering
+- n_clusters: int, default=4
+    - Number of clusters to form
+- title: str, default=""
+    - Title for the t-SNE plot
+
+#### Returns:
+- labels: ndarray
+    - Cluster labels assigned to each data point
+
+### plot_solar_shapes:
+
+#### Description:
+Maps ordered labels back to the original solar data and plots the average solar shape with colors corresponding to cluster labels.
+
+#### Parameters:
+
+- df_original: DataFrame
+    - Original DataFrame containing solar data
+- labels: ndarray
+    - Cluster labels assigned to each day
+- title: str, default=""
+    - Title for the solar shapes plot
+
+#### Returns:
+- None
+
+### plot_elbow:
+
+#### Description:
+Generates an elbow plot to help determine the optimal number of clusters for KMeans clustering.
+
+#### Parameters:
+- X: ndarray
+    - Scaled feature data for clustering
+- max_k: int, default=12
+    - Maximum number of clusters to consider
+- title: str, default="Elbow Plot"
+    - Title for the elbow plot
+
+#### Returns:
+- None
+
+### dbscan:
+#### Description:
+Scales input data and applies DBSCAN clustering algorithm. Displays a t-SNE plot of the original data.
+
+#### Parameters:
+- df: DataFrame 
+    - DataFrame containing features for clustering
+- eps: float, default=0.5
+    - The maximum distance between two samples for one to be considered as in the neighborhood of the other
+- min_samples: int, default=5
+    - The number of samples in a neighborhood for a point to be considered as a core point
+- title: str, default="DBSCAN Clustering"
+    - Title for the t-SNE plot
+#### Returns:
+- labels: ndarray
+    - Cluster labels assigned to each data point
+- n_clusters: int
+    - Number of clusters found 
+
+### hierarchical_clustering:
+
+#### Description:
+Scales input data and applies Hierarchical Agglomerative Clustering algorithm. Displays a t-SNE plot of the original data.
+
+#### Parameters:
+- df: DataFrame 
+    - DataFrame containing features for clustering
+- n_clusters: int, default=4
+    - Number of clusters to form
+- title: str, default="Hierarchical Clustering"
+    - Title for the t-SNE plot
+
+#### Returns:
+- labels: ndarray
+    - Cluster labels assigned to each data point
+
+### silhouette_vis:
+#### Description:
+Generates a silhouette plot to visualize the quality of clustering. Primarily copied from DSAN 5000 course materials.
+
+#### Parameters:
+- X: ndarray
+    - Scaled feature data for clustering
+- num_clusters: int
+    - Number of clusters
+- labels: ndarray
+    - Cluster labels assigned to each data point
+
+#### Returns:
+- None
+
+

@@ -1,0 +1,236 @@
+# Data Cleaning 
+This module contains functions that clean and process datasets into proper formatting. It also provides helper functions that are used across multiple modules.
+
+## weather_data.py
+
+### clean_hourly_weather_data
+
+#### Description:
+Removes missing and duplicate rows, saves the cleaned data to the provided output file.
+
+#### Parameters:
+- input_file: string
+    - path to the raw CSV file
+- output_file: string
+    - path to save the cleaned CSV file
+
+#### Returns:
+- None
+    
+### clean_daily_weather_data
+
+#### Description:
+Removes missing and duplicate rows, saves the cleaned data to the provided output file. Employs the use of a temporary file and chunked processing to handle large datasets.
+
+#### Parameters:
+- input_file: string
+    - path to the raw CSV file
+- output_file: string
+    - path to save the cleaned CSV file
+
+#### Returns:
+- None
+
+
+## solar_data.py
+
+### clean_solar_generation_data
+
+#### Description:
+Removes missing and duplicate rows, saves the cleaned data to the provided output file. Renames columns and converts data types.
+
+#### Parameters:
+- input_file: string
+    - path to the raw CSV file
+- output_file: string
+    - path to save the cleaned CSV file
+
+#### Returns:
+- None
+
+## merge_datasets.py
+
+### merge
+
+#### Description:
+Merges two datasets on specified columns and saves the result to an output file.
+
+#### Parameters:
+- file_one: string
+    - path to the first CSV file
+- file_two: string
+    - path to the second CSV file
+- output_file: string
+    - path to save the merged CSV file
+- on_cols: list of strings
+    - list of column names to join on
+
+#### Returns:
+- None
+
+## clean_merged_data.py
+
+### clean_merged_data:
+
+#### Description:
+Extreme specificity to this project. Renames, reformats, processes, and adds columns necessary for the project. Merges daily weather data into the merged data file on hardcoded columns. Splits data into years. Saves the final cleaned dataframes to a CSV. Splits final dataframes by respondent and saves to separate CSVs.
+
+#### Parameters:
+- merged_data_file: string
+    - path to the merged CSV file
+- daily_weather_file: string
+    - path to the daily weather CSV file
+- respondent_folder_path: string
+    - path to the folder to save respondent only files.
+- final_df_file: string
+    - path to save the final cleaned CSV file
+
+#### Returns:
+- None
+
+## funcs.py
+This file includes many helper functions that are used sporadically by all other modules.
+
+### remove_missing_and_duplicate_rows:
+
+#### Description:
+
+Removes rows with missing values and duplicate rows from the provided dataframe.
+
+#### Parameters:
+- df: pandas.DataFrame
+    - input dataframe to clean
+
+#### Returns:
+- df: pandas.DataFrame
+    - cleaned dataframe with missing and duplicate rows removed
+
+### remove_duplicates_chunks:
+
+#### Description:
+Removes duplicate rows from a large CSV file in chunks to handle memory constraints. Functionally identical to remove_missing_and_duplicate_rows. Saves the cleaned data to the provided output file.
+
+#### Parameters:
+- input_file: string
+    - path to the raw CSV file
+- output_file: string
+    - path to save the cleaned CSV file
+- key_cols: list of strings
+    - list of column names that are unique identifiers for rows
+- chunksize: int, optional
+    - number of rows to process at a time (default is 100,000)
+
+#### Returns:
+- None
+
+### divide_by_year:
+
+#### Description:
+Divides a large CSV file into separate CSV files based on the year extracted from a 'date' column, assumed to be in datetime parseable format. Automatically creates the output year folders if they do not exist.
+
+#### Parameters:
+- input_file: string
+    - path to the raw CSV file
+- output_folder: string
+    - path to the folder to save the yearly CSV files
+
+#### Returns:
+- None
+
+### get_respondent_names:
+
+#### Description:
+Returns a list of respondent names given the original data folder path
+
+#### Parameters:
+- data_folder: string
+    - path to the root data folder
+#### Returns:
+- respondent_names: list of strings
+    - list of respondent names
+
+### get_respondent_data:
+
+#### Description:
+Returns a concatenated dataframe of a specific respondent from all years
+
+#### Parameters:
+- respondent_name: string
+    - name of the respondent
+- col_names: list of strings
+    - list of column names to include in the returned dataframe
+- data_folder: string
+    - path to the root data folder
+
+#### Returns:
+- df: pandas.DataFrame
+    - concatenated dataframe of the respondent's data
+
+### get_all_data:
+
+#### Description:
+Returns a concatenated dataframe of a specific column from all years
+
+#### Parameters:
+- col_names: list of strings
+    - list of column names to include in the returned dataframe
+- data_folder: string
+    - path to the root data folder
+
+#### Returns:
+- df: pandas.DataFrame
+    - concatenated dataframe of all data
+
+### get_year_data:
+
+#### Description:
+Returns a dataframe of all data for a specific year
+
+#### Parameters:
+- year: int
+    - specific year to retrieve data for
+- col_names: list of strings
+    - list of column names to include in the returned dataframe
+- data_folder: string
+    - path to the root data folder
+
+#### Returns:
+
+- df: pandas.DataFrame
+    - dataframe of all data for the specified year
+
+### get_respondent_year_data:
+
+#### Description:
+Returns a dataframe of a specific respondent for a specific year
+
+#### Parameters:
+
+- respondent_name: string
+    - name of the respondent
+- year: int
+    - specific year to retrieve data for
+- col_names: list of strings
+    - list of column names to include in the returned dataframe
+- data_folder: string
+    - path to the root data folder
+
+#### Returns:
+
+- df: pandas.DataFrame
+    - dataframe of the respondent's data for the specified year
+
+### normalize_solar:
+
+#### Description:
+
+Normalizes solar generation data by day. 4 different methods were tested, and are commented out. Percent of max is currently in use.
+
+#### Parameters:
+
+- df: pandas.DataFrame
+    - input dataframe with solar generation data
+
+#### Returns:
+- df: pandas.DataFrame
+    - dataframe with normalized solar generation data

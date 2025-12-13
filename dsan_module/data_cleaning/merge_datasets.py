@@ -5,18 +5,17 @@ import os
 
 def merge(file_one, file_two, output_file, on_cols):
     """
-    Joins cleaned solar generation data with cleaned weather data.
-    Joins on 'date' and 'respondent-name'
     Saves the joined data to the provided output file.
-
-    Parameters:
-    - solar_file: path to the cleaned solar generation CSV file
-    - weather_file: path to the cleaned weather CSV file
-    - output_file: path to save the joined CSV file
     """
     
     solar_df = pd.read_csv(file_one)
     weather_df = pd.read_csv(file_two)
+
+    # remove year columns
+    if 'year' in solar_df.columns:
+        solar_df = solar_df.drop(columns=['year'])
+    if 'year' in weather_df.columns:
+        weather_df = weather_df.drop(columns=['year'])
 
     # Inner join on hour, date and respondent-name
     merged_df = pd.merge(solar_df, weather_df, left_on=on_cols, right_on=on_cols, how='inner')

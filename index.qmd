@@ -11,7 +11,7 @@ title: "Landing page"
 3. Can we generalize analysis across the entire United States?
 
 4. Can we predict ramping speeds?
-
+ 
 5. Can we accurately predict total daily solar generation based on weather data?
 
 # Literature Review

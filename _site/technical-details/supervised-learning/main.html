@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.6.40">
+<meta name="generator" content="quarto-1.8.24">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -20,10 +20,45 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
-<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -31,15 +66,17 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
 <link href="../../assets/gu-logo.png" rel="icon" type="image/png">
-<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-6bd9cfa162949bde0a231f530c97869d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-50f3dae918b7a9a52f8b6e7c70488bfe.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -67,17 +104,22 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
 </head>
 
-<body class="nav-fixed">
+<body class="nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    </a>
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">DSAN-5000: Project</span>
     </a>
@@ -91,10 +133,6 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Home</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../instructions/overview.html"> 
-<span class="menu-text">Instructions</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../report/report.html"> 
@@ -135,6 +173,37 @@ ul.task-list li input[type="checkbox"] {
   </li>  
     </ul>
   </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-code-documentation" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Code Documentation</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-code-documentation">    
+        <li>
+    <a class="dropdown-item" href="../../documentation/main.html">
+ <span class="dropdown-text">README</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../documentation/data-collection/main.html">
+ <span class="dropdown-text">Data-collection</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../documentation/data-cleaning/main.html">
+ <span class="dropdown-text">Data-cleaning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../documentation/eda/main.html">
+ <span class="dropdown-text">Exploratory Data Analysis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../documentation/unsupervised-learning/main.html">
+ <span class="dropdown-text">Unsupervised Learning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../documentation/supervised-learning/main.html">
+ <span class="dropdown-text">Supervised Learning</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -151,18 +220,47 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#instructions" id="toc-instructions" class="nav-link active" data-scroll-target="#instructions">Instructions</a>
+  <li><a href="#regression" id="toc-regression" class="nav-link active" data-scroll-target="#regression">Regression</a>
   <ul class="collapse">
-  <li><a href="#suggested-page-structure" id="toc-suggested-page-structure" class="nav-link" data-scroll-target="#suggested-page-structure">Suggested page structure</a></li>
-  <li><a href="#what-to-address" id="toc-what-to-address" class="nav-link" data-scroll-target="#what-to-address">What to address</a></li>
-  <li><a href="#data-preprocessing" id="toc-data-preprocessing" class="nav-link" data-scroll-target="#data-preprocessing">Data Preprocessing</a></li>
-  <li><a href="#model-selection" id="toc-model-selection" class="nav-link" data-scroll-target="#model-selection">Model Selection</a></li>
-  <li><a href="#training-and-testing-strategy" id="toc-training-and-testing-strategy" class="nav-link" data-scroll-target="#training-and-testing-strategy">Training and Testing Strategy</a></li>
-  <li><a href="#model-evaluation-metrics" id="toc-model-evaluation-metrics" class="nav-link" data-scroll-target="#model-evaluation-metrics">Model Evaluation Metrics</a></li>
-  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
-  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a></li>
+  <li><a href="#infrastructure" id="toc-infrastructure" class="nav-link" data-scroll-target="#infrastructure">Infrastructure</a></li>
+  <li><a href="#metrics" id="toc-metrics" class="nav-link" data-scroll-target="#metrics">Metrics</a>
+  <ul class="collapse">
+  <li><a href="#r2" id="toc-r2" class="nav-link" data-scroll-target="#r2">R^2</a></li>
+  <li><a href="#mae" id="toc-mae" class="nav-link" data-scroll-target="#mae">MAE</a></li>
+  <li><a href="#rmse" id="toc-rmse" class="nav-link" data-scroll-target="#rmse">RMSE</a></li>
+  <li><a href="#parity-plot" id="toc-parity-plot" class="nav-link" data-scroll-target="#parity-plot">Parity Plot</a></li>
   </ul></li>
-  <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code">Code</a></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
+  </ul></li>
+  <li><a href="#binary-classification" id="toc-binary-classification" class="nav-link" data-scroll-target="#binary-classification">Binary Classification</a>
+  <ul class="collapse">
+  <li><a href="#objective" id="toc-objective" class="nav-link" data-scroll-target="#objective">Objective</a></li>
+  <li><a href="#metrics-1" id="toc-metrics-1" class="nav-link" data-scroll-target="#metrics-1">Metrics</a>
+  <ul class="collapse">
+  <li><a href="#accuracy" id="toc-accuracy" class="nav-link" data-scroll-target="#accuracy">Accuracy</a></li>
+  <li><a href="#precision" id="toc-precision" class="nav-link" data-scroll-target="#precision">Precision</a></li>
+  <li><a href="#recall" id="toc-recall" class="nav-link" data-scroll-target="#recall">Recall</a></li>
+  <li><a href="#f1-score" id="toc-f1-score" class="nav-link" data-scroll-target="#f1-score">F1 Score</a></li>
+  <li><a href="#roc-auc" id="toc-roc-auc" class="nav-link" data-scroll-target="#roc-auc">ROC-AUC</a></li>
+  </ul></li>
+  <li><a href="#results-1" id="toc-results-1" class="nav-link" data-scroll-target="#results-1">Results</a></li>
+  </ul></li>
+  <li><a href="#multiclass-classification" id="toc-multiclass-classification" class="nav-link" data-scroll-target="#multiclass-classification">Multiclass Classification</a>
+  <ul class="collapse">
+  <li><a href="#metrics-2" id="toc-metrics-2" class="nav-link" data-scroll-target="#metrics-2">Metrics</a>
+  <ul class="collapse">
+  <li><a href="#confusion-matrix" id="toc-confusion-matrix" class="nav-link" data-scroll-target="#confusion-matrix">Confusion Matrix</a></li>
+  <li><a href="#macro-metrics" id="toc-macro-metrics" class="nav-link" data-scroll-target="#macro-metrics">Macro Metrics</a></li>
+  <li><a href="#micro-metrics" id="toc-micro-metrics" class="nav-link" data-scroll-target="#micro-metrics">Micro Metrics</a></li>
+  </ul></li>
+  <li><a href="#results-2" id="toc-results-2" class="nav-link" data-scroll-target="#results-2">Results</a></li>
+  </ul></li>
+  <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code">Code</a>
+  <ul class="collapse">
+  <li><a href="#regression-1" id="toc-regression-1" class="nav-link" data-scroll-target="#regression-1">Regression</a></li>
+  <li><a href="#binary-classification-1" id="toc-binary-classification-1" class="nav-link" data-scroll-target="#binary-classification-1">Binary Classification</a></li>
+  <li><a href="#multi-class-classification" id="toc-multi-class-classification" class="nav-link" data-scroll-target="#multi-class-classification">Multi-class Classification</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -188,316 +286,2898 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<!-- After digesting the instructions, you can delete this cell, these are assignment instructions and do not need to be included in your final submission.  -->
-<section id="instructions" class="level1">
-<h1>Instructions</h1>
-<p><code>Note</code>: You should remove these instruction once you have read and understood them. They should not be included in your final submission.</p>
-<p><code>Remember:</code> Exactly what do you put on this page will be specific you your project and data. Some things might “make more sense” on one page rather than another, depending on your workflow. Organize your project in a logical way that makes the most sense to you.</p>
-<section id="suggested-page-structure" class="level2">
-<h2 class="anchored" data-anchor-id="suggested-page-structure">Suggested page structure</h2>
-<p>Here’s one suggested structure for organizing your technical pages. You can adjust this as needed:</p>
-<p><code>Audience</code>:Remember that these are written for a technical audience. Assume they have completed the DSAN program, but would appreciate refreshers of the important concepts.</p>
-<ul>
-<li><strong>Introduction and Motivation:</strong> Briefly outline your plan. What are you doing on this page, and why? Provide context and explain the goals of your analysis.</li>
-<li><strong>Overview of Methods:</strong> Give a concise explanation of the methods used. For example, if using K-Means clustering, describe what it is, how it works, the inputs and outputs, and key hyperparameters.</li>
-<li><strong>Code:</strong> Include the code you used to implement your workflow.</li>
-<li><strong>Summary and Interpretation of Results:</strong> Summarize your findings, interpret the results, and discuss their technical implications.</li>
-</ul>
+<section id="regression" class="level1">
+<h1>Regression</h1>
+<p>The regression task is to use weather data to predict the total daily solar generation for any place in the United States. This is a fairly straight forward problem, as we are using continuous weather variables to predict a continuous output.</p>
+<p>In order to effectively predict values, the weather variables are normalized using sklearn. This is due to the different units and scales of the different weather variables. The output variable is also normalized into the range (0,1) so that during training, gradients and weight updates are in the same scale and thus are more stable. Using normalized weights to predict values in the magnitudes of thousands led to strange results. During prediction, normalized outputs are scaled back to their original values (accomplished by saving the mean and standard deviation of the training data).</p>
+<p>The challenges met with regression were similar to those of clustering – predicting across regions was difficult due to differences in infrastructure. If one region had ten times the number of solar panels than the other, it would be impossible for the model to know based on weather data alone. As a result, the regression model was trained on every single individual respondent’s data.</p>
+<section id="infrastructure" class="level2">
+<h2 class="anchored" data-anchor-id="infrastructure">Infrastructure</h2>
+<p>The input weather features include daily mean direct normal irradiance, mean diffuse radiation, mean direct radiation, mean shortwave_radiation, mean temperature, min temperature, max temperature, mean humidity, max humidity, min humidity, mean cloud cover, max cloud cover, and min cloud cover.</p>
+<p>The model used is a simple dense feedforward neural network, implemented using PyTorch. The model maps 13 input dimensions to 64 hidden nodes, then uses a ReLU activation function to make the model non linear. It then repeats the process for another layer with 32 hidden nodes, and finally maps to 1 output value.</p>
+<p>The model uses Mean Squared Error as the loss function, which is common/standard for regression tasks. It also uses the Adam optimizer, and learning rates between .001 and .00001 were tested.</p>
 </section>
-<section id="what-to-address" class="level2">
-<h2 class="anchored" data-anchor-id="what-to-address">What to address</h2>
-<p>The following is a list of some of the things you should address on this page. This list is not exhaustive, and you should use your judgment to decide what is most relevant to your project.</p>
-<p>Please do some form of “Feature selection” in your project and include a section on it. Discuss the process you went through to select the features that you used in your model, this should be done for both classification models and regression models. What did you include and why? What did you exclude? What was the reasoning behind your decisions? This section can be included here, or you can make a new page in the dropdown menu for it.</p>
-<p>Please break this page into a “regression” section, “binary classification” section, and a “Multi-class classification” section. For each case you should try multiple methods, including those discussed in class, and compare and contrast their preformance and results.</p>
+<section id="metrics" class="level2">
+<h2 class="anchored" data-anchor-id="metrics">Metrics</h2>
+<p>Metrics for this regression problem are relatively straightforward, as we are comparing a single predicted continuous value to its respective true value.</p>
+<section id="r2" class="level3">
+<h3 class="anchored" data-anchor-id="r2">R^2</h3>
+<p>The R squared metric represents how much variability is being captured by the model. It ranges between 0 and 1, with 1 being perfect.</p>
 </section>
-<section id="data-preprocessing" class="level2">
-<h2 class="anchored" data-anchor-id="data-preprocessing">Data Preprocessing</h2>
-<ol type="1">
-<li><strong>Normalization or Standardization</strong>: Apply techniques to scale the data appropriately.</li>
-<li><strong>Feature Selection or Extraction</strong>: Identify and select the most relevant features for your analysis.</li>
-<li><strong>Encoding Categorical Variables</strong>: Convert categorical variables into a suitable format for modeling.</li>
-</ol>
+<section id="mae" class="level3">
+<h3 class="anchored" data-anchor-id="mae">MAE</h3>
+<p>The mean absolute error is calculated by taking the absolute value of the difference between the predicted and true value, and averaging it across all test samples</p>
 </section>
-<section id="model-selection" class="level2">
-<h2 class="anchored" data-anchor-id="model-selection">Model Selection</h2>
-<ol type="1">
-<li><strong>Model Rationale</strong>: Explain the reasons for selecting specific models or algorithms.</li>
-<li><strong>Overview of Algorithms</strong>: Provide a brief overview of the algorithms used</li>
-</ol>
+<section id="rmse" class="level3">
+<h3 class="anchored" data-anchor-id="rmse">RMSE</h3>
+<p>Root Mean Square Error is very similar. It involves finding the difference between the predicted and true value also, except now it is squared before averaging. The square root of the average is then taken to</p>
+<p>RMSE and MAE values are visualized below.</p>
+<p><img src="../../assets/rmse.png" class="img-fluid" alt="RMSE by Respondent"> <img src="../../assets/mae.png" class="img-fluid" alt="MAE by Respondent"></p>
 </section>
-<section id="training-and-testing-strategy" class="level2">
-<h2 class="anchored" data-anchor-id="training-and-testing-strategy">Training and Testing Strategy</h2>
-<ol type="1">
-<li><strong>Split Methods</strong>: Detail the splitting methods used (e.g., train-test split, cross-validation).</li>
-<li><strong>Dataset Proportions</strong>: Specify the proportions used for splitting the dataset.</li>
-</ol>
+<section id="parity-plot" class="level3">
+<h3 class="anchored" data-anchor-id="parity-plot">Parity Plot</h3>
+<p>A parity plot simply plots predicted values against true values. The closer the points are to y=x, the better. Some examples are shown below.</p>
+<p><img src="../../assets/parity_california.png" class="img-fluid" alt="Parity Plot California"> <img src="../../assets/parity_avista.png" class="img-fluid" alt="Parity Plot Avista"></p>
 </section>
-<section id="model-evaluation-metrics" class="level2">
-<h2 class="anchored" data-anchor-id="model-evaluation-metrics">Model Evaluation Metrics</h2>
-<ol type="1">
-<li><strong>Binary Classification Metrics</strong>: Discuss metrics such as accuracy, precision, recall, F1 score, and ROC-AUC.</li>
-<li><strong>Multiclass Classification Metrics</strong>: Include metrics such as confusion matrix and macro/micro F1 score.</li>
-<li><strong>Regression Metrics</strong>: Explain metrics such as RMSE, MAE, and R-squared, parity plots, etc.</li>
-</ol>
 </section>
 <section id="results" class="level2">
 <h2 class="anchored" data-anchor-id="results">Results</h2>
-<ol type="1">
-<li><strong>Model Performance Summary</strong>: Provide a summary of the model’s performance.</li>
-<li><strong>Visualizations</strong>: Include visualizations of results (e.g., ROC curves, feature importance plots).</li>
-</ol>
+<p>The regression model achieved an average RMSE of about 4900, and an average MAE of about 3800. This means that on average, the model’s prediction was off by about 3800 megawatt-hours, and the square root of the average squared error was about 4900 megawatt-hours.</p>
+<p>Considering that the average daily solar generation could get up to over 100,000 megawatt-hours for large respondents, this is decent performance. The limiting factor could be the amount of days available for training, as there are only about 2,500 data points per respondent.</p>
+<p>The parity plots are also very good, as there is clear relationship between predicted and true values. While there is room for improvement, this model can be considered a succcess.</p>
 </section>
-<section id="discussion" class="level2">
-<h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
-<ol type="1">
-<li><strong>Result Interpretation</strong>: Interpret the results obtained from the analysis.</li>
-<li><strong>Model Performance Comparison</strong>: Compare the performance of different models.</li>
-<li><strong>Insights Gained</strong>: Share insights learned from the analysis.</li>
-</ol>
+</section>
+<section id="binary-classification" class="level1">
+<h1>Binary Classification</h1>
+<section id="objective" class="level2">
+<h2 class="anchored" data-anchor-id="objective">Objective</h2>
+<p>Ramping is an extremely important aspect of grid stability, as variable renewable enregy sources can cause sudden increases or decreases in power generation. Being able to predict this ramping is very important for grid stability. This binary classifier attempts to predict whether a day is a high ramp day or not based on weather data. A high ramp day is somewhat arbitrarily defined as a day where the maximum change in solar generation from hour to hour is in the 80th percentile of the entire dataset.</p>
+</section>
+<section id="metrics-1" class="level2">
+<h2 class="anchored" data-anchor-id="metrics-1">Metrics</h2>
+<section id="accuracy" class="level3">
+<h3 class="anchored" data-anchor-id="accuracy">Accuracy</h3>
+<p>Accuracy is very straightforward – it is the percentage of correct predictions, regardless of if it is positive or negative. While it is a worthwhile metric, it can be misleading with class imbalance.</p>
+</section>
+<section id="precision" class="level3">
+<h3 class="anchored" data-anchor-id="precision">Precision</h3>
+<p>Precision is a metric that describes how many predicted positives are actually positive. A high precision indicates very few false positives.</p>
+</section>
+<section id="recall" class="level3">
+<h3 class="anchored" data-anchor-id="recall">Recall</h3>
+<p>Recall describes how many actual positives are identified. A high recall indicates very few false negatives. Recall and precision often have a negative correlation, as guessing more positives results in higher recall but lower precision, and vice versa.</p>
+</section>
+<section id="f1-score" class="level3">
+<h3 class="anchored" data-anchor-id="f1-score">F1 Score</h3>
+<p>F1 Score is a metric that combines precision and recall into a single number. It is good for a single metric to represent the overall performance of a binary classification problem.</p>
+</section>
+<section id="roc-auc" class="level3">
+<h3 class="anchored" data-anchor-id="roc-auc">ROC-AUC</h3>
+<p>ROC-AUC represents the ranking ability of a model given a true positive and a true negative. If the model ranks the positive higher than the negative, it is considered a success. This allows the model to be evaluated regardless of its threshold.</p>
+<section id="threshold" class="level4">
+<h4 class="anchored" data-anchor-id="threshold">Threshold</h4>
+<p>Since binary classification is inherently probabalistic, a threshold must be chosen to divide positive guesses from negative guesses. This can often be a tricky task, so the ROC-AUC metric can be used to evaluate the model without needing to define a threshold.</p>
+</section>
+</section>
+</section>
+<section id="results-1" class="level2">
+<h2 class="anchored" data-anchor-id="results-1">Results</h2>
+</section>
+</section>
+<section id="multiclass-classification" class="level1">
+<h1>Multiclass Classification</h1>
+<section id="metrics-2" class="level2">
+<h2 class="anchored" data-anchor-id="metrics-2">Metrics</h2>
+<p>Multiclass classification metrics are very similar to binary classification metrics, as they are structurally the same problem. The only difference is that now we select one of more than two classes, so we must change the way we visualize the results</p>
+<section id="confusion-matrix" class="level3">
+<h3 class="anchored" data-anchor-id="confusion-matrix">Confusion Matrix</h3>
+<p>A confusion matrix is a table with n rows and n columns where n is the number of classes. On one axis is the predicted classes, and on the other is the true classes. It essentially shows recall for each class, as well as which classifies were misclassified as which other classes.</p>
+</section>
+<section id="macro-metrics" class="level3">
+<h3 class="anchored" data-anchor-id="macro-metrics">Macro Metrics</h3>
+<p>Macro precision, macro recall, and macro f1 score are calculated the same way as in binary classification, but now the metrics are calculated for each class and averaged. Each class is weighted equally, irrespective of input data imbalance.</p>
+</section>
+<section id="micro-metrics" class="level3">
+<h3 class="anchored" data-anchor-id="micro-metrics">Micro Metrics</h3>
+<p>Micro precision, micro recall, and micro f1 score are also calculated the same way as in binary classification, but now instead of taking averages across all classes, they are summed together. It essentially treats any wrong (or right) class the same, regardless of which class it was.</p>
+</section>
+</section>
+<section id="results-2" class="level2">
+<h2 class="anchored" data-anchor-id="results-2">Results</h2>
+<p><img src="../../assets/cm1.png" class="img-fluid" alt="Confusion Matrix"> <img src="../../assets/cm2.png" class="img-fluid" alt="Confusion Matrix 2"></p>
 </section>
 </section>
 <section id="code" class="level1">
 <h1>Code</h1>
-<p>Provide the source code used for this section of the project here.</p>
-<p>If you’re using a package for code organization, you can import it at this point. However, make sure that the <strong>actual workflow steps</strong>—including data processing, analysis, and other key tasks—are conducted and clearly demonstrated on this page. The goal is to show the technical flow of your project, highlighting how the code is executed to achieve your results.</p>
-<p>If relevant, link to additional documentation or external references that explain any complex components. This section should give readers a clear view of how the project is implemented from a technical perspective.</p>
-<p>Remember, this page is a technical narrative, NOT just a notebook with a collection of code cells, include in-line Prose, to describe what is going on.</p>
+<section id="regression-1" class="level2">
+<h2 class="anchored" data-anchor-id="regression-1">Regression</h2>
+<div id="cell-5" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> importlib</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>sys.path.append(<span class="st">"../../"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> dsan_module.data_cleaning.funcs <span class="im">as</span> dc</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> dsan_module.sl <span class="im">as</span> sl</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>importlib.<span class="bu">reload</span>(dc)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>importlib.<span class="bu">reload</span>(sl)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>data_folder <span class="op">=</span><span class="st">"../../data/"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-6" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>data_folder <span class="op">=</span> <span class="st">"../../data/"</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>respondents <span class="op">=</span> dc.get_respondent_names()</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>rmses <span class="op">=</span> []</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>maes <span class="op">=</span> []</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> respondent <span class="kw">in</span> respondents:</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">break</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'Running for respondent: </span><span class="sc">{</span>respondent<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># get daily average of irradiance features</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    cols <span class="op">=</span> []</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    features <span class="op">=</span> [<span class="st">'direct_normal_irradiance_'</span>, <span class="st">'diffuse_radiation_'</span>, <span class="st">'direct_radiation_'</span>, <span class="st">'shortwave_radiation_'</span>]</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> feature <span class="kw">in</span> features:</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        cols <span class="op">+=</span> [<span class="ss">f'</span><span class="sc">{</span>feature<span class="sc">}{</span>i<span class="sc">}</span><span class="ss">'</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">24</span>)]</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    X <span class="op">=</span> dc.get_respondent_data(dc.get_respondent_names()[<span class="dv">0</span>],col_names<span class="op">=</span>[<span class="st">'temperature_2m_mean'</span>, <span class="st">'temperature_2m_min'</span>, <span class="st">'temperature_2m_max'</span>, <span class="st">'relative_humidity_2m_mean'</span>,<span class="st">'relative_humidity_2m_min'</span>,<span class="st">'relative_humidity_2m_max'</span>, <span class="st">'cloud_cover_min'</span>, <span class="st">'cloud_cover_max'</span>, <span class="st">'cloud_cover_mean'</span>, <span class="st">'total_solar_generation_mwh'</span>] <span class="op">+</span> cols, data_folder<span class="op">=</span>data_folder)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> feature <span class="kw">in</span> features:</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>        X[<span class="ss">f'</span><span class="sc">{</span>feature<span class="sc">}</span><span class="ss">mean'</span>] <span class="op">=</span> X[[<span class="ss">f'</span><span class="sc">{</span>feature<span class="sc">}{</span>j<span class="sc">}</span><span class="ss">'</span> <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">24</span>)]].mean(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>        X.drop(columns<span class="op">=</span>[<span class="ss">f'</span><span class="sc">{</span>feature<span class="sc">}{</span>j<span class="sc">}</span><span class="ss">'</span> <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">24</span>)], inplace<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> X.pop(<span class="st">'total_solar_generation_mwh'</span>).values</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    rmse, mae, preds, y <span class="op">=</span> sl.regression(X, y)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    rmses.append(rmse)</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    maes.append(mae)</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="co"># results_df = pd.DataFrame({</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="co">#     'respondent': respondents,</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="co">#     'rmse': rmses,</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="co">#     'mae': maes</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="co"># })</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="co"># results_df</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="binary-classification-1" class="level2">
+<h2 class="anchored" data-anchor-id="binary-classification-1">Binary Classification</h2>
+<div id="cell-8" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>data_folder <span class="op">=</span> <span class="st">"../../data/"</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>respondents <span class="op">=</span> dc.get_respondent_names()</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_max_daily_ramp(row):</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># compute the maximum daily ramp for a single day row</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    vals <span class="op">=</span> row.values  </span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    ramps <span class="op">=</span> np.<span class="bu">abs</span>(np.diff(vals))</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ramps.<span class="bu">max</span>()</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>accuracys <span class="op">=</span> []</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>precisions <span class="op">=</span> []</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>recalls <span class="op">=</span> []</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>f1_scores <span class="op">=</span> []</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>roc_aucs <span class="op">=</span> [] </span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> respondent <span class="kw">in</span> respondents:</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">break</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'Running for respondent: </span><span class="sc">{</span>respondent<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="co"># get daily average of irradiance features</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    cols <span class="op">=</span> []</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    features <span class="op">=</span> [<span class="st">'direct_normal_irradiance_'</span>, <span class="st">'diffuse_radiation_'</span>, <span class="st">'direct_radiation_'</span>, <span class="st">'shortwave_radiation_'</span>]</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="co"># add solar_generation_mwh_ hourly features too</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> feature <span class="kw">in</span> features <span class="op">+</span> [<span class="st">'solar_generation_mwh_'</span>]:</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>        cols <span class="op">+=</span> [<span class="ss">f'</span><span class="sc">{</span>feature<span class="sc">}{</span>i<span class="sc">}</span><span class="ss">'</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">24</span>)]</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    X <span class="op">=</span> dc.get_respondent_data(respondent, col_names<span class="op">=</span>[<span class="st">'temperature_2m_mean'</span>, <span class="st">'temperature_2m_min'</span>, <span class="st">'temperature_2m_max'</span>, <span class="st">'relative_humidity_2m_mean'</span>,<span class="st">'relative_humidity_2m_min'</span>,<span class="st">'relative_humidity_2m_max'</span>, <span class="st">'cloud_cover_min'</span>, <span class="st">'cloud_cover_max'</span>, <span class="st">'cloud_cover_mean'</span>] <span class="op">+</span> cols, data_folder<span class="op">=</span>data_folder)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    <span class="co"># get daily averages for irradiance features</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> feature <span class="kw">in</span> features:</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>        X[<span class="ss">f'</span><span class="sc">{</span>feature<span class="sc">}</span><span class="ss">mean'</span>] <span class="op">=</span> X[[<span class="ss">f'</span><span class="sc">{</span>feature<span class="sc">}{</span>j<span class="sc">}</span><span class="ss">'</span> <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">24</span>)]].mean(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>        X.drop(columns<span class="op">=</span>[<span class="ss">f'</span><span class="sc">{</span>feature<span class="sc">}{</span>j<span class="sc">}</span><span class="ss">'</span> <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">24</span>)], inplace<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Compute max daily ramp based on 24 hour solar generation</span></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Add to X</span></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Define arbitrary threshold for high ramp days, e.g. 80th percentile</span></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>    solar_df <span class="op">=</span> X.<span class="bu">filter</span>(like<span class="op">=</span><span class="st">'solar_generation_mwh_'</span>)</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>    X.drop(columns<span class="op">=</span>[<span class="ss">f'solar_generation_mwh_</span><span class="sc">{</span>j<span class="sc">}</span><span class="ss">'</span> <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">24</span>)], inplace<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>    X[<span class="st">'max_ramp'</span>] <span class="op">=</span> solar_df.<span class="bu">apply</span>(compute_max_daily_ramp, axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>    threshold <span class="op">=</span> X[<span class="st">'max_ramp'</span>].quantile(<span class="fl">0.8</span>) <span class="co"># 80th percentile</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> (X[<span class="st">'max_ramp'</span>] <span class="op">&gt;=</span> threshold).astype(<span class="bu">int</span>).values  <span class="co"># target</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>    X.drop(columns<span class="op">=</span>[<span class="st">'max_ramp'</span>], inplace<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>    accuracy, precision, recall, f1_score, roc_auc, preds, y <span class="op">=</span> sl.binary_class(X, y)</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>    accuracys.append(accuracy)</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>    precisions.append(precision)</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>    recalls.append(recall)</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>    f1_scores.append(f1_score)</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>    roc_aucs.append(roc_auc)</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-9" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># chart with respondent, accuracy, precision, recall, f1_score, roc_auc</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># results_df = pd.DataFrame({</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">#     'respondent': respondents,</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">#     'accuracy': accuracys,</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">#     'precision': precisions,</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">#     'recall': recalls,</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">#     'f1_score': f1_scores,</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co">#     'roc_auc': roc_aucs</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co"># })</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co"># results_df</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="multi-class-classification" class="level2">
+<h2 class="anchored" data-anchor-id="multi-class-classification">Multi-class Classification</h2>
+<div id="cell-11" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> dsan_module.usl <span class="im">as</span> usl</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>data_folder <span class="op">=</span> <span class="st">"../../data/"</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>respondents <span class="op">=</span> dc.get_respondent_names()</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>accs <span class="op">=</span> []</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>macro_f1s <span class="op">=</span> []</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>micro_f1s <span class="op">=</span> []</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>cms <span class="op">=</span> []</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> respondent <span class="kw">in</span> respondents:</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'Running for respondent: </span><span class="sc">{</span>respondent<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="co"># get daily average of irradiance features</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    cols <span class="op">=</span> []</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    features <span class="op">=</span> [<span class="st">'direct_normal_irradiance_'</span>, <span class="st">'diffuse_radiation_'</span>, <span class="st">'direct_radiation_'</span>, <span class="st">'shortwave_radiation_'</span>]</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    <span class="co"># add solar_generation_mwh_ hourly features too</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> feature <span class="kw">in</span> features <span class="op">+</span> [<span class="st">'solar_generation_mwh_'</span>]:</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>        cols <span class="op">+=</span> [<span class="ss">f'</span><span class="sc">{</span>feature<span class="sc">}{</span>i<span class="sc">}</span><span class="ss">'</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">24</span>)]</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    X <span class="op">=</span> dc.get_respondent_data(respondent, col_names<span class="op">=</span>[<span class="st">'temperature_2m_mean'</span>, <span class="st">'temperature_2m_min'</span>, <span class="st">'temperature_2m_max'</span>, <span class="st">'relative_humidity_2m_mean'</span>,<span class="st">'relative_humidity_2m_min'</span>,<span class="st">'relative_humidity_2m_max'</span>, <span class="st">'cloud_cover_min'</span>, <span class="st">'cloud_cover_max'</span>, <span class="st">'cloud_cover_mean'</span>] <span class="op">+</span> cols, data_folder<span class="op">=</span>data_folder)</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    <span class="co"># get daily averages for irradiance features</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> feature <span class="kw">in</span> features:</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>        X[<span class="ss">f'</span><span class="sc">{</span>feature<span class="sc">}</span><span class="ss">mean'</span>] <span class="op">=</span> X[[<span class="ss">f'</span><span class="sc">{</span>feature<span class="sc">}{</span>j<span class="sc">}</span><span class="ss">'</span> <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">24</span>)]].mean(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>        X.drop(columns<span class="op">=</span>[<span class="ss">f'</span><span class="sc">{</span>feature<span class="sc">}{</span>j<span class="sc">}</span><span class="ss">'</span> <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">24</span>)], inplace<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>    <span class="co"># use 4 PCs to cluster days </span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    solar_df <span class="op">=</span> X.<span class="bu">filter</span>(like<span class="op">=</span><span class="st">'solar_generation_mwh_'</span>)</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>    X.drop(columns<span class="op">=</span>[<span class="ss">f'solar_generation_mwh_</span><span class="sc">{</span>j<span class="sc">}</span><span class="ss">'</span> <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">24</span>)], inplace<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>    n_components <span class="op">=</span> <span class="dv">4</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>    pca_4 <span class="op">=</span> usl.pca(solar_df, n_components<span class="op">=</span>n_components)</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>    Z <span class="op">=</span> pca_4.transform(solar_df)</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>    df_pca_4 <span class="op">=</span> pd.DataFrame(Z, columns<span class="op">=</span>[<span class="ss">f'PC</span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">'</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, n_components<span class="op">+</span><span class="dv">1</span>)])</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> usl.kmeans(df_pca_4, n_clusters<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>    acc, macro_f1, micro_f1, cm, preds, y <span class="op">=</span> sl.multi_class(X, y)</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>    accs.append(acc)</span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>    macro_f1s.append(macro_f1)</span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>    micro_f1s.append(micro_f1)</span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>    cms.append(cm)</span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>results_df <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>    <span class="st">'respondent'</span>: respondents,</span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>    <span class="st">'accuracy'</span>: accs, </span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>    <span class="st">'macro_f1'</span>: macro_f1s,</span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>    <span class="st">'micro_f1'</span>: micro_f1s</span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>results_df</span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a><span class="co"># plot cms</span></span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, cm <span class="kw">in</span> <span class="bu">enumerate</span>(cms):</span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>    <span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>    <span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>    plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">5</span>))</span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>    sns.heatmap(cm, annot<span class="op">=</span><span class="va">True</span>, fmt<span class="op">=</span><span class="st">'d'</span>, cmap<span class="op">=</span><span class="st">'Blues'</span>)</span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>    plt.title(<span class="ss">f'Confusion Matrix for Respondent </span><span class="sc">{</span>respondents[i]<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>    plt.xlabel(<span class="st">'Predicted Label'</span>)</span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>    plt.ylabel(<span class="st">'True Label'</span>)</span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Running for respondent: Tucson Electric Power</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.4333300679522052
+X (2474, 13)
+y (2474,)
+Epoch 1/50, Loss: 1.3955
+Epoch 2/50, Loss: 1.2943
+Epoch 3/50, Loss: 1.2103
+Epoch 4/50, Loss: 1.1304
+Epoch 5/50, Loss: 1.0595
+Epoch 6/50, Loss: 1.0087
+Epoch 7/50, Loss: 0.9761
+Epoch 8/50, Loss: 0.9469
+Epoch 9/50, Loss: 0.9193
+Epoch 10/50, Loss: 0.9008
+Epoch 11/50, Loss: 0.8839
+Epoch 12/50, Loss: 0.8664
+Epoch 13/50, Loss: 0.8531
+Early stopping at epoch 14
+Running for respondent: Arizona Public Service Company</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.3786700080577539
+X (2517, 13)
+y (2517,)
+Epoch 1/50, Loss: 1.4148
+Epoch 2/50, Loss: 1.3164
+Epoch 3/50, Loss: 1.2327
+Epoch 4/50, Loss: 1.1502
+Epoch 5/50, Loss: 1.0956
+Epoch 6/50, Loss: 1.0856
+Epoch 7/50, Loss: 1.0922
+Epoch 8/50, Loss: 1.0847
+Epoch 9/50, Loss: 1.0613
+Epoch 10/50, Loss: 1.0350
+Epoch 11/50, Loss: 1.0166
+Epoch 12/50, Loss: 1.0090
+Epoch 13/50, Loss: 1.0081
+Early stopping at epoch 14
+Running for respondent: JEA</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.33320095991643645
+X (2491, 13)
+y (2491,)
+Epoch 1/50, Loss: 1.3816
+Epoch 2/50, Loss: 1.2919
+Epoch 3/50, Loss: 1.2180
+Epoch 4/50, Loss: 1.1423
+Epoch 5/50, Loss: 1.0639
+Epoch 6/50, Loss: 0.9911
+Epoch 7/50, Loss: 0.9355
+Epoch 8/50, Loss: 0.9047
+Epoch 9/50, Loss: 0.8879
+Epoch 10/50, Loss: 0.8698
+Epoch 11/50, Loss: 0.8539
+Epoch 12/50, Loss: 0.8490
+Epoch 13/50, Loss: 0.8442
+Epoch 14/50, Loss: 0.8332
+Epoch 15/50, Loss: 0.8244
+Epoch 16/50, Loss: 0.8186
+Epoch 17/50, Loss: 0.8129
+Epoch 18/50, Loss: 0.8074
+Epoch 19/50, Loss: 0.8022
+Epoch 20/50, Loss: 0.7966
+Epoch 21/50, Loss: 0.7911
+Epoch 22/50, Loss: 0.7864
+Epoch 23/50, Loss: 0.7829
+Epoch 24/50, Loss: 0.7786
+Epoch 25/50, Loss: 0.7737
+Epoch 26/50, Loss: 0.7699
+Epoch 27/50, Loss: 0.7666
+Epoch 28/50, Loss: 0.7625
+Epoch 29/50, Loss: 0.7589
+Early stopping at epoch 30
+Running for respondent: Texas</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.5236423677690261
+X (2522, 13)
+y (2522,)
+Epoch 1/50, Loss: 1.3933
+Epoch 2/50, Loss: 1.3297
+Epoch 3/50, Loss: 1.2919
+Epoch 4/50, Loss: 1.2658
+Epoch 5/50, Loss: 1.2526
+Epoch 6/50, Loss: 1.2482
+Epoch 7/50, Loss: 1.2447
+Epoch 8/50, Loss: 1.2390
+Epoch 9/50, Loss: 1.2328
+Epoch 10/50, Loss: 1.2270
+Epoch 11/50, Loss: 1.2225
+Epoch 12/50, Loss: 1.2198
+Epoch 13/50, Loss: 1.2182
+Epoch 14/50, Loss: 1.2168
+Epoch 15/50, Loss: 1.2152
+Epoch 16/50, Loss: 1.2131
+Epoch 17/50, Loss: 1.2104
+Epoch 18/50, Loss: 1.2075
+Epoch 19/50, Loss: 1.2050
+Epoch 20/50, Loss: 1.2030
+Epoch 21/50, Loss: 1.2011
+Epoch 22/50, Loss: 1.1988
+Epoch 23/50, Loss: 1.1961
+Epoch 24/50, Loss: 1.1931
+Epoch 25/50, Loss: 1.1902
+Epoch 26/50, Loss: 1.1874
+Epoch 27/50, Loss: 1.1847
+Epoch 28/50, Loss: 1.1819
+Epoch 29/50, Loss: 1.1791
+Epoch 30/50, Loss: 1.1761
+Epoch 31/50, Loss: 1.1731
+Epoch 32/50, Loss: 1.1701
+Epoch 33/50, Loss: 1.1672
+Epoch 34/50, Loss: 1.1641
+Epoch 35/50, Loss: 1.1608
+Epoch 36/50, Loss: 1.1575
+Epoch 37/50, Loss: 1.1542
+Epoch 38/50, Loss: 1.1509
+Epoch 39/50, Loss: 1.1475
+Epoch 40/50, Loss: 1.1440
+Epoch 41/50, Loss: 1.1404
+Early stopping at epoch 42
+Running for respondent: Western Area Power Administration - Rocky Mountain Region</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.6070964340187467
+X (2516, 13)
+y (2516,)
+Epoch 1/50, Loss: 1.3880
+Epoch 2/50, Loss: 1.2600
+Epoch 3/50, Loss: 1.1507
+Epoch 4/50, Loss: 1.0985
+Epoch 5/50, Loss: 1.1149
+Epoch 6/50, Loss: 1.1177
+Epoch 7/50, Loss: 1.0907
+Epoch 8/50, Loss: 1.0604
+Epoch 9/50, Loss: 1.0444
+Epoch 10/50, Loss: 1.0435
+Epoch 11/50, Loss: 1.0464
+Epoch 12/50, Loss: 1.0426
+Epoch 13/50, Loss: 1.0311
+Epoch 14/50, Loss: 1.0164
+Epoch 15/50, Loss: 1.0037
+Epoch 16/50, Loss: 0.9964
+Epoch 17/50, Loss: 0.9943
+Early stopping at epoch 18
+Running for respondent: City of Tallahassee</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.4119836171747224
+X (2487, 13)
+y (2487,)
+Epoch 1/50, Loss: 1.3858
+Epoch 2/50, Loss: 1.2895
+Epoch 3/50, Loss: 1.2114
+Epoch 4/50, Loss: 1.1488
+Epoch 5/50, Loss: 1.0982
+Epoch 6/50, Loss: 1.0504
+Epoch 7/50, Loss: 1.0118
+Epoch 8/50, Loss: 0.9955
+Epoch 9/50, Loss: 0.9949
+Epoch 10/50, Loss: 0.9929
+Epoch 11/50, Loss: 0.9823
+Epoch 12/50, Loss: 0.9701
+Epoch 13/50, Loss: 0.9647
+Epoch 14/50, Loss: 0.9641
+Epoch 15/50, Loss: 0.9569
+Epoch 16/50, Loss: 0.9436
+Epoch 17/50, Loss: 0.9349
+Epoch 18/50, Loss: 0.9329
+Epoch 19/50, Loss: 0.9306
+Epoch 20/50, Loss: 0.9248
+Epoch 21/50, Loss: 0.9191
+Epoch 22/50, Loss: 0.9166
+Epoch 23/50, Loss: 0.9143
+Epoch 24/50, Loss: 0.9102
+Epoch 25/50, Loss: 0.9064
+Epoch 26/50, Loss: 0.9037
+Epoch 27/50, Loss: 0.9006
+Early stopping at epoch 28
+Running for respondent: Mid-Atlantic</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.5206742527036274
+X (2517, 13)
+y (2517,)
+Epoch 1/50, Loss: 1.3947
+Epoch 2/50, Loss: 1.3078
+Epoch 3/50, Loss: 1.2280
+Epoch 4/50, Loss: 1.1542
+Epoch 5/50, Loss: 1.1045
+Epoch 6/50, Loss: 1.0886
+Epoch 7/50, Loss: 1.0851
+Epoch 8/50, Loss: 1.0739
+Epoch 9/50, Loss: 1.0597
+Epoch 10/50, Loss: 1.0524
+Epoch 11/50, Loss: 1.0507
+Epoch 12/50, Loss: 1.0469
+Epoch 13/50, Loss: 1.0416
+Epoch 14/50, Loss: 1.0390
+Epoch 15/50, Loss: 1.0386
+Epoch 16/50, Loss: 1.0375
+Epoch 17/50, Loss: 1.0343
+Epoch 18/50, Loss: 1.0303
+Epoch 19/50, Loss: 1.0270
+Epoch 20/50, Loss: 1.0246
+Epoch 21/50, Loss: 1.0216
+Epoch 22/50, Loss: 1.0181
+Epoch 23/50, Loss: 1.0160
+Early stopping at epoch 24
+Running for respondent: Duke Energy Florida, Inc.</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.5353436413286918
+X (2514, 13)
+y (2514,)
+Epoch 1/50, Loss: 1.3439
+Epoch 2/50, Loss: 1.2880
+Epoch 3/50, Loss: 1.2418
+Epoch 4/50, Loss: 1.2003
+Epoch 5/50, Loss: 1.1719
+Epoch 6/50, Loss: 1.1598
+Early stopping at epoch 7
+Running for respondent: PacifiCorp West</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.34495829081796275
+X (2515, 13)
+y (2515,)
+Epoch 1/50, Loss: 1.3855
+Epoch 2/50, Loss: 1.3161
+Epoch 3/50, Loss: 1.2598
+Epoch 4/50, Loss: 1.2086
+Epoch 5/50, Loss: 1.1771
+Epoch 6/50, Loss: 1.1688
+Epoch 7/50, Loss: 1.1597
+Epoch 8/50, Loss: 1.1384
+Epoch 9/50, Loss: 1.1144
+Epoch 10/50, Loss: 1.1009
+Epoch 11/50, Loss: 1.0978
+Early stopping at epoch 12
+Running for respondent: California Independent System Operator</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.42101014894778505
+X (2497, 13)
+y (2497,)
+Epoch 1/50, Loss: 1.4101
+Epoch 2/50, Loss: 1.3155
+Epoch 3/50, Loss: 1.2470
+Epoch 4/50, Loss: 1.1828
+Epoch 5/50, Loss: 1.1279
+Epoch 6/50, Loss: 1.0930
+Epoch 7/50, Loss: 1.0681
+Epoch 8/50, Loss: 1.0411
+Epoch 9/50, Loss: 1.0120
+Epoch 10/50, Loss: 0.9905
+Epoch 11/50, Loss: 0.9783
+Epoch 12/50, Loss: 0.9631
+Epoch 13/50, Loss: 0.9495
+Epoch 14/50, Loss: 0.9404
+Epoch 15/50, Loss: 0.9293
+Epoch 16/50, Loss: 0.9183
+Epoch 17/50, Loss: 0.9132
+Epoch 18/50, Loss: 0.9075
+Epoch 19/50, Loss: 0.8969
+Epoch 20/50, Loss: 0.8873
+Epoch 21/50, Loss: 0.8816
+Epoch 22/50, Loss: 0.8779
+Epoch 23/50, Loss: 0.8746
+Epoch 24/50, Loss: 0.8702
+Epoch 25/50, Loss: 0.8649
+Epoch 26/50, Loss: 0.8618
+Epoch 27/50, Loss: 0.8592
+Epoch 28/50, Loss: 0.8559
+Epoch 29/50, Loss: 0.8539
+Epoch 30/50, Loss: 0.8506
+Epoch 31/50, Loss: 0.8461
+Epoch 32/50, Loss: 0.8438
+Epoch 33/50, Loss: 0.8413
+Epoch 34/50, Loss: 0.8375
+Epoch 35/50, Loss: 0.8347
+Epoch 36/50, Loss: 0.8316
+Epoch 37/50, Loss: 0.8281
+Epoch 38/50, Loss: 0.8258
+Epoch 39/50, Loss: 0.8232
+Epoch 40/50, Loss: 0.8201
+Epoch 41/50, Loss: 0.8175
+Early stopping at epoch 42
+Running for respondent: Bonneville Power Administration</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.46923248509372323
+X (2510, 13)
+y (2510,)
+Epoch 1/50, Loss: 1.3325
+Epoch 2/50, Loss: 1.2473
+Epoch 3/50, Loss: 1.1780
+Epoch 4/50, Loss: 1.1277
+Epoch 5/50, Loss: 1.0969
+Epoch 6/50, Loss: 1.0828
+Epoch 7/50, Loss: 1.0786
+Epoch 8/50, Loss: 1.0708
+Epoch 9/50, Loss: 1.0603
+Epoch 10/50, Loss: 1.0475
+Epoch 11/50, Loss: 1.0299
+Epoch 12/50, Loss: 1.0148
+Epoch 13/50, Loss: 1.0045
+Epoch 14/50, Loss: 0.9970
+Epoch 15/50, Loss: 0.9931
+Epoch 16/50, Loss: 0.9916
+Early stopping at epoch 17
+Running for respondent: Tennessee Valley Authority</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.49132180387700314
+X (2473, 13)
+y (2473,)
+Epoch 1/50, Loss: 1.4531
+Epoch 2/50, Loss: 1.3171
+Epoch 3/50, Loss: 1.1987
+Epoch 4/50, Loss: 1.1103
+Epoch 5/50, Loss: 1.0601
+Epoch 6/50, Loss: 1.0316
+Epoch 7/50, Loss: 1.0033
+Epoch 8/50, Loss: 0.9714
+Epoch 9/50, Loss: 0.9429
+Epoch 10/50, Loss: 0.9266
+Epoch 11/50, Loss: 0.9248
+Epoch 12/50, Loss: 0.9263
+Epoch 13/50, Loss: 0.9188
+Epoch 14/50, Loss: 0.9054
+Epoch 15/50, Loss: 0.8949
+Epoch 16/50, Loss: 0.8901
+Early stopping at epoch 17
+Running for respondent: Duke Energy Progress West</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.5387151788571632
+X (2514, 13)
+y (2514,)
+Epoch 1/50, Loss: 1.4132
+Epoch 2/50, Loss: 1.3159
+Epoch 3/50, Loss: 1.2454
+Epoch 4/50, Loss: 1.2049
+Epoch 5/50, Loss: 1.1850
+Epoch 6/50, Loss: 1.1646
+Epoch 7/50, Loss: 1.1451
+Epoch 8/50, Loss: 1.1332
+Epoch 9/50, Loss: 1.1267
+Epoch 10/50, Loss: 1.1236
+Epoch 11/50, Loss: 1.1227
+Epoch 12/50, Loss: 1.1220
+Early stopping at epoch 13
+Running for respondent: Nevada Power Company</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.4528773939704736
+X (2517, 13)
+y (2517,)
+Epoch 1/50, Loss: 1.3905
+Epoch 2/50, Loss: 1.3025
+Epoch 3/50, Loss: 1.2290
+Epoch 4/50, Loss: 1.1675
+Epoch 5/50, Loss: 1.1304
+Epoch 6/50, Loss: 1.1161
+Epoch 7/50, Loss: 1.1079
+Epoch 8/50, Loss: 1.1018
+Epoch 9/50, Loss: 1.0902
+Epoch 10/50, Loss: 1.0739
+Epoch 11/50, Loss: 1.0549
+Epoch 12/50, Loss: 1.0361
+Epoch 13/50, Loss: 1.0250
+Epoch 14/50, Loss: 1.0201
+Early stopping at epoch 15
+Running for respondent: Imperial Irrigation District</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.6364694506600628
+X (2501, 13)
+y (2501,)
+Epoch 1/50, Loss: 1.3778
+Epoch 2/50, Loss: 1.2450
+Epoch 3/50, Loss: 1.1337
+Epoch 4/50, Loss: 1.0327
+Epoch 5/50, Loss: 0.9504
+Epoch 6/50, Loss: 0.8942
+Epoch 7/50, Loss: 0.8538
+Epoch 8/50, Loss: 0.8282
+Epoch 9/50, Loss: 0.8194
+Epoch 10/50, Loss: 0.8202
+Epoch 11/50, Loss: 0.8155
+Epoch 12/50, Loss: 0.8025
+Epoch 13/50, Loss: 0.8011
+Early stopping at epoch 14
+Running for respondent: PacifiCorp East</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.35856433476679084
+X (2515, 13)
+y (2515,)
+Epoch 1/50, Loss: 1.3720
+Epoch 2/50, Loss: 1.2958
+Epoch 3/50, Loss: 1.2275
+Epoch 4/50, Loss: 1.1656
+Epoch 5/50, Loss: 1.1179
+Epoch 6/50, Loss: 1.0919
+Epoch 7/50, Loss: 1.0805
+Epoch 8/50, Loss: 1.0719
+Epoch 9/50, Loss: 1.0596
+Epoch 10/50, Loss: 1.0439
+Epoch 11/50, Loss: 1.0246
+Epoch 12/50, Loss: 1.0066
+Epoch 13/50, Loss: 0.9945
+Epoch 14/50, Loss: 0.9900
+Early stopping at epoch 15
+Running for respondent: Duke Energy Progress East</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.392465958103495
+X (2501, 13)
+y (2501,)
+Epoch 1/50, Loss: 1.3766
+Epoch 2/50, Loss: 1.2784
+Epoch 3/50, Loss: 1.1724
+Epoch 4/50, Loss: 1.0581
+Epoch 5/50, Loss: 0.9510
+Epoch 6/50, Loss: 0.8663
+Epoch 7/50, Loss: 0.8070
+Epoch 8/50, Loss: 0.7654
+Epoch 9/50, Loss: 0.7321
+Epoch 10/50, Loss: 0.7036
+Epoch 11/50, Loss: 0.6822
+Epoch 12/50, Loss: 0.6758
+Epoch 13/50, Loss: 0.6822
+Epoch 14/50, Loss: 0.6814
+Early stopping at epoch 15
+Running for respondent: Florida</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.40857348423757084
+X (2522, 13)
+y (2522,)
+Epoch 1/50, Loss: 1.3843
+Epoch 2/50, Loss: 1.2929
+Epoch 3/50, Loss: 1.2183
+Epoch 4/50, Loss: 1.1574
+Epoch 5/50, Loss: 1.1223
+Epoch 6/50, Loss: 1.1083
+Epoch 7/50, Loss: 1.0960
+Epoch 8/50, Loss: 1.0819
+Epoch 9/50, Loss: 1.0705
+Epoch 10/50, Loss: 1.0634
+Epoch 11/50, Loss: 1.0593
+Epoch 12/50, Loss: 1.0530
+Epoch 13/50, Loss: 1.0426
+Epoch 14/50, Loss: 1.0302
+Epoch 15/50, Loss: 1.0197
+Epoch 16/50, Loss: 1.0136
+Epoch 17/50, Loss: 1.0114
+Early stopping at epoch 18
+Running for respondent: ISO New England</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.5120810350829883
+X (2522, 13)
+y (2522,)
+Epoch 1/50, Loss: 1.4272
+Epoch 2/50, Loss: 1.3493
+Epoch 3/50, Loss: 1.2912
+Epoch 4/50, Loss: 1.2346
+Epoch 5/50, Loss: 1.1860
+Epoch 6/50, Loss: 1.1606
+Epoch 7/50, Loss: 1.1543
+Epoch 8/50, Loss: 1.1436
+Epoch 9/50, Loss: 1.1308
+Epoch 10/50, Loss: 1.1297
+Epoch 11/50, Loss: 1.1290
+Epoch 12/50, Loss: 1.1267
+Early stopping at epoch 13
+Running for respondent: Southern Company Services, Inc. - Trans</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.3963284599596454
+X (2518, 13)
+y (2518,)
+Epoch 1/50, Loss: 1.3716
+Epoch 2/50, Loss: 1.3018
+Epoch 3/50, Loss: 1.2438
+Epoch 4/50, Loss: 1.1962
+Epoch 5/50, Loss: 1.1617
+Epoch 6/50, Loss: 1.1334
+Epoch 7/50, Loss: 1.1061
+Epoch 8/50, Loss: 1.0859
+Epoch 9/50, Loss: 1.0749
+Epoch 10/50, Loss: 1.0689
+Epoch 11/50, Loss: 1.0666
+Epoch 12/50, Loss: 1.0627
+Epoch 13/50, Loss: 1.0524
+Epoch 14/50, Loss: 1.0405
+Epoch 15/50, Loss: 1.0328
+Epoch 16/50, Loss: 1.0268
+Epoch 17/50, Loss: 1.0214
+Epoch 18/50, Loss: 1.0182
+Epoch 19/50, Loss: 1.0148
+Epoch 20/50, Loss: 1.0096
+Epoch 21/50, Loss: 1.0041
+Epoch 22/50, Loss: 0.9994
+Epoch 23/50, Loss: 0.9947
+Epoch 24/50, Loss: 0.9906
+Epoch 25/50, Loss: 0.9882
+Epoch 26/50, Loss: 0.9867
+Epoch 27/50, Loss: 0.9849
+Epoch 28/50, Loss: 0.9821
+Epoch 29/50, Loss: 0.9792
+Epoch 30/50, Loss: 0.9768
+Epoch 31/50, Loss: 0.9745
+Epoch 32/50, Loss: 0.9723
+Epoch 33/50, Loss: 0.9703
+Epoch 34/50, Loss: 0.9678
+Epoch 35/50, Loss: 0.9652
+Epoch 36/50, Loss: 0.9635
+Epoch 37/50, Loss: 0.9615
+Epoch 38/50, Loss: 0.9593
+Epoch 39/50, Loss: 0.9572
+Epoch 40/50, Loss: 0.9548
+Epoch 41/50, Loss: 0.9525
+Epoch 42/50, Loss: 0.9507
+Epoch 43/50, Loss: 0.9488
+Epoch 44/50, Loss: 0.9470
+Epoch 45/50, Loss: 0.9450
+Epoch 46/50, Loss: 0.9430
+Epoch 47/50, Loss: 0.9411
+Epoch 48/50, Loss: 0.9392
+Epoch 49/50, Loss: 0.9371
+Epoch 50/50, Loss: 0.9350
+Running for respondent: Tampa Electric Company</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.38551743247413733
+X (2339, 13)
+y (2339,)
+Epoch 1/50, Loss: 1.3759
+Epoch 2/50, Loss: 1.3052
+Epoch 3/50, Loss: 1.2425
+Epoch 4/50, Loss: 1.1861
+Epoch 5/50, Loss: 1.1431
+Epoch 6/50, Loss: 1.1149
+Epoch 7/50, Loss: 1.0963
+Early stopping at epoch 8
+Running for respondent: Seminole Electric Cooperative</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.9957226422882776
+X (2501, 13)
+y (2501,)
+Epoch 1/50, Loss: 1.2604
+Epoch 2/50, Loss: 0.9810
+Epoch 3/50, Loss: 0.7214
+Epoch 4/50, Loss: 0.4752
+Epoch 5/50, Loss: 0.2746
+Epoch 6/50, Loss: 0.1411
+Epoch 7/50, Loss: 0.0684
+Epoch 8/50, Loss: 0.0351
+Epoch 9/50, Loss: 0.0219
+Epoch 10/50, Loss: 0.0175
+Epoch 11/50, Loss: 0.0167
+Epoch 12/50, Loss: 0.0174
+Epoch 13/50, Loss: 0.0185
+Epoch 14/50, Loss: 0.0198
+Epoch 15/50, Loss: 0.0210
+Epoch 16/50, Loss: 0.0221
+Epoch 17/50, Loss: 0.0230
+Epoch 18/50, Loss: 0.0237
+Epoch 19/50, Loss: 0.0242
+Epoch 20/50, Loss: 0.0245
+Epoch 21/50, Loss: 0.0246
+Epoch 22/50, Loss: 0.0245
+Epoch 23/50, Loss: 0.0243
+Epoch 24/50, Loss: 0.0239
+Epoch 25/50, Loss: 0.0235
+Early stopping at epoch 26
+Running for respondent: Dominion Energy South Carolina, Inc.</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/metrics/_classification.py:534: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+  warnings.warn(
+/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.446223972807744
+X (2502, 13)
+y (2502,)
+Epoch 1/50, Loss: 1.3707
+Epoch 2/50, Loss: 1.2633
+Epoch 3/50, Loss: 1.1679
+Epoch 4/50, Loss: 1.0869
+Epoch 5/50, Loss: 1.0324
+Epoch 6/50, Loss: 1.0015
+Epoch 7/50, Loss: 0.9777
+Epoch 8/50, Loss: 0.9562
+Epoch 9/50, Loss: 0.9435
+Epoch 10/50, Loss: 0.9363
+Epoch 11/50, Loss: 0.9153
+Epoch 12/50, Loss: 0.8926
+Epoch 13/50, Loss: 0.8805
+Epoch 14/50, Loss: 0.8718
+Epoch 15/50, Loss: 0.8600
+Epoch 16/50, Loss: 0.8492
+Epoch 17/50, Loss: 0.8426
+Epoch 18/50, Loss: 0.8355
+Epoch 19/50, Loss: 0.8245
+Epoch 20/50, Loss: 0.8153
+Epoch 21/50, Loss: 0.8083
+Epoch 22/50, Loss: 0.8014
+Epoch 23/50, Loss: 0.7965
+Epoch 24/50, Loss: 0.7939
+Epoch 25/50, Loss: 0.7919
+Epoch 26/50, Loss: 0.7874
+Early stopping at epoch 27
+Running for respondent: California</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.4103204066843803
+X (2521, 13)
+y (2521,)
+Epoch 1/50, Loss: 1.3989
+Epoch 2/50, Loss: 1.2934
+Epoch 3/50, Loss: 1.2024
+Epoch 4/50, Loss: 1.1181
+Epoch 5/50, Loss: 1.0596
+Epoch 6/50, Loss: 1.0290
+Epoch 7/50, Loss: 0.9991
+Epoch 8/50, Loss: 0.9703
+Epoch 9/50, Loss: 0.9613
+Epoch 10/50, Loss: 0.9371
+Epoch 11/50, Loss: 0.9107
+Epoch 12/50, Loss: 0.8991
+Epoch 13/50, Loss: 0.8913
+Epoch 14/50, Loss: 0.8848
+Epoch 15/50, Loss: 0.8765
+Epoch 16/50, Loss: 0.8644
+Epoch 17/50, Loss: 0.8563
+Early stopping at epoch 18
+Running for respondent: Electric Reliability Council of Texas, Inc.</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.5217815121235909
+X (2519, 13)
+y (2519,)
+Epoch 1/50, Loss: 1.3804
+Epoch 2/50, Loss: 1.3162
+Epoch 3/50, Loss: 1.2792
+Epoch 4/50, Loss: 1.2694
+Epoch 5/50, Loss: 1.2620
+Epoch 6/50, Loss: 1.2465
+Epoch 7/50, Loss: 1.2351
+Epoch 8/50, Loss: 1.2338
+Epoch 9/50, Loss: 1.2336
+Epoch 10/50, Loss: 1.2293
+Epoch 11/50, Loss: 1.2245
+Epoch 12/50, Loss: 1.2224
+Epoch 13/50, Loss: 1.2224
+Epoch 14/50, Loss: 1.2217
+Epoch 15/50, Loss: 1.2183
+Epoch 16/50, Loss: 1.2132
+Epoch 17/50, Loss: 1.2089
+Epoch 18/50, Loss: 1.2066
+Early stopping at epoch 19
+Running for respondent: Tennessee</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.45191319549421943
+X (2486, 13)
+y (2486,)
+Epoch 1/50, Loss: 1.3790
+Epoch 2/50, Loss: 1.2759
+Epoch 3/50, Loss: 1.1785
+Epoch 4/50, Loss: 1.1040
+Epoch 5/50, Loss: 1.0712
+Epoch 6/50, Loss: 1.0552
+Epoch 7/50, Loss: 1.0320
+Epoch 8/50, Loss: 1.0049
+Epoch 9/50, Loss: 0.9843
+Epoch 10/50, Loss: 0.9698
+Epoch 11/50, Loss: 0.9584
+Epoch 12/50, Loss: 0.9500
+Epoch 13/50, Loss: 0.9434
+Epoch 14/50, Loss: 0.9361
+Epoch 15/50, Loss: 0.9278
+Epoch 16/50, Loss: 0.9199
+Epoch 17/50, Loss: 0.9131
+Epoch 18/50, Loss: 0.9069
+Epoch 19/50, Loss: 0.9007
+Epoch 20/50, Loss: 0.8931
+Epoch 21/50, Loss: 0.8844
+Epoch 22/50, Loss: 0.8778
+Early stopping at epoch 23
+Running for respondent: Southwest Power Pool</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.5402673334318291
+X (2517, 13)
+y (2517,)
+Epoch 1/50, Loss: 1.4461
+Epoch 2/50, Loss: 1.2201
+Epoch 3/50, Loss: 1.0227
+Epoch 4/50, Loss: 0.8469
+Epoch 5/50, Loss: 0.7244
+Epoch 6/50, Loss: 0.6897
+Epoch 7/50, Loss: 0.7274
+Early stopping at epoch 8
+Running for respondent: Northwest</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.46724649955583075
+X (2521, 13)
+y (2521,)
+Epoch 1/50, Loss: 1.4628
+Epoch 2/50, Loss: 1.3607
+Epoch 3/50, Loss: 1.2750
+Epoch 4/50, Loss: 1.2062
+Epoch 5/50, Loss: 1.1703
+Epoch 6/50, Loss: 1.1658
+Early stopping at epoch 7
+Running for respondent: Public Service Company of Colorado</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.4526952986118647
+X (2508, 13)
+y (2508,)
+Epoch 1/50, Loss: 1.4012
+Epoch 2/50, Loss: 1.3231
+Epoch 3/50, Loss: 1.2537
+Epoch 4/50, Loss: 1.1903
+Epoch 5/50, Loss: 1.1495
+Epoch 6/50, Loss: 1.1377
+Epoch 7/50, Loss: 1.1344
+Epoch 8/50, Loss: 1.1224
+Epoch 9/50, Loss: 1.1077
+Epoch 10/50, Loss: 1.0985
+Epoch 11/50, Loss: 1.0886
+Epoch 12/50, Loss: 1.0758
+Epoch 13/50, Loss: 1.0664
+Epoch 14/50, Loss: 1.0630
+Epoch 15/50, Loss: 1.0612
+Epoch 16/50, Loss: 1.0567
+Epoch 17/50, Loss: 1.0492
+Epoch 18/50, Loss: 1.0407
+Epoch 19/50, Loss: 1.0342
+Epoch 20/50, Loss: 1.0308
+Early stopping at epoch 21
+Running for respondent: PJM Interconnection, LLC</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.5219716093062508
+X (2506, 13)
+y (2506,)
+Epoch 1/50, Loss: 1.3245
+Epoch 2/50, Loss: 1.2154
+Epoch 3/50, Loss: 1.1262
+Epoch 4/50, Loss: 1.0813
+Epoch 5/50, Loss: 1.0792
+Epoch 6/50, Loss: 1.0808
+Epoch 7/50, Loss: 1.0752
+Epoch 8/50, Loss: 1.0671
+Epoch 9/50, Loss: 1.0566
+Epoch 10/50, Loss: 1.0470
+Epoch 11/50, Loss: 1.0410
+Epoch 12/50, Loss: 1.0378
+Epoch 13/50, Loss: 1.0353
+Epoch 14/50, Loss: 1.0326
+Epoch 15/50, Loss: 1.0298
+Epoch 16/50, Loss: 1.0270
+Epoch 17/50, Loss: 1.0240
+Epoch 18/50, Loss: 1.0204
+Epoch 19/50, Loss: 1.0170
+Epoch 20/50, Loss: 1.0145
+Epoch 21/50, Loss: 1.0130
+Epoch 22/50, Loss: 1.0113
+Epoch 23/50, Loss: 1.0089
+Epoch 24/50, Loss: 1.0060
+Epoch 25/50, Loss: 1.0033
+Epoch 26/50, Loss: 1.0010
+Epoch 27/50, Loss: 0.9992
+Epoch 28/50, Loss: 0.9978
+Epoch 29/50, Loss: 0.9962
+Early stopping at epoch 30
+Running for respondent: New England</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.5120437754654559
+X (2522, 13)
+y (2522,)
+Epoch 1/50, Loss: 1.4141
+Epoch 2/50, Loss: 1.3296
+Epoch 3/50, Loss: 1.2610
+Epoch 4/50, Loss: 1.2050
+Epoch 5/50, Loss: 1.1690
+Epoch 6/50, Loss: 1.1544
+Epoch 7/50, Loss: 1.1433
+Epoch 8/50, Loss: 1.1312
+Epoch 9/50, Loss: 1.1263
+Epoch 10/50, Loss: 1.1229
+Epoch 11/50, Loss: 1.1215
+Early stopping at epoch 12
+Running for respondent: Idaho Power Company</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.4156615380721788
+X (2515, 13)
+y (2515,)
+Epoch 1/50, Loss: 1.3887
+Epoch 2/50, Loss: 1.2561
+Epoch 3/50, Loss: 1.1582
+Epoch 4/50, Loss: 1.0767
+Epoch 5/50, Loss: 1.0104
+Epoch 6/50, Loss: 0.9631
+Epoch 7/50, Loss: 0.9290
+Epoch 8/50, Loss: 0.9035
+Epoch 9/50, Loss: 0.8816
+Epoch 10/50, Loss: 0.8566
+Epoch 11/50, Loss: 0.8275
+Epoch 12/50, Loss: 0.8005
+Epoch 13/50, Loss: 0.7863
+Epoch 14/50, Loss: 0.7891
+Epoch 15/50, Loss: 0.7797
+Epoch 16/50, Loss: 0.7547
+Epoch 17/50, Loss: 0.7334
+Epoch 18/50, Loss: 0.7243
+Epoch 19/50, Loss: 0.7229
+Early stopping at epoch 20
+Running for respondent: El Paso Electric Company</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.38204508324244935
+X (2521, 13)
+y (2521,)
+Epoch 1/50, Loss: 1.3749
+Epoch 2/50, Loss: 1.2715
+Epoch 3/50, Loss: 1.1780
+Epoch 4/50, Loss: 1.0862
+Epoch 5/50, Loss: 1.0083
+Epoch 6/50, Loss: 0.9542
+Epoch 7/50, Loss: 0.9208
+Epoch 8/50, Loss: 0.9088
+Epoch 9/50, Loss: 0.9183
+Early stopping at epoch 10
+Running for respondent: NorthWestern Corporation</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.682643669406461
+X (2482, 13)
+y (2482,)
+Epoch 1/50, Loss: 1.3453
+Epoch 2/50, Loss: 1.2072
+Epoch 3/50, Loss: 1.1051
+Epoch 4/50, Loss: 1.0323
+Epoch 5/50, Loss: 1.0019
+Epoch 6/50, Loss: 0.9952
+Epoch 7/50, Loss: 0.9796
+Epoch 8/50, Loss: 0.9521
+Epoch 9/50, Loss: 0.9260
+Epoch 10/50, Loss: 0.9131
+Epoch 11/50, Loss: 0.9157
+Early stopping at epoch 12
+Running for respondent: Carolinas</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.363114167993734
+X (2522, 13)
+y (2522,)
+Epoch 1/50, Loss: 1.3811
+Epoch 2/50, Loss: 1.2809
+Epoch 3/50, Loss: 1.1858
+Epoch 4/50, Loss: 1.0870
+Epoch 5/50, Loss: 0.9894
+Epoch 6/50, Loss: 0.9057
+Epoch 7/50, Loss: 0.8439
+Epoch 8/50, Loss: 0.7962
+Epoch 9/50, Loss: 0.7570
+Epoch 10/50, Loss: 0.7354
+Epoch 11/50, Loss: 0.7243
+Epoch 12/50, Loss: 0.7172
+Early stopping at epoch 13
+Running for respondent: Duke Energy Carolinas</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.41400186192369215
+X (2506, 13)
+y (2506,)
+Epoch 1/50, Loss: 1.4067
+Epoch 2/50, Loss: 1.3089
+Epoch 3/50, Loss: 1.2256
+Epoch 4/50, Loss: 1.1383
+Epoch 5/50, Loss: 1.0510
+Epoch 6/50, Loss: 0.9776
+Epoch 7/50, Loss: 0.9264
+Epoch 8/50, Loss: 0.8943
+Epoch 9/50, Loss: 0.8756
+Epoch 10/50, Loss: 0.8689
+Epoch 11/50, Loss: 0.8738
+Early stopping at epoch 12
+Running for respondent: Public Service Company of New Mexico</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.5047499444353846
+X (2520, 13)
+y (2520,)
+Epoch 1/50, Loss: 1.3834
+Epoch 2/50, Loss: 1.2755
+Epoch 3/50, Loss: 1.1817
+Epoch 4/50, Loss: 1.1272
+Epoch 5/50, Loss: 1.1272
+Epoch 6/50, Loss: 1.1276
+Epoch 7/50, Loss: 1.1100
+Epoch 8/50, Loss: 1.0876
+Epoch 9/50, Loss: 1.0733
+Epoch 10/50, Loss: 1.0701
+Epoch 11/50, Loss: 1.0720
+Epoch 12/50, Loss: 1.0710
+Epoch 13/50, Loss: 1.0653
+Epoch 14/50, Loss: 1.0575
+Epoch 15/50, Loss: 1.0512
+Epoch 16/50, Loss: 1.0481
+Early stopping at epoch 17
+Running for respondent: South Carolina Public Service Authority</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.5458723272213964
+X (2483, 13)
+y (2483,)
+Epoch 1/50, Loss: 1.3033
+Epoch 2/50, Loss: 1.1770
+Epoch 3/50, Loss: 1.0621
+Epoch 4/50, Loss: 0.9835
+Epoch 5/50, Loss: 0.9487
+Epoch 6/50, Loss: 0.9322
+Epoch 7/50, Loss: 0.9160
+Epoch 8/50, Loss: 0.8990
+Epoch 9/50, Loss: 0.8840
+Epoch 10/50, Loss: 0.8715
+Epoch 11/50, Loss: 0.8595
+Epoch 12/50, Loss: 0.8474
+Epoch 13/50, Loss: 0.8386
+Epoch 14/50, Loss: 0.8352
+Epoch 15/50, Loss: 0.8343
+Epoch 16/50, Loss: 0.8311
+Epoch 17/50, Loss: 0.8246
+Epoch 18/50, Loss: 0.8182
+Epoch 19/50, Loss: 0.8163
+Epoch 20/50, Loss: 0.8181
+Epoch 21/50, Loss: 0.8174
+Epoch 22/50, Loss: 0.8113
+Epoch 23/50, Loss: 0.8033
+Epoch 24/50, Loss: 0.7977
+Epoch 25/50, Loss: 0.7954
+Epoch 26/50, Loss: 0.7943
+Epoch 27/50, Loss: 0.7925
+Epoch 28/50, Loss: 0.7898
+Epoch 29/50, Loss: 0.7867
+Epoch 30/50, Loss: 0.7841
+Epoch 31/50, Loss: 0.7820
+Epoch 32/50, Loss: 0.7800
+Epoch 33/50, Loss: 0.7780
+Epoch 34/50, Loss: 0.7759
+Epoch 35/50, Loss: 0.7741
+Epoch 36/50, Loss: 0.7725
+Epoch 37/50, Loss: 0.7707
+Epoch 38/50, Loss: 0.7686
+Epoch 39/50, Loss: 0.7665
+Early stopping at epoch 40
+Running for respondent: Balancing Authority of Northern California</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.5051885264920535
+X (2514, 13)
+y (2514,)
+Epoch 1/50, Loss: 1.3183
+Epoch 2/50, Loss: 1.1530
+Epoch 3/50, Loss: 0.9713
+Epoch 4/50, Loss: 0.7957
+Epoch 5/50, Loss: 0.6667
+Epoch 6/50, Loss: 0.6043
+Epoch 7/50, Loss: 0.5963
+Epoch 8/50, Loss: 0.6013
+Epoch 9/50, Loss: 0.5998
+Epoch 10/50, Loss: 0.5940
+Epoch 11/50, Loss: 0.5849
+Epoch 12/50, Loss: 0.5806
+Epoch 13/50, Loss: 0.5892
+Epoch 14/50, Loss: 0.5957
+Epoch 15/50, Loss: 0.5935
+Epoch 16/50, Loss: 0.5833
+Epoch 17/50, Loss: 0.5763
+Early stopping at epoch 18
+Running for respondent: Southwest</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.41617648201209756
+X (2528, 13)
+y (2528,)
+Epoch 1/50, Loss: 1.3459
+Epoch 2/50, Loss: 1.2681
+Epoch 3/50, Loss: 1.2122
+Epoch 4/50, Loss: 1.1861
+Epoch 5/50, Loss: 1.1795
+Epoch 6/50, Loss: 1.1747
+Epoch 7/50, Loss: 1.1590
+Epoch 8/50, Loss: 1.1428
+Epoch 9/50, Loss: 1.1371
+Epoch 10/50, Loss: 1.1361
+Epoch 11/50, Loss: 1.1323
+Epoch 12/50, Loss: 1.1288
+Epoch 13/50, Loss: 1.1272
+Epoch 14/50, Loss: 1.1245
+Epoch 15/50, Loss: 1.1195
+Early stopping at epoch 16
+Running for respondent: Puget Sound Energy, Inc.
+Silhouette Score: 0.3947974889075609
+X (1423, 13)
+y (1423,)</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Epoch 1/50, Loss: 1.4023
+Epoch 2/50, Loss: 1.2919
+Epoch 3/50, Loss: 1.2115
+Epoch 4/50, Loss: 1.1455
+Epoch 5/50, Loss: 1.1037
+Epoch 6/50, Loss: 1.0885
+Epoch 7/50, Loss: 1.0793
+Epoch 8/50, Loss: 1.0575
+Epoch 9/50, Loss: 1.0319
+Epoch 10/50, Loss: 1.0204
+Epoch 11/50, Loss: 1.0270
+Epoch 12/50, Loss: 1.0278
+Epoch 13/50, Loss: 1.0151
+Epoch 14/50, Loss: 1.0000
+Epoch 15/50, Loss: 0.9912
+Early stopping at epoch 16
+Running for respondent: Salt River Project Agricultural Improvement and Power District</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.35763100912689927
+X (2509, 13)
+y (2509,)
+Epoch 1/50, Loss: 1.3958
+Epoch 2/50, Loss: 1.3243
+Epoch 3/50, Loss: 1.2753
+Epoch 4/50, Loss: 1.2396
+Epoch 5/50, Loss: 1.2129
+Epoch 6/50, Loss: 1.1919
+Epoch 7/50, Loss: 1.1748
+Epoch 8/50, Loss: 1.1591
+Epoch 9/50, Loss: 1.1448
+Epoch 10/50, Loss: 1.1339
+Epoch 11/50, Loss: 1.1292
+Epoch 12/50, Loss: 1.1276
+Early stopping at epoch 13
+Running for respondent: Gridforce Energy Management, LLC</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.3720979380750724
+X (1865, 13)
+y (1865,)
+Epoch 1/50, Loss: 1.3831
+Epoch 2/50, Loss: 1.3066
+Epoch 3/50, Loss: 1.2432
+Epoch 4/50, Loss: 1.1850
+Epoch 5/50, Loss: 1.1352
+Epoch 6/50, Loss: 1.0944
+Epoch 7/50, Loss: 1.0664
+Epoch 8/50, Loss: 1.0527
+Epoch 9/50, Loss: 1.0374
+Epoch 10/50, Loss: 1.0129
+Epoch 11/50, Loss: 0.9883
+Epoch 12/50, Loss: 0.9643
+Epoch 13/50, Loss: 0.9371
+Epoch 14/50, Loss: 0.9152
+Epoch 15/50, Loss: 0.9042
+Epoch 16/50, Loss: 0.8946
+Epoch 17/50, Loss: 0.8865
+Epoch 18/50, Loss: 0.8811
+Epoch 19/50, Loss: 0.8704
+Epoch 20/50, Loss: 0.8592
+Epoch 21/50, Loss: 0.8503
+Epoch 22/50, Loss: 0.8428
+Epoch 23/50, Loss: 0.8399
+Epoch 24/50, Loss: 0.8385
+Early stopping at epoch 25
+Running for respondent: Western Area Power Administration - Desert Southwest Region</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.4921456709159026
+X (2137, 13)
+y (2137,)
+Epoch 1/50, Loss: 1.4305
+Epoch 2/50, Loss: 1.3241
+Epoch 3/50, Loss: 1.2447
+Epoch 4/50, Loss: 1.1832
+Epoch 5/50, Loss: 1.1585
+Epoch 6/50, Loss: 1.1702
+Early stopping at epoch 7
+Running for respondent: LG&amp;E and KU Services Company as agent for Louisville Gas and Electric Company and Kentucky Utilities Company</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.5130174637017041
+X (2496, 13)
+y (2496,)
+Epoch 1/50, Loss: 1.4624
+Epoch 2/50, Loss: 1.2832
+Epoch 3/50, Loss: 1.1362
+Epoch 4/50, Loss: 0.9963
+Epoch 5/50, Loss: 0.8722
+Epoch 6/50, Loss: 0.7847
+Epoch 7/50, Loss: 0.7489
+Epoch 8/50, Loss: 0.7557
+Early stopping at epoch 9
+Running for respondent: Midwest</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.6489673331705833
+X (2522, 13)
+y (2522,)
+Epoch 1/50, Loss: 1.2920
+Epoch 2/50, Loss: 1.1100
+Epoch 3/50, Loss: 0.9577
+Epoch 4/50, Loss: 0.8427
+Epoch 5/50, Loss: 0.8049
+Epoch 6/50, Loss: 0.8222
+Early stopping at epoch 7
+Running for respondent: Central</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.5381971839889764
+X (2522, 13)
+y (2522,)
+Epoch 1/50, Loss: 1.2203
+Epoch 2/50, Loss: 1.0137
+Epoch 3/50, Loss: 0.8421
+Epoch 4/50, Loss: 0.7612
+Epoch 5/50, Loss: 0.7659
+Early stopping at epoch 6
+Running for respondent: Florida Municipal Power Pool</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.6085212962909087
+X (2507, 13)
+y (2507,)
+Epoch 1/50, Loss: 1.4702
+Epoch 2/50, Loss: 1.3416
+Epoch 3/50, Loss: 1.2360
+Epoch 4/50, Loss: 1.1214
+Epoch 5/50, Loss: 1.0036
+Epoch 6/50, Loss: 0.8985
+Epoch 7/50, Loss: 0.8233
+Epoch 8/50, Loss: 0.7889
+Epoch 9/50, Loss: 0.7847
+Early stopping at epoch 10
+Running for respondent: Florida Power &amp; Light Co.</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.4089182666507101
+X (2473, 13)
+y (2473,)
+Epoch 1/50, Loss: 1.3426
+Epoch 2/50, Loss: 1.2197
+Epoch 3/50, Loss: 1.1188
+Epoch 4/50, Loss: 1.0396
+Epoch 5/50, Loss: 0.9848
+Epoch 6/50, Loss: 0.9537
+Epoch 7/50, Loss: 0.9265
+Epoch 8/50, Loss: 0.8991
+Epoch 9/50, Loss: 0.8820
+Epoch 10/50, Loss: 0.8720
+Epoch 11/50, Loss: 0.8663
+Epoch 12/50, Loss: 0.8614
+Epoch 13/50, Loss: 0.8501
+Epoch 14/50, Loss: 0.8421
+Epoch 15/50, Loss: 0.8429
+Epoch 16/50, Loss: 0.8398
+Epoch 17/50, Loss: 0.8325
+Epoch 18/50, Loss: 0.8241
+Epoch 19/50, Loss: 0.8212
+Epoch 20/50, Loss: 0.8210
+Epoch 21/50, Loss: 0.8167
+Epoch 22/50, Loss: 0.8126
+Epoch 23/50, Loss: 0.8104
+Epoch 24/50, Loss: 0.8097
+Epoch 25/50, Loss: 0.8062
+Epoch 26/50, Loss: 0.8020
+Epoch 27/50, Loss: 0.7995
+Epoch 28/50, Loss: 0.7963
+Early stopping at epoch 29
+Running for respondent: Avista Corporation</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.4070444970142438
+X (2513, 13)
+y (2513,)
+Epoch 1/50, Loss: 1.3832
+Epoch 2/50, Loss: 1.2634
+Epoch 3/50, Loss: 1.1563
+Epoch 4/50, Loss: 1.0594
+Epoch 5/50, Loss: 0.9970
+Epoch 6/50, Loss: 0.9609
+Epoch 7/50, Loss: 0.9253
+Epoch 8/50, Loss: 0.8927
+Epoch 9/50, Loss: 0.8745
+Epoch 10/50, Loss: 0.8528
+Epoch 11/50, Loss: 0.8210
+Epoch 12/50, Loss: 0.7951
+Epoch 13/50, Loss: 0.7732
+Epoch 14/50, Loss: 0.7516
+Epoch 15/50, Loss: 0.7316
+Epoch 16/50, Loss: 0.7181
+Epoch 17/50, Loss: 0.7130
+Epoch 18/50, Loss: 0.7031
+Epoch 19/50, Loss: 0.6889
+Epoch 20/50, Loss: 0.6778
+Epoch 21/50, Loss: 0.6704
+Epoch 22/50, Loss: 0.6656
+Epoch 23/50, Loss: 0.6604
+Epoch 24/50, Loss: 0.6584
+Early stopping at epoch 25
+Running for respondent: Los Angeles Department of Water and Power</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.4242447174457059
+X (2477, 13)
+y (2477,)
+Epoch 1/50, Loss: 1.4080
+Epoch 2/50, Loss: 1.2882
+Epoch 3/50, Loss: 1.1872
+Epoch 4/50, Loss: 1.0934
+Epoch 5/50, Loss: 1.0031
+Epoch 6/50, Loss: 0.9224
+Epoch 7/50, Loss: 0.8669
+Epoch 8/50, Loss: 0.8334
+Epoch 9/50, Loss: 0.8071
+Epoch 10/50, Loss: 0.7857
+Epoch 11/50, Loss: 0.7625
+Epoch 12/50, Loss: 0.7314
+Epoch 13/50, Loss: 0.7016
+Epoch 14/50, Loss: 0.6763
+Epoch 15/50, Loss: 0.6521
+Epoch 16/50, Loss: 0.6369
+Epoch 17/50, Loss: 0.6295
+Epoch 18/50, Loss: 0.6205
+Epoch 19/50, Loss: 0.6125
+Epoch 20/50, Loss: 0.6055
+Epoch 21/50, Loss: 0.5966
+Epoch 22/50, Loss: 0.5890
+Epoch 23/50, Loss: 0.5825
+Epoch 24/50, Loss: 0.5751
+Epoch 25/50, Loss: 0.5703
+Epoch 26/50, Loss: 0.5664
+Epoch 27/50, Loss: 0.5620
+Epoch 28/50, Loss: 0.5582
+Epoch 29/50, Loss: 0.5532
+Epoch 30/50, Loss: 0.5472
+Epoch 31/50, Loss: 0.5429
+Epoch 32/50, Loss: 0.5396
+Epoch 33/50, Loss: 0.5372
+Epoch 34/50, Loss: 0.5358
+Epoch 35/50, Loss: 0.5336
+Epoch 36/50, Loss: 0.5307
+Epoch 37/50, Loss: 0.5278
+Epoch 38/50, Loss: 0.5248
+Epoch 39/50, Loss: 0.5225
+Epoch 40/50, Loss: 0.5207
+Epoch 41/50, Loss: 0.5185
+Epoch 42/50, Loss: 0.5158
+Epoch 43/50, Loss: 0.5127
+Epoch 44/50, Loss: 0.5098
+Epoch 45/50, Loss: 0.5076
+Epoch 46/50, Loss: 0.5055
+Epoch 47/50, Loss: 0.5038
+Epoch 48/50, Loss: 0.5021
+Epoch 49/50, Loss: 0.5001
+Epoch 50/50, Loss: 0.4981
+Running for respondent: Southeast</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.3985525773544142
+X (2521, 13)
+y (2521,)
+Epoch 1/50, Loss: 1.4168
+Epoch 2/50, Loss: 1.3038
+Epoch 3/50, Loss: 1.2197
+Epoch 4/50, Loss: 1.1503
+Epoch 5/50, Loss: 1.0994
+Epoch 6/50, Loss: 1.0677
+Epoch 7/50, Loss: 1.0510
+Epoch 8/50, Loss: 1.0431
+Epoch 9/50, Loss: 1.0386
+Epoch 10/50, Loss: 1.0312
+Epoch 11/50, Loss: 1.0184
+Epoch 12/50, Loss: 1.0069
+Epoch 13/50, Loss: 0.9975
+Epoch 14/50, Loss: 0.9880
+Epoch 15/50, Loss: 0.9801
+Epoch 16/50, Loss: 0.9744
+Epoch 17/50, Loss: 0.9691
+Epoch 18/50, Loss: 0.9642
+Epoch 19/50, Loss: 0.9601
+Epoch 20/50, Loss: 0.9571
+Epoch 21/50, Loss: 0.9545
+Epoch 22/50, Loss: 0.9508
+Epoch 23/50, Loss: 0.9472
+Epoch 24/50, Loss: 0.9443
+Epoch 25/50, Loss: 0.9418
+Epoch 26/50, Loss: 0.9396
+Epoch 27/50, Loss: 0.9379
+Epoch 28/50, Loss: 0.9364
+Early stopping at epoch 29
+Running for respondent: Midcontinent Independent System Operator, Inc.</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.6519182041197857
+X (2508, 13)
+y (2508,)
+Epoch 1/50, Loss: 1.3373
+Epoch 2/50, Loss: 1.1342
+Epoch 3/50, Loss: 0.9445
+Epoch 4/50, Loss: 0.8254
+Epoch 5/50, Loss: 0.8152
+Epoch 6/50, Loss: 0.8429
+Early stopping at epoch 7
+Running for respondent: United States Lower 48</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/home/amoy1/miniconda3/envs/dsan/lib/python3.11/site-packages/sklearn/utils/validation.py:2742: UserWarning: X has feature names, but PCA was fitted without feature names
+  warnings.warn(</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Silhouette Score: 0.4184682446645931
+X (2522, 13)
+y (2522,)
+Epoch 1/50, Loss: 1.3813
+Epoch 2/50, Loss: 1.3137
+Epoch 3/50, Loss: 1.2582
+Epoch 4/50, Loss: 1.2048
+Epoch 5/50, Loss: 1.1619
+Epoch 6/50, Loss: 1.1363
+Epoch 7/50, Loss: 1.1202
+Epoch 8/50, Loss: 1.0993
+Epoch 9/50, Loss: 1.0706
+Epoch 10/50, Loss: 1.0428
+Epoch 11/50, Loss: 1.0261
+Epoch 12/50, Loss: 1.0182
+Epoch 13/50, Loss: 1.0105
+Epoch 14/50, Loss: 1.0043
+Epoch 15/50, Loss: 1.0007
+Epoch 16/50, Loss: 0.9997
+Epoch 17/50, Loss: 0.9968
+Epoch 18/50, Loss: 0.9903
+Epoch 19/50, Loss: 0.9847
+Epoch 20/50, Loss: 0.9814
+Epoch 21/50, Loss: 0.9812
+Epoch 22/50, Loss: 0.9791
+Early stopping at epoch 23</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-110.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-111.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-112.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-113.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-114.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-115.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-116.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-117.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-118.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-119.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-120.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-121.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-122.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-123.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-124.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-125.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-126.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-127.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-128.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-129.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-130.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-131.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-132.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-133.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-134.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-135.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-136.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-137.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-138.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-139.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-140.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-141.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-142.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-143.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-144.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-145.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-146.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-147.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-148.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-149.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-150.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-151.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-152.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-153.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-154.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-155.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-156.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-157.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-158.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-159.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-160.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-161.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-162.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="main_files/figure-html/cell-6-output-163.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="cell-12" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb115"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb115-1"><a href="#cb115-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb115-2"><a href="#cb115-2" aria-hidden="true" tabindex="-1"></a>results_df <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb115-3"><a href="#cb115-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'respondent'</span>: respondents,</span>
+<span id="cb115-4"><a href="#cb115-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">'accuracy'</span>: accs, </span>
+<span id="cb115-5"><a href="#cb115-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">'macro_f1'</span>: macro_f1s,</span>
+<span id="cb115-6"><a href="#cb115-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">'micro_f1'</span>: micro_f1s</span>
+<span id="cb115-7"><a href="#cb115-7" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb115-8"><a href="#cb115-8" aria-hidden="true" tabindex="-1"></a>results_df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="6">
+<div>
 
 
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">respondent</th>
+<th data-quarto-table-cell-role="th">accuracy</th>
+<th data-quarto-table-cell-role="th">macro_f1</th>
+<th data-quarto-table-cell-role="th">micro_f1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Tucson Electric Power</td>
+<td>0.560484</td>
+<td>0.556324</td>
+<td>0.560484</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Arizona Public Service Company</td>
+<td>0.666667</td>
+<td>0.363657</td>
+<td>0.666667</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>JEA</td>
+<td>0.664000</td>
+<td>0.665420</td>
+<td>0.664000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Texas</td>
+<td>0.434783</td>
+<td>0.324313</td>
+<td>0.434783</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Western Area Power Administration - Rocky Moun...</td>
+<td>0.623016</td>
+<td>0.191932</td>
+<td>0.623016</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>City of Tallahassee</td>
+<td>0.558233</td>
+<td>0.542204</td>
+<td>0.558233</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>Mid-Atlantic</td>
+<td>0.547619</td>
+<td>0.288043</td>
+<td>0.547619</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>Duke Energy Florida, Inc.</td>
+<td>0.492063</td>
+<td>0.305424</td>
+<td>0.492063</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>PacifiCorp West</td>
+<td>0.468254</td>
+<td>0.392688</td>
+<td>0.468254</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>California Independent System Operator</td>
+<td>0.556000</td>
+<td>0.431760</td>
+<td>0.556000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">10</th>
+<td>Bonneville Power Administration</td>
+<td>0.541833</td>
+<td>0.449816</td>
+<td>0.541833</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">11</th>
+<td>Tennessee Valley Authority</td>
+<td>0.588710</td>
+<td>0.411735</td>
+<td>0.588710</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">12</th>
+<td>Duke Energy Progress West</td>
+<td>0.591270</td>
+<td>0.219905</td>
+<td>0.591270</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">13</th>
+<td>Nevada Power Company</td>
+<td>0.551587</td>
+<td>0.426852</td>
+<td>0.551587</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">14</th>
+<td>Imperial Irrigation District</td>
+<td>0.521912</td>
+<td>0.490716</td>
+<td>0.521912</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">15</th>
+<td>PacifiCorp East</td>
+<td>0.543651</td>
+<td>0.426620</td>
+<td>0.543651</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">16</th>
+<td>Duke Energy Progress East</td>
+<td>0.717131</td>
+<td>0.699309</td>
+<td>0.717131</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">17</th>
+<td>Florida</td>
+<td>0.513834</td>
+<td>0.334609</td>
+<td>0.513834</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">18</th>
+<td>ISO New England</td>
+<td>0.395257</td>
+<td>0.350092</td>
+<td>0.395257</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">19</th>
+<td>Southern Company Services, Inc. - Trans</td>
+<td>0.555556</td>
+<td>0.565010</td>
+<td>0.555556</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">20</th>
+<td>Tampa Electric Company</td>
+<td>0.431624</td>
+<td>0.412555</td>
+<td>0.431624</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">21</th>
+<td>Seminole Electric Cooperative</td>
+<td>1.000000</td>
+<td>1.000000</td>
+<td>1.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">22</th>
+<td>Dominion Energy South Carolina, Inc.</td>
+<td>0.629482</td>
+<td>0.626443</td>
+<td>0.629482</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">23</th>
+<td>California</td>
+<td>0.604743</td>
+<td>0.449297</td>
+<td>0.604743</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">24</th>
+<td>Electric Reliability Council of Texas, Inc.</td>
+<td>0.448413</td>
+<td>0.338336</td>
+<td>0.448413</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">25</th>
+<td>Tennessee</td>
+<td>0.594378</td>
+<td>0.557441</td>
+<td>0.594378</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">26</th>
+<td>Southwest Power Pool</td>
+<td>0.829365</td>
+<td>0.226681</td>
+<td>0.829365</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">27</th>
+<td>Northwest</td>
+<td>0.415020</td>
+<td>0.237367</td>
+<td>0.415020</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">28</th>
+<td>Public Service Company of Colorado</td>
+<td>0.525896</td>
+<td>0.396759</td>
+<td>0.525896</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">29</th>
+<td>PJM Interconnection, LLC</td>
+<td>0.541833</td>
+<td>0.294464</td>
+<td>0.541833</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">30</th>
+<td>New England</td>
+<td>0.411067</td>
+<td>0.359661</td>
+<td>0.411067</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">31</th>
+<td>Idaho Power Company</td>
+<td>0.690476</td>
+<td>0.384549</td>
+<td>0.690476</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">32</th>
+<td>El Paso Electric Company</td>
+<td>0.608696</td>
+<td>0.386613</td>
+<td>0.608696</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">33</th>
+<td>NorthWestern Corporation</td>
+<td>0.666667</td>
+<td>0.213647</td>
+<td>0.666667</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">34</th>
+<td>Carolinas</td>
+<td>0.727273</td>
+<td>0.740297</td>
+<td>0.727273</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">35</th>
+<td>Duke Energy Carolinas</td>
+<td>0.629482</td>
+<td>0.640901</td>
+<td>0.629482</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">36</th>
+<td>Public Service Company of New Mexico</td>
+<td>0.511905</td>
+<td>0.255256</td>
+<td>0.511905</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">37</th>
+<td>South Carolina Public Service Authority</td>
+<td>0.718876</td>
+<td>0.265789</td>
+<td>0.718876</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">38</th>
+<td>Balancing Authority of Northern California</td>
+<td>0.761905</td>
+<td>0.751316</td>
+<td>0.761905</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">39</th>
+<td>Southwest</td>
+<td>0.549407</td>
+<td>0.312075</td>
+<td>0.549407</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">40</th>
+<td>Puget Sound Energy, Inc.</td>
+<td>0.580420</td>
+<td>0.359454</td>
+<td>0.580420</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">41</th>
+<td>Salt River Project Agricultural Improvement an...</td>
+<td>0.430279</td>
+<td>0.404769</td>
+<td>0.430279</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">42</th>
+<td>Gridforce Energy Management, LLC</td>
+<td>0.684492</td>
+<td>0.541403</td>
+<td>0.684492</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">43</th>
+<td>Western Area Power Administration - Desert Sou...</td>
+<td>0.588785</td>
+<td>0.185294</td>
+<td>0.588785</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">44</th>
+<td>LG&amp;E and KU Services Company as agent for Loui...</td>
+<td>0.752000</td>
+<td>0.384420</td>
+<td>0.752000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">45</th>
+<td>Midwest</td>
+<td>0.766798</td>
+<td>0.217002</td>
+<td>0.766798</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">46</th>
+<td>Central</td>
+<td>0.814229</td>
+<td>0.224401</td>
+<td>0.814229</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">47</th>
+<td>Florida Municipal Power Pool</td>
+<td>0.629482</td>
+<td>0.389360</td>
+<td>0.629482</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">48</th>
+<td>Florida Power &amp; Light Co.</td>
+<td>0.608871</td>
+<td>0.556700</td>
+<td>0.608871</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">49</th>
+<td>Avista Corporation</td>
+<td>0.702381</td>
+<td>0.642818</td>
+<td>0.702381</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">50</th>
+<td>Los Angeles Department of Water and Power</td>
+<td>0.810484</td>
+<td>0.747286</td>
+<td>0.810484</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">51</th>
+<td>Southeast</td>
+<td>0.545455</td>
+<td>0.565177</td>
+<td>0.545455</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">52</th>
+<td>Midcontinent Independent System Operator, Inc.</td>
+<td>0.729084</td>
+<td>0.210829</td>
+<td>0.729084</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">53</th>
+<td>United States Lower 48</td>
+<td>0.474308</td>
+<td>0.320670</td>
+<td>0.474308</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+
+
+</section>
 </section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
-window.document.addEventListener("DOMContentLoaded", function (event) {
-  const toggleBodyColorMode = (bsSheetEl) => {
-    const mode = bsSheetEl.getAttribute("data-mode");
-    const bodyEl = window.document.querySelector("body");
-    if (mode === "dark") {
-      bodyEl.classList.add("quarto-dark");
-      bodyEl.classList.remove("quarto-light");
-    } else {
-      bodyEl.classList.add("quarto-light");
-      bodyEl.classList.remove("quarto-dark");
-    }
-  }
-  const toggleBodyColorPrimary = () => {
-    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-    if (bsSheetEl) {
-      toggleBodyColorMode(bsSheetEl);
-    }
-  }
-  toggleBodyColorPrimary();  
-  const icon = "";
-  const anchorJS = new window.AnchorJS();
-  anchorJS.options = {
-    placement: 'right',
-    icon: icon
-  };
-  anchorJS.add('.anchored');
-  const isCodeAnnotation = (el) => {
-    for (const clz of el.classList) {
-      if (clz.startsWith('code-annotation-')) {                     
-        return true;
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
       }
+      return false;
     }
-    return false;
-  }
-  const onCopySuccess = function(e) {
-    // button target
-    const button = e.trigger;
-    // don't keep focus
-    button.blur();
-    // flash "checked"
-    button.classList.add('code-copy-button-checked');
-    var currentTitle = button.getAttribute("title");
-    button.setAttribute("title", "Copied!");
-    let tooltip;
-    if (window.bootstrap) {
-      button.setAttribute("data-bs-toggle", "tooltip");
-      button.setAttribute("data-bs-placement", "left");
-      button.setAttribute("data-bs-title", "Copied!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
-          customClass: "code-copy-button-tooltip",
-          offset: [0, -8]});
-      tooltip.show();    
-    }
-    setTimeout(function() {
-      if (tooltip) {
-        tooltip.hide();
-        button.removeAttribute("data-bs-title");
-        button.removeAttribute("data-bs-toggle");
-        button.removeAttribute("data-bs-placement");
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
       }
-      button.setAttribute("title", currentTitle);
-      button.classList.remove('code-copy-button-checked');
-    }, 1000);
-    // clear code selection
-    e.clearSelection();
-  }
-  const getTextToCopy = function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
       for (const childEl of codeEl.children) {
         if (isCodeAnnotation(childEl)) {
           childEl.remove();
         }
       }
       return codeEl.innerText;
-  }
-  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-    text: getTextToCopy
-  });
-  clipboard.on('success', onCopySuccess);
-  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-      text: getTextToCopy,
-      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
     });
-    clipboardModal.on('success', onCopySuccess);
-  }
-    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-    var mailtoRegex = new RegExp(/^mailto:/);
-      var filterRegex = new RegExp('/' + window.location.host + '/');
-    var isInternal = (href) => {
-        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
     }
-    // Inspect non-navigation links and adorn them if external
- 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-    for (var i=0; i<links.length; i++) {
-      const link = links[i];
-      if (!isInternal(link.href)) {
-        // undo the damage that might have been done by quarto-nav.js in the case of
-        // links that we want to consider external
-        if (link.dataset.originalHref !== undefined) {
-          link.href = link.dataset.originalHref;
-        }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
-    }
-  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-    const config = {
-      allowHTML: true,
-      maxWidth: 500,
-      delay: 100,
-      arrow: false,
-      appendTo: function(el) {
-          return el.parentElement;
-      },
-      interactive: true,
-      interactiveBorder: 10,
-      theme: 'quarto',
-      placement: 'bottom-start',
-    };
-    if (contentFn) {
-      config.content = contentFn;
-    }
-    if (onTriggerFn) {
-      config.onTrigger = onTriggerFn;
-    }
-    if (onUntriggerFn) {
-      config.onUntrigger = onUntriggerFn;
-    }
-    window.tippy(el, config); 
-  }
-  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-  for (var i=0; i<noterefs.length; i++) {
-    const ref = noterefs[i];
-    tippyHover(ref, function() {
-      // use id or data attribute instead here
-      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-      try { href = new URL(href).hash; } catch {}
-      const id = href.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      if (note) {
-        return note.innerHTML;
-      } else {
-        return "";
-      }
-    });
-  }
-  const xrefs = window.document.querySelectorAll('a.quarto-xref');
-  const processXRef = (id, note) => {
-    // Strip column container classes
-    const stripColumnClz = (el) => {
-      el.classList.remove("page-full", "page-columns");
-      if (el.children) {
-        for (const child of el.children) {
-          stripColumnClz(child);
-        }
-      }
-    }
-    stripColumnClz(note)
-    if (id === null || id.startsWith('sec-')) {
-      // Special case sections, only their first couple elements
-      const container = document.createElement("div");
-      if (note.children && note.children.length > 2) {
-        container.appendChild(note.children[0].cloneNode(true));
-        for (let i = 1; i < note.children.length; i++) {
-          const child = note.children[i];
-          if (child.tagName === "P" && child.innerText === "") {
-            continue;
-          } else {
-            container.appendChild(child.cloneNode(true));
-            break;
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
           }
         }
-        if (window.Quarto?.typesetMath) {
-          window.Quarto.typesetMath(container);
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
         }
-        return container.innerHTML
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
       } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
         if (window.Quarto?.typesetMath) {
           window.Quarto.typesetMath(note);
         }
-        return note.innerHTML;
-      }
-    } else {
-      // Remove any anchor links if they are present
-      const anchorLink = note.querySelector('a.anchorjs-link');
-      if (anchorLink) {
-        anchorLink.remove();
-      }
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(note);
-      }
-      if (note.classList.contains("callout")) {
-        return note.outerHTML;
-      } else {
-        return note.innerHTML;
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
       }
     }
-  }
-  for (var i=0; i<xrefs.length; i++) {
-    const xref = xrefs[i];
-    tippyHover(xref, undefined, function(instance) {
-      instance.disable();
-      let url = xref.getAttribute('href');
-      let hash = undefined; 
-      if (url.startsWith('#')) {
-        hash = url;
-      } else {
-        try { hash = new URL(url).hash; } catch {}
-      }
-      if (hash) {
-        const id = hash.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note !== null) {
-          try {
-            const html = processXRef(id, note.cloneNode(true));
-            instance.setContent(html);
-          } finally {
-            instance.enable();
-            instance.show();
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
           }
         } else {
-          // See if we can fetch this
-          fetch(url.split('#')[0])
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
           .then(res => res.text())
           .then(html => {
             const parser = new DOMParser();
             const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.getElementById(id);
+            const note = htmlDoc.querySelector('main.content');
             if (note !== null) {
-              const html = processXRef(id, note);
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
               instance.setContent(html);
             } 
           }).finally(() => {
@@ -505,185 +3185,161 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             instance.show();
           });
         }
-      } else {
-        // See if we can fetch a full url (with no hash to target)
-        // This is a special case and we should probably do some content thinning / targeting
-        fetch(url)
-        .then(res => res.text())
-        .then(html => {
-          const parser = new DOMParser();
-          const htmlDoc = parser.parseFromString(html, "text/html");
-          const note = htmlDoc.querySelector('main.content');
-          if (note !== null) {
-            // This should only happen for chapter cross references
-            // (since there is no id in the URL)
-            // remove the first header
-            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-              note.children[0].remove();
-            }
-            const html = processXRef(null, note);
-            instance.setContent(html);
-          } 
-        }).finally(() => {
-          instance.enable();
-          instance.show();
-        });
-      }
-    }, function(instance) {
-    });
-  }
-      let selectedAnnoteEl;
-      const selectorForAnnotation = ( cell, annotation) => {
-        let cellAttr = 'data-code-cell="' + cell + '"';
-        let lineAttr = 'data-code-annotation="' +  annotation + '"';
-        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-        return selector;
-      }
-      const selectCodeLines = (annoteEl) => {
-        const doc = window.document;
-        const targetCell = annoteEl.getAttribute("data-target-cell");
-        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-        const lineIds = lines.map((line) => {
-          return targetCell + "-" + line;
-        })
-        let top = null;
-        let height = null;
-        let parent = null;
-        if (lineIds.length > 0) {
-            //compute the position of the single el (top and bottom and make a div)
-            const el = window.document.getElementById(lineIds[0]);
-            top = el.offsetTop;
-            height = el.offsetHeight;
-            parent = el.parentElement.parentElement;
-          if (lineIds.length > 1) {
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-            height = bottom - top;
-          }
-          if (top !== null && height !== null && parent !== null) {
-            // cook up a div (if necessary) and position it 
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
-            }
-            div.style.top = top - 2 + "px";
-            div.style.height = height + 4 + "px";
-            div.style.left = 0;
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
-            }
-            gutterDiv.style.top = top - 2 + "px";
-            gutterDiv.style.height = height + 4 + "px";
-          }
-          selectedAnnoteEl = annoteEl;
-        }
-      };
-      const unselectCodeLines = () => {
-        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-        elementsIds.forEach((elId) => {
-          const div = window.document.getElementById(elId);
-          if (div) {
-            div.remove();
-          }
-        });
-        selectedAnnoteEl = undefined;
-      };
-        // Handle positioning of the toggle
-    window.addEventListener(
-      "resize",
-      throttle(() => {
-        elRect = undefined;
-        if (selectedAnnoteEl) {
-          selectCodeLines(selectedAnnoteEl);
-        }
-      }, 10)
-    );
-    function throttle(fn, ms) {
-    let throttle = false;
-    let timer;
-      return (...args) => {
-        if(!throttle) { // first call gets through
-            fn.apply(this, args);
-            throttle = true;
-        } else { // all the others get throttled
-            if(timer) clearTimeout(timer); // cancel #2
-            timer = setTimeout(() => {
-              fn.apply(this, args);
-              timer = throttle = false;
-            }, ms);
-        }
-      };
-    }
-      // Attach click handler to the DT
-      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-      for (const annoteDlNode of annoteDls) {
-        annoteDlNode.addEventListener('click', (event) => {
-          const clickedEl = event.target;
-          if (clickedEl !== selectedAnnoteEl) {
-            unselectCodeLines();
-            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-            if (activeEl) {
-              activeEl.classList.remove('code-annotation-active');
-            }
-            selectCodeLines(clickedEl);
-            clickedEl.classList.add('code-annotation-active');
-          } else {
-            // Unselect the line
-            unselectCodeLines();
-            clickedEl.classList.remove('code-annotation-active');
-          }
-        });
-      }
-  const findCites = (el) => {
-    const parentEl = el.parentElement;
-    if (parentEl) {
-      const cites = parentEl.dataset.cites;
-      if (cites) {
-        return {
-          el,
-          cites: cites.split(' ')
-        };
-      } else {
-        return findCites(el.parentElement)
-      }
-    } else {
-      return undefined;
-    }
-  };
-  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-  for (var i=0; i<bibliorefs.length; i++) {
-    const ref = bibliorefs[i];
-    const citeInfo = findCites(ref);
-    if (citeInfo) {
-      tippyHover(citeInfo.el, function() {
-        var popup = window.document.createElement('div');
-        citeInfo.cites.forEach(function(cite) {
-          var citeDiv = window.document.createElement('div');
-          citeDiv.classList.add('hanging-indent');
-          citeDiv.classList.add('csl-entry');
-          var biblioDiv = window.document.getElementById('ref-' + cite);
-          if (biblioDiv) {
-            citeDiv.innerHTML = biblioDiv.innerHTML;
-          }
-          popup.appendChild(citeDiv);
-        });
-        return popup.innerHTML;
+      }, function(instance) {
       });
     }
-  }
-});
-</script>
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
 </div> <!-- /content -->
 
 

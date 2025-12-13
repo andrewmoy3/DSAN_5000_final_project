@@ -5,7 +5,7 @@ import time
 import os
 
 
-def clean_daily_weather_data(input_file, output_file, num_rows = None):
+def clean_daily_weather_data(input_file, output_file):
     """
     Remove duplicate rows, 
     Saves the cleaned data to the provided output file.
@@ -13,15 +13,9 @@ def clean_daily_weather_data(input_file, output_file, num_rows = None):
     Parameters:
     - input_file: path to the raw CSV file
     - output_file: path to save the cleaned CSV file
-    - num_rows: number of rows to read from the input file (for testing purposes) -- if not provided, read all rows
     """
 
     df = pd.read_csv(input_file)
-
-    # if num_rows exists, only use that many rows
-    if num_rows:
-        print("Only using", num_rows, "rows")
-        df = df.head(num_rows)
 
     # remove missing and duplicate rows
     df = remove_missing_and_duplicate_rows(df)
@@ -47,7 +41,6 @@ def clean_hourly_weather_data(input_file, output_file):
     Parameters:
     - input_file: path to the raw CSV file
     - output_file: path to save the cleaned CSV file
-    - num_rows: number of rows to read from the input file (for testing purposes) -- if not provided, read all rows
     """
     temp_file = "temp.csv"
 

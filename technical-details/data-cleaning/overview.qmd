@@ -49,6 +49,9 @@ However, this rendered the removal of duplicate rows function useless, as duplic
 
 Additionally, merging large datasets (which would have to load two large files into memory) was impossible. The use of the dask library, which is designed to handle large datasets out of core, was attempted, but was also unable to handle the size of the datasets. To solve this, all datasets were divided by year into smaller files, which were then merged individually.
 
+### Helper Functions
+The aforementioned splitting of years into different folders made it necessary to create various helper functions to help fetch desired data from all the different year folders. Functions were created with general use in mind, and allows the user to customize what years, what columns, and what respondents to load.
+
 
 ## Code
 The code below executes a function for each step of the data cleaning process described above. Please refer to the "Data Cleaning" section of the DSAN module documentation for details.

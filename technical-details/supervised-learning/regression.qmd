@@ -1,0 +1,46 @@
+# Regression
+
+The regression task is to use weather data to predict the total daily solar generation for any place in the United States. This is a fairly straight forward problem, as we are using continuous weather variables to predict a continuous output.
+
+In order to effectively predict values, the weather variables are normalized using sklearn. This is due to the different units and scales of the different weather variables. The output variable is also normalized into the range (0,1) so that during training, gradients and weight updates are in the same scale and thus are more stable. Using normalized weights to predict values in the magnitudes of thousands led to strange results. During prediction, normalized outputs are scaled back to their original values (accomplished by saving the mean and standard deviation of the training data).
+
+The challenges met with regression were similar to those of clustering -- predicting across regions was difficult due to differences in infrastructure. If one region had ten times the number of solar panels than the other, it would be impossible for the model to know based on weather data alone. As a result, the regression model was trained on every single individual respondent's data.
+
+## Infrastructure
+The input weather features include daily mean direct normal irradiance, mean diffuse radiation, mean direct radiation, mean shortwave_radiation, mean temperature, min temperature, max temperature, mean humidity, max humidity, min humidity, mean cloud cover, max cloud cover, and min cloud cover.
+
+The model used is a simple dense feedforward neural network, implemented using PyTorch. The model maps 13 input dimensions to 64 hidden nodes, then uses a ReLU activation function to make the model non linear. It then repeats the process for another layer with 32 hidden nodes, and finally maps to 1 output value.
+
+The model uses Mean Squared Error as the loss function, which is common/standard for regression tasks. It also uses the Adam optimizer, and learning rates between .001 and .00001 were tested.
+
+## Metrics
+Metrics for this regression problem are relatively straightforward, as we are comparing a single predicted continuous value to its respective true value. 
+
+### R^2
+The R squared metric represents how much variability is being captured by the model. It ranges between 0 and 1, with 1 being perfect. 
+
+### MAE
+The mean absolute error is calculated by taking the absolute value of the difference between the predicted and true value, and averaging it across all test samples
+
+### RMSE
+Root Mean Square Error is very similar. It involves finding the difference between the predicted and true value also, except now it is squared before averaging. The square root of the average is then taken to 
+
+RMSE and MAE values are visualized below.
+
+![RMSE by Respondent](../../assets/rmse)
+![MAE by Respondent](../../assets/mae)
+
+### Parity Plot
+
+A parity plot simply plots predicted values against true values. The closer the points are to y=x, the better. Some examples are shown below.
+
+![Parity Plot California](../../assets/parity_california)
+![Parity Plot Avista](../../assets/parity_avista)
+
+## Results
+The regression model achieved an average RMSE of about 4900, and an average MAE of about 3800. This means that on average, the model's prediction was off by about 3800 megawatt-hours, and the square root of the average squared error was about 4900 megawatt-hours.
+
+Considering that the average daily solar generation could get up to over 100,000 megawatt-hours for large respondents, this is decent performance. The limiting factor could be the amount of days available for training, as there are only about 2,500 data points per respondent. 
+
+The parity plots are also very good, as there is clear relationship between predicted and true values. While there is room for improvement, this model can be considered a succcess.
+

@@ -42,17 +42,11 @@ else
     echo NOT PUSHING TO GTIHUB!
 fi
 
-
-
-
-
-
-
 # PUSH WEBSITE TO GU DOMAINS 
 # printf 'Would you like to push to GU domains? (y/n)? '
 # read answer
 # if [ "$answer" != "${answer#[Yy]}" ] ;then 
-#     rsync -alvr --delete _site/* jfhgeorg@gtown.reclaimhosting.com:/home/jfhgeorg/public_html/dsan-5000/
+#     rsync -Prltvc --delete _site/*  andrewmo@andrewmoy.georgetown.domains:/home/andrewmo/public_html/dsan5000/final_project
 # else
 #     echo NOT PUSHING TO GU DOMAINS!
 # fi

@@ -1,0 +1,25 @@
+# Multiclass Classification
+
+## Metrics
+
+Multiclass classification metrics are very similar to binary classification metrics, as they are structurally the same problem. The only difference is that now we select one of more than two classes, so we must change the way we visualize the results
+
+### Confusion Matrix
+A confusion matrix is a table with n rows and n columns where n is the number of classes. On one axis is the predicted classes, and on the other is the true classes. It essentially shows recall for each class, as well as which classifies were misclassified as which other classes.
+
+### Macro Metrics
+Macro precision, macro recall, and macro f1 score are calculated the same way as in binary classification, but now the metrics are calculated for each class and averaged. Each class is weighted equally, irrespective of input data imbalance.
+
+### Micro Metrics
+Micro precision, micro recall, and micro f1 score are also calculated the same way as in binary classification, but now instead of taking averages across all classes, they are summed together. It essentially treats any wrong (or right) class the same, regardless of which class it was. 
+
+## Results
+Below are two confusion matrices for two different respondents. They show that the model is able to predict the clusters with reasonable accuracy, as the boxes along the diagonal are the largest. This is actually very important and core to the original idea of the project, as it shows that the clusters defined by us can be predicted from data independent from the clustering algorithm.
+
+![Confusion Matrix](../../assets/cm1.png)
+![Confusion Matrix 2](../../assets/cm2.png)
+
+![All Metrics](../../assets/multi.png)
+
+The boxplot of the three metrics is not as impressive as that of the binary classification task, but it is a much more involved and difficult task with intermediary steps. That being said, the scores are high enough to still be considered reasonably strong for most respondents, which is a positive.
+

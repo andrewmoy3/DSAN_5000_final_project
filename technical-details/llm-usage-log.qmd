@@ -2,20 +2,23 @@
 title: "LLM usage log"
 ---
 
-This page can serve as a "catch-all" for LLM use cases that don’t involve content creation, such as reformatting your own ideas, commenting code that you wrote, or proofreading text, PDF summarization.
-
-LLM tools were used in the following way for the tasks below
-
 ## Brainstorming
 
 * To create the initial idea, LLM tools were used to brainstorm ideas and provide feedback and refine the project plan.
 
 ## Writing: 
 
-* Reformating text from bulleted lists into proses 
-* Proofreading
-* Text summarization for literature review 
+* Some reformatting of text
+* Finding studies for literature review
+* Creating footnotes
 
 ## Code: 
 
-* Code commenting and explanatory documentation 
+* Approximating latitude and longitude from respondent names in EIA data using geographic operation region
+* To create formatted function comments
+* To add matplotlib and seaborn data visualizations
+* To remove duplicates in large CSV files using chunking
+* PCA scree plot code generation
+* t-SNE code and plotting
+* Clustering code is generated in pieces, parsed together by hand
+* PyTorch code is generated in pieces, parsed together by hand

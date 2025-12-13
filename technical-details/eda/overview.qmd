@@ -1,0 +1,166 @@
+# Exloratory Data Analysis
+ 
+In this section we explore a variety of plots of the now cleaned data, with each section representing a different type of analysis. Unlike previous sections, code will be executed throughout the narrative of the document, with explanations provided for each plot. The implementation of each function is described in the 'EDA' section of the code documentation.
+
+## Univariate Analysis
+We are going to look at a few figures to understand the data a little better. First, we will look at the solar generation of each respondent to see who is generation the most electricity via solar power. 
+
+![All Boxplots](../../assets/all_boxplots.png)
+
+There is a clear outlier here in the 'United States Lower 48' respondent, which is expected because it combines all the other respondents. Let's remove that one.
+
+![All Boxplots Minus US Lower 48](../../assets/all_boxplots_2.png)
+We are unsurprised to see that the top four respondents are based out of Texas and California. Not only are these two states very sunny, but they are two of the largest states in area and therefore likely have more solar panels.
+
+## Bivariate Analysis
+
+### Features Over Time
+
+Next, we look at the total solar generation for the entire US from 2019 to 2025.
+
+![Total US Solar Generation](../../assets/scatter_total.png) 
+
+We can see clear seasonality here in that summer months have far higher peaks than winter months. The six seven years represented are extremely clear. Additionally, we see a very clear upward trend, almost tripling the amount of solar generation from 2019 to 2025. This is expected, but still cool to see so clearly. 
+
+![US Temperature](../../assets/temp.png) 
+
+Again, we see the seven years quite clearly. We know that summer is hotter than winter, but are wind and cloud cover seasonal as well?
+
+![US Wind Speed](../../assets/wind.png)
+![US Cloud Cover](../../assets/cloud.png)
+
+There is definitely a little seasonality, but different regions likely have different patterns. This seems like it will be a common theme -- let's try with small regions.
+
+![US Wind Speed](../../assets/florida_wind.png)
+![US Cloud Cover](../../assets/florida_cloud.png)
+
+There does not seem to be any seasonality for either wind speed or cloud cover (many respondents were checked). This specific plot seems to show mildly higher wind speeds during summer (or winter) months, but it is a small effect.
+
+
+### Scatter Plots with Weather Features
+Now we will make some scatter plots of Solar Generation with a few weather features to see their relationships.
+
+![Scatter Plot of Solar Generation vs Temperature](../../assets/scatter_temp.png)
+![Scatter Plot of Solar Generation vs Cloud Cover Max](../../assets/scatter_cloud_max.png)
+![Scatter Plot of Solar Generation vs Cloud Cover Mean](../../assets/scatter_cloud_mean.png)
+
+There is a clear positive correlation between temperature and solar generation, and a clear negative correlation between cloud cover mean and solar generation, which both make sense. It is interesting to see that max cloud cover does not have a relationship with solar generation, likely because it appears that a majority of days have either zero clouds or experience full cloud cover at some point in the day.
+
+### Radiation Features
+Now, let's look at radiation features, which we expect to have the strongest relationship with solar generation because it is the strength of the sun. 
+![Scatter Plot of Solar Generation vs Direct Normal Irradiance](../../assets/dir_irrad.png)
+![Scatter Plot of Solar Generation vs Diffuse Radiation](../../assets/diffuse.png)
+![Scatter Plot of Solar Generation vs Direct Radiation](../../assets/dir.png)
+![Scatter Plot of Solar Generation vs Shortwave Radiation](../../assets/shortwave.png)
+
+There is a very positive relationship between all four radiation features and solar generation, as expected, but interestingly, they all seem to fan out as radiation increases. Mean direct radiation seems to break the fan into three different bands, which is strange. Let's see if that pattern holds up. 
+
+![Scatter Plot of Solar Generation vs Shortwave Radiation](../../assets/direct_rocky.png)
+
+![Scatter Plot of Solar Generation vs Shortwave Radiation](../../assets/direct_northwest.png)
+
+Very surprisingly, the banding pattern is even more prounounced in the Rocky Mountain Region. However, it is hard to say exactly why this 3 way banding is happening.
+
+Also of note is that the Northwest region appears to lack a relationship between direct radiation and solar generation at all. This is likely due to the geographical expanse of the Northwest region, which may include many different climates. We check the lower 48 US states as a whole to see if it also has no relationship.
+
+![Scatter Plot of Solar Generation vs Direct Normal Irradiance](../../assets/dir_irrad_all.png)
+
+There seems to be some positive relationship here, but for the most part it seems to be noise. We conclude that this is likely due to wide geographical differences in climate. 
+
+## Multivariate Analysis
+
+Let's look at a correlation matrix of the various weather features we have. We'll throw in solar generation as well to see how it correlates with the weather.
+
+![Correlation Matrix](../../assets/corr.png)
+
+The similar features (such as minimum, maximum, and mean relative humidity) have very high correlation with each other, which is to be expected. More interestingly, we see that solar generation positively correlates with temperature and negatively correlates with cloud cover and relative humidity. This also makes sense, as sunny, hot days would produce more solar power. Wind gusts have almost no relationship to solar power, which also makes sense.
+
+These correlations are important because we now know which weather features to include in the supervised learning models later on.
+
+## Statistical Analysis
+
+We can also plot the distributions of our solar generation data in two different ways. First, we look at the distribution of the mean daily solar generation. We will use the Shapiro-Wilk test to test for normality.
+
+<div style="height: 400px; overflow-x: auto; overflow-y: auto; white-space: nowrap;">
+
+| respondent | shapiro_p_value | mu | sigma |
+|-----------|----------------:|---------------:|---------------:|
+| Seminole Electric Cooperative | 9.698913e-78 | 0.761395 | 11.963504 |
+| Florida Municipal Power Pool | 1.078730e-30 | 37.210078 | 24.233747 |
+| Bonneville Power Administration | 3.404606e-33 | 25.949311 | 21.133882 |
+| Tucson Electric Power | 8.402755e-25 | 92.927597 | 39.612819 |
+| Northwest | 1.418211e-33 | 1724.263421 | 1002.503126 |
+| Western Area Power Administration - Rocky Mountain | 4.062045e-50 | 72.106932 | 75.287800 |
+| Midcontinent Independent System Operator, Inc. | 3.189970e-54 | 940.409290 | 1278.490430 |
+| California | 1.840016e-13 | 4723.089697 | 1773.271442 |
+| Idaho Power Company | 1.458404e-37 | 111.514877 | 76.247676 |
+| Arizona Public Service Company | 2.848353e-46 | 269.742882 | 176.697522 |
+| Dominion Energy South Carolina, Inc. | 1.788196e-20 | 199.395084 | 100.285227 |
+| Puget Sound Energy, Inc. | 2.036626e-24 | 3.174777 | 2.297352 |
+| Salt River Project Agricultural Improvement and Power District | 3.259850e-36 | 233.888983 | 143.982520 |
+| Los Angeles Department of Water and Power | 2.395028e-26 | 346.499546 | 101.498428 |
+| NorthWestern Corporation | 1.059267e-52 | 15.991312 | 20.594770 |
+| Avista Corporation | 1.537942e-29 | 4.720487 | 2.959356 |
+| Southern Company Services, Inc. - Trans | 2.598001e-23 | 813.910056 | 455.096044 |
+| PacifiCorp West | 6.418862e-26 | 92.547647 | 52.341831 |
+| Duke Energy Carolinas | 1.724028e-18 | 172.020152 | 89.090654 |
+| Duke Energy Progress East | 5.612376e-23 | 592.357582 | 238.698477 |
+| Balancing Authority of Northern California | 3.065261e-23 | 71.887712 | 38.495038 |
+| Florida Power & Light Co. | 9.783244e-34 | 942.921536 | 609.710448 |
+| Florida | 1.720844e-32 | 1372.547746 | 871.063071 |
+| LG&E and KU Services Company | 1.008495e-63 | 4.502955 | 6.875382 |
+| Tennessee Valley Authority | 1.466442e-40 | 140.767480 | 108.258395 |
+| Texas | 1.042819e-40 | 3209.527632 | 2790.257372 |
+| Midwest | 2.376495e-54 | 943.546557 | 1282.059473 |
+| New England | 5.777561e-38 | 94.718477 | 77.000224 |
+| Gridforce Energy Management, LLC | 4.953196e-26 | 44.918264 | 16.362089 |
+| Southwest | 1.403420e-41 | 888.813390 | 516.864217 |
+| Southeast | 7.458987e-24 | 808.617678 | 454.478109 |
+| South Carolina Public Service Authority | 6.462115e-43 | 32.837881 | 34.196973 |
+| JEA | 1.115991e-13 | 7.219992 | 2.885104 |
+| Public Service Company of Colorado | 2.220605e-41 | 278.651548 | 207.188818 |
+| United States Lower 48 | 8.842371e-37 | 16114.420797 | 9199.327978 |
+| Public Service Company of New Mexico | 6.137894e-49 | 207.098925 | 177.649577 |
+| Duke Energy Florida, Inc. | 8.551489e-51 | 210.978222 | 195.109239 |
+| Tennessee | 9.788251e-41 | 140.406585 | 108.144883 |
+| ISO New England | 5.777146e-38 | 94.718312 | 77.000043 |
+| Southwest Power Pool | 2.219974e-54 | 101.007184 | 91.856880 |
+| Western Area Power Administration - Desert Southwest | 2.075164e-37 | 41.497777 | 29.137596 |
+| Carolinas | 9.290653e-15 | 997.309121 | 416.064866 |
+| Mid-Atlantic | 2.558205e-46 | 1110.331397 | 1041.474345 |
+| PacifiCorp East | 1.660237e-29 | 491.757671 | 262.610762 |
+| Nevada Power Company | 2.199012e-34 | 595.906064 | 375.989662 |
+| California Independent System Operator | 4.756250e-16 | 4201.562475 | 1623.861225 |
+| Tampa Electric Company | 1.707452e-17 | 178.333013 | 88.408817 |
+| City of Tallahassee | 2.667845e-27 | 10.931946 | 5.230261 |
+| Duke Energy Progress West | 6.059755e-50 | 2.467797 | 2.293207 |
+| Central | 2.386794e-54 | 101.154441 | 91.867787 |
+| El Paso Electric Company | 3.549857e-39 | 50.548708 | 28.104323 |
+| PJM Interconnection, LLC | 2.854875e-46 | 1110.326200 | 1042.175064 |
+| Electric Reliability Council of Texas, Inc. | 1.055503e-40 | 3207.875835 | 2790.004661 |
+| Imperial Irrigation District | 2.972294e-38 | 114.676296 | 73.743258 |
+
+</div>
+
+
+The p-values of the Shapiro-Wilk test are on the scale of e-30 to e-40, indicating that taking the mean solar generation every day does NOT take on a normal distribution. Furthermore, they all take on very different distributions from each other, as we can see below.
+
+![Solar Generation Distributions](../../assets/duke.png)
+![Solar Generation Distributions](../../assets/louisville.png)
+![Solar Generation Distributions](../../assets/california.png)
+![Solar Generation Distributions](../../assets/tucson.png)
+
+All plots for other respondents are at the bottom of the Code section. The most common distribution was a heavily right tailed distribution with a peak near zero, which makes sense because cloudy days generate very little solar power. 
+
+
+We can also plot the mean vs standard deviation of solar generation for each respondent to see if variabilty increases as generation increases, which it appears to do.
+![Mean vs Standard Deviation of Solar Generation](../../assets/std_vs_mean.png)
+
+Next, instead of daily mean, we take each individual hourly solar generation and group them all together.
+
+![Solar Generation Distributions](../../assets/duke_hourly.png)
+![Solar Generation Distributions](../../assets/louisville_hourly.png)
+![Solar Generation Distributions](../../assets/california_hourly.png)
+![Solar Generation Distributions](../../assets/imperial_hourly.png)
+
+It makes sense that these distributions have the highest buckets at zero because there is no generation at night. However, there are some interesting patterns, such as Duke Energy's, whose multiple peaks indicate that there is either a lot or very little solar generation, and not many hours in between.

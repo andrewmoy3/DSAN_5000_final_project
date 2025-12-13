@@ -14,7 +14,7 @@ def clean_merged_data(merged_data_file, daily_weather_file, respondent_folder_pa
 
     # Convert all dates into a single row per date and respondent
     features = [col for col in df.columns if col not in ['date', 'respondent', 'hour']]
-
+    
     # Delete rows if 24 hours are not present for that date and respondent
     df = df.groupby(["date", "respondent"]).filter(lambda g: set(g["hour"]) == set(range(24)))
 
@@ -45,8 +45,10 @@ def clean_merged_data(merged_data_file, daily_weather_file, respondent_folder_pa
 
     # Separate dfs into respondent files
     for respondent in final_df['respondent'].unique():
+        if not os.path.exists(respondent_folder_path+f"/{respondent}"):
+            os.makedirs(respondent_folder_path +f"/{respondent}")
         r_df = final_df[final_df['respondent'] == respondent]
-        r_df.to_csv(f"{respondent_folder_path}{respondent}.csv", index=False)
+        r_df.to_csv(f"{respondent_folder_path}/{respondent}.csv", index=False)
 
 
 
