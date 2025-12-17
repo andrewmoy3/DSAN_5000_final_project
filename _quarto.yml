@@ -14,7 +14,7 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - href: report/report.qmd
+      - href: report/main.ipynb
         text: Report
       - text: "Technical details"
         menu:
@@ -51,3 +51,4 @@ format:
     bibliography: ./assets/references.bib
     csl: ./assets/nature.csl
     toc: true
+    embed-resources: true

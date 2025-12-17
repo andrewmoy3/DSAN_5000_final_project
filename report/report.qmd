@@ -1,5 +1,3 @@
-# Final Report
-
 ## Abstract 
 Solar power generation and weather data across the United States are analyzed to find hidden patterns and trends in their structure. Three clustering techniques were used to find these patterns -- K-Means and Hierarchical Clustering were effective at separating daily solar generation patterns, while DBSCAN was not. Clusters involved time of peak generation and magnitude of peak generation. These clusters were predicted using supervised machine learning models, which were trained to predict a day's solar characteristics based on weather data. Total daily solar generation and high ramp days (binary classification) were also predicted. The results show very effective performance across all tasks for a single respondent. These findings help provide understanding of the interaction of solar power generation, weather data, geographic location, and daily patterns, which can potentially be used to help predict solar power output, thereby improving grid management and renewable energy integration.
 
@@ -36,11 +34,11 @@ Finally, supervised machine learning models were trained to predict the clusters
 
 ### Clustering
 
-![K-Means Clustering](../../assets/no_norm_kmeans.png)
+![K-Means Clustering](../assets/no_norm_kmeans.png)
 
 This plot shows the daily shapes of a 3 cluster K-Means clustering model. The green curve likely represents  sunny, clear days, the orange curve likely represents dark, cloudy days, and the blue curve somewhere in the middle.
 
-![K-Means Clustering t-SNE](../../assets/no_norm_tsne_3.png)
+![K-Means Clustering t-SNE](../assets/no_norm_tsne_3.png)
 
 This t-SNE plot shows that the separation of the three clusters is valid.
 
@@ -109,16 +107,16 @@ This t-SNE plot shows that the separation of the three clusters is valid.
 
 This table shows the RMSE and MAE score for all the respondents in the dataset. These scores show that the regression model performed well, and was able to effectively predict total daily solar generation from the weather.
 
-![RMSE by Respondent](../../assets/rmse)
+![RMSE by Respondent](../assets/rmse)
 This shows the distribution of RMSE scores across all respondents. Almost all respondents have an RMSE score between 4825 and 4975 megawatt-hours, showing consistent and effective performance.
 
-![MAE by Respondent](../../assets/mae)
+![MAE by Respondent](../assets/mae)
 This plot, similar to the RMSE plot, shows that almost all respondents have an MAE score between 3825 and 3950 megawatt-hours, further confirming consistent and effective performance.
 
-![Parity Plot California](../../assets/parity_california)
+![Parity Plot California](../assets/parity_california)
 This parity plot shows predicted solar generation numbers against true solar generation numbers for California. The closer the points are to the red line, the better.
 
-![Parity Plot Avista](../../assets/parity_avista)
+![Parity Plot Avista](../assets/parity_avista)
 This is another example of a parity plot for a different respondent.
 
 ### Binary Classification

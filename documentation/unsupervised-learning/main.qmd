@@ -149,6 +149,7 @@ Scales input data and applies DBSCAN clustering algorithm. Displays a t-SNE plot
     - The number of samples in a neighborhood for a point to be considered as a core point
 - title: str, default="DBSCAN Clustering"
     - Title for the t-SNE plot
+    
 #### Returns:
 - labels: ndarray
     - Cluster labels assigned to each data point

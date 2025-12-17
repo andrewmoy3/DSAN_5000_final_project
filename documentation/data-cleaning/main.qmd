@@ -145,6 +145,7 @@ Returns a list of respondent names given the original data folder path
 #### Parameters:
 - data_folder: string
     - path to the root data folder
+    
 #### Returns:
 - respondent_names: list of strings
     - list of respondent names
